@@ -1,10 +1,12 @@
 ---
 title: "Storage and backup"
-summary: "A virtual NAS, and backups that were really restored."
+summary: "A two-part course project: set up shared storage, then back up a server and rebuild it."
 role: "As a pair, Bachelor 3 lab work. The full restore and the object storage are mine."
 ---
 
 ## The storage
+
+The aim of this project was to protect a small company’s data, on virtual machines: a shared place for files, rights depending on the person, backups, and proof that everything can be brought back after a failure.
 
 We virtualised a Synology NAS and compared RAID types before choosing one: capacity lost, how many disks can fail, time to rebuild. We settled on RAID 6, which survives two failures at once.
 

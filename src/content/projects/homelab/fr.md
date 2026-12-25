@@ -1,10 +1,12 @@
 ---
 title: "Homelab"
-summary: "Le serveur qui fait tourner cette page, mes autres sites et mes outils."
+summary: "Mon propre serveur, que j’installe et j’entretiens seul. Il héberge ce site, mon CV et mes outils."
 role: "J’ai tout fait, de l’installation à l’entretien : le serveur, les déploiements, les mesures et les sauvegardes."
 ---
 
 ## Une seule source de vérité
+
+Mon homelab est un serveur loué, où j’héberge moi-même ce que je fabrique au lieu de le confier à un service tout prêt. On y trouve ce portfolio, le site de mon CV, un jeu et mes outils personnels. C’est là que je pratique mon métier pour de vrai : installer, mettre à jour, surveiller, réparer.
 
 Tout ce qui tourne sur ce serveur est décrit dans un dépôt Git : chaque site, chaque outil, sa mémoire, ses contrôles de santé. Je ne change rien à la main. J’écris l’état que je veux, un robot le compare à l’état réel et corrige l’écart.
 

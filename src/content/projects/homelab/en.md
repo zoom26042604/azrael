@@ -1,10 +1,12 @@
 ---
 title: "Homelab"
-summary: "The server that runs this page, my other sites and my tools."
+summary: "My own server, which I set up and look after alone. It hosts this site, my CV and my tools."
 role: "I did all of it, from installation to upkeep: the server, the deployments, the metrics and the backups."
 ---
 
 ## A single source of truth
+
+My homelab is a rented server where I host what I make myself, instead of handing it to a ready-made service. It holds this portfolio, my CV site, a game and my personal tools. It is where I practise my trade for real: installing, updating, watching, repairing.
 
 Everything running on this server is described in a Git repository: every site, every tool, its memory, its health checks. I change nothing by hand. I write the state I want, a robot compares it with the real one and closes the gap.
 

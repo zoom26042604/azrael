@@ -1,10 +1,12 @@
 ---
 title: "Stockage et sauvegarde"
-summary: "Un NAS virtualisé et des sauvegardes qu’on a vraiment restaurées."
+summary: "Un travail de cours en deux volets : monter un stockage partagé, puis sauvegarder un serveur et le reconstruire."
 role: "À deux, travaux pratiques de Bachelor 3. La restauration complète et le stockage objet sont de moi."
 ---
 
 ## Le stockage
+
+Le but de ce travail était de protéger les données d’une petite entreprise, sur des machines virtuelles : un endroit commun pour ranger les fichiers, des droits selon les personnes, des sauvegardes, et la preuve qu’on sait tout remettre en marche après une panne.
 
 On a virtualisé un NAS Synology et comparé les types de RAID avant d’en choisir un : la capacité perdue, le nombre de disques qui peuvent lâcher, le temps de reconstruction. Le choix s’est arrêté sur le RAID 6, qui supporte deux pannes en même temps.
 

@@ -1,10 +1,12 @@
 ---
 title: "Bad UI"
-summary: "Un site volontairement pénible à utiliser."
+summary: "Un site raté exprès, avec un jeu où il faut attraper un bouton qui s’enfuit."
 role: "J’ai fait la page d’entrée et le jeu « Catch me if you can », avec son bouton qui s’enfuit au milieu des faux."
 ---
 
 ## La pire interface possible
+
+Bad UI est un faux site dont chaque page est pénible à utiliser, volontairement. Pour bien rater une interface, il faut savoir ce qui en fait une bonne.
 
 C’était le sujet du cours, et nous l’avons pris au sérieux. Un singe et des confettis en page d’accueil, des couleurs qui se battent, un fond hypnotique, un bouton qui ne sert à rien. Plus loin, un formulaire de contact qui déborde et une page entière sur les lits, sans raison valable.
 

@@ -1,6 +1,6 @@
 ---
 title: "Yggdrasil"
-summary: "Remember who is who in a novel, without spoiling what comes next."
+summary: "An app idea for readers: find out who is who in a novel without spoilers. The project was stopped."
 role: "I built the accounts and the sign-in, the admin area, the database and the Docker environment."
 ---
 

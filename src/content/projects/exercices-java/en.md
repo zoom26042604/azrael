@@ -1,10 +1,12 @@
 ---
 title: "Java exercises"
-summary: "Three sets of exercises to learn how to split a program well."
+summary: "Three sets of course exercises to learn object-oriented programming, up to a burger restaurant."
 role: "I wrote all the solutions, from the basics of objects to the design patterns of the restaurant."
 ---
 
 ## Three series
+
+These are my Java course exercises, gathered in one repository. Each is a small program answering one precise problem. Put together, they show how you go from code that works to code that can grow.
 
 The first lays the basics with animals and their owners: what is shared, what changes? The second takes the five SOLID principles, one folder each, from quotes and invoices to notifications. The third applies seven design patterns to a burger restaurant.
 

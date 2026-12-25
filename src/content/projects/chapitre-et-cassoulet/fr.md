@@ -1,6 +1,6 @@
 ---
 title: "Chapitre et Cassoulet"
-summary: "Une bibliothèque de romans et de mangas, avec un nom bien de chez nous."
+summary: "Un logiciel pour ranger, chercher et lire des romans et des mangas."
 role: "J’ai tout développé : les fenêtres, la recherche, les filtres et la lecture du fichier de livres."
 ---
 

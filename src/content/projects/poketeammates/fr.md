@@ -1,10 +1,12 @@
 ---
 title: "PokeTeammates"
-summary: "Composer une bonne équipe Pokémon en partant des données."
+summary: "Une analyse de données pour trouver la meilleure équipe de six Pokémon."
 role: "J’ai écrit les six carnets d’analyse : nettoyage des données, statistiques, types, forces, faiblesses et choix de l’équipe."
 ---
 
 ## La question
+
+PokeTeammates est un projet d’analyse de données. On part des chiffres de chaque Pokémon, on les étudie, et un programme finit par proposer une équipe de six qui se complètent.
 
 Quelle est la meilleure équipe de six Pokémon ? Prendre les six plus forts ne marche pas : s’ils craignent tous l’eau, un seul adversaire suffit. Il faut des forces et des faiblesses qui se complètent, et cela se calcule.
 

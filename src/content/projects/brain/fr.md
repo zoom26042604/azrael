@@ -1,10 +1,12 @@
 ---
 title: "Brain"
-summary: "Mes notes reliées entre elles, et une page pour s’y promener."
+summary: "Mon carnet de notes personnel, et une page qui les montre comme un ciel d’étoiles et répond à mes questions."
 role: "J’ai tout fait seul : le ciel de notes, la recherche, l’affichage des notes et les tests."
 ---
 
 ## Un ciel de notes
+
+Brain est l’endroit où je range tout ce que j’apprends : cours, procédures, décisions, projets. Il se compose de deux parties : les notes elles-mêmes, et une page web, sur mon propre serveur, pour les parcourir, les chercher et me faire réviser.
 
 J’écris mes cours, mes décisions et mes procédures dans de simples fichiers texte, reliés entre eux. Au bout de quelques mois, une liste de fichiers ne montre plus rien. Cette page les affiche comme un ciel : une étoile par note, un fil par lien. On voit tout de suite les sujets qui se touchent, et ceux que j’ai laissés de côté.
 

@@ -1,10 +1,12 @@
 ---
 title: "Bad UI"
-summary: "A site that is unpleasant to use, on purpose."
+summary: "A site made badly on purpose, with a game where you must catch a button that runs away."
 role: "I made the entry page and the “Catch me if you can” game, with its button running away among the fake ones."
 ---
 
 ## The worst interface possible
+
+Bad UI is a fake site where every page is painful to use, on purpose. To fail an interface well, you have to know what makes a good one.
 
 That was the brief, and we took it seriously. A monkey and confetti on the home page, colours fighting each other, a hypnotic background, a button that does nothing. Further on, a contact form that overflows and a whole page about beds, for no good reason.
 

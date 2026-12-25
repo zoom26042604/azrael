@@ -1,10 +1,12 @@
 ---
 title: "Mon CV"
-summary: "Un CV écrit comme du code : un seul texte, deux versions."
+summary: "Mon CV et son site : un seul texte, qui fabrique la version stage et la version alternance."
 role: "J’ai tout fait : la mise en page du CV, sa fabrication en deux versions, le contrôle du PDF et le site."
 ---
 
 ## Une faute corrigée deux fois
+
+Ce projet fabrique mon CV et le met en ligne. J’écris le contenu une fois, un programme en sort deux PDF, un pour un stage et un pour une alternance, et un petit site permet de les lire et de les télécharger.
 
 Tenir deux CV à la main, c’est corriger une faute dans l’un et l’oublier dans l’autre. Ici, le CV est un seul fichier texte, écrit avec Typst. Un réglage choisit la version stage ou alternance, et les deux PDF sortent du même texte. Une date changée l’est partout.
 

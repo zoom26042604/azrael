@@ -157,53 +157,32 @@ export function cloud(seed: string, x: number, y: number, wide: number) {
   return path("c1", heap(0.2, 0)) + path("c2", heap(0.12, wide * 0.13)) + path("c3", `M${f(x - wide * 0.38)} ${f(y + 9)}h${f(wide * 0.5)}v5h${f(-wide * 0.5)}ZM${f(x - wide * 0.1)} ${f(y + 20)}h${f(wide * 0.36)}v4h${f(-wide * 0.36)}Z`);
 }
 
-export function sunArt() {
-  const beams = Array.from({ length: 32 }, (_, i) => `<path class="ray" transform="rotate(${f(i * 11.25 + 5.6)})" d="M-9 -392L0 ${[-486, -440][i % 2]}L9 -392Z"/>`).join("");
-  const straight = (turn: number, reach: number) => `<g transform="rotate(${f(turn)})"><path class="blade" d="M-23 -246L0 ${-reach}V-246Z"/><path class="blade-2" d="M0 -246V${-reach}L23 -246Z"/></g>`;
-  const wavy = (turn: number) => `<g transform="rotate(${f(turn)})"><path class="tongue" d="M-15 -246C-32 -278 2 -290 -7 -318C-13 -338 6 -346 5 -368C14 -340 -1 -334 6 -314C15 -288 -14 -278 1 -246Z"/><path class="tongue-2" d="M1 -246C-14 -278 15 -288 6 -314C-1 -334 14 -340 5 -368C20 -344 12 -330 17 -310C24 -284 2 -276 15 -246Z"/></g>`;
-  const crown = Array.from({ length: 16 }, (_, i) => straight(i * 22.5, i % 2 ? 352 : 384) + wavy(i * 22.5 + 11.25)).join("");
-  const next = random("gravure");
-  const engraving = Array.from({ length: 9 }, (_, i) => {
-    const r = 218 - i * 15;
-    const [from, to] = [Math.PI * (0.02 + i * 0.035 + next() * 0.03), Math.PI * (0.92 - i * 0.05 - next() * 0.05)];
-    return `M${line([[Math.cos(from) * r, Math.sin(from) * r]])}A${r} ${r} 0 0 1 ${line([[Math.cos(to) * r, Math.sin(to) * r]])}`;
-  }).join("");
-  const beads = Array.from({ length: 64 }, (_, i) => { const a = (i / 64) * Math.PI * 2; return `<circle cx="${f(Math.cos(a) * 247)}" cy="${f(Math.sin(a) * 247)}" r="${i % 2 ? 2.6 : 4.2}"/>`; }).join("");
-  return `<g class="rays">${beams}</g><g class="corona">${crown}</g><circle class="halo-2" r="262"/><g class="beads">${beads}</g><circle class="halo-1" r="236"/><circle class="disc" r="228"/>${path("disc-2", "M-228 0A228 228 0 0 0 228 0A300 300 0 0 1 -228 0Z")}${path("engraving", engraving)}${path("shine", "M-186 -92A207 207 0 0 1 30 -205A226 226 0 0 0 -186 -92ZM54 -200A207 207 0 0 1 98 -182A222 222 0 0 0 54 -200Z")}`;
-}
+const rings = (radii: number[]) => radii.map((r) => `<circle class="light-ring" r="${r}"/>`).join("");
+
+export const sunArt = () => `${rings([760, 590, 450, 340])}<circle class="disc" r="252"/><circle class="disc-core" r="206"/><path class="strips" d="M-20 66H318a8 8 0 0 1 0 16H-20a8 8 0 0 1 0 -16ZM86 100H286a7 7 0 0 1 0 14H86a7 7 0 0 1 0 -14Z"/>`;
 
 export function moonArt() {
-  const next = random("moon");
-  const seas: [number, number, number, number][] = [[-58, -92, 50, 42], [30, -84, 30, 27], [64, -42, 38, 30], [118, -78, 16, 21], [102, 4, 22, 31], [62, 22, 20, 18], [-112, -30, 46, 62], [-84, 46, 40, 34], [-122, 60, 19, 18], [-30, 58, 40, 22], [-20, -140, 66, 9]];
-  const [big, deep] = [[1, 0.24], [0.6, 0.3]].map(([size, rough]) => seas.map(([x, y, a, b]) => blot(next, x, y, a * size, b * size, rough, 13)).join(""));
-  const crater = (x: number, y: number, r: number) => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(r / 10 * 10) as unknown as number / 10})"><circle class="rim-lit" r="12.4"/><circle class="bowl" r="10"/><path class="bowl-2" d="M-8 -6A10 10 0 0 1 9.4 3.4A11.6 11.6 0 0 0 -8 -6Z"/>${r > 8 ? '<circle class="rim-lit" r="2"/>' : ""}</g>`;
-  const small = Array.from({ length: 46 }, () => { const a = next() * Math.PI * 2; const r = Math.sqrt(next()) * 180; return [Math.cos(a) * r, Math.sin(a) * r, 1.6 + next() ** 2 * 6] as const; }).filter(([x, y]) => y > 20 || x > 90 || next() < 0.35);
-  const streaks = Array.from({ length: 13 }, (_, i) => { const a = (i / 13) * Math.PI * 2 + next() * 0.25; const long = 34 + next() * 74; const [x, y] = [-22, 132]; return `M${f(x + Math.cos(a - 0.09) * 16)} ${f(y + Math.sin(a - 0.09) * 16)}L${f(x + Math.cos(a) * long)} ${f(y + Math.sin(a) * long)}L${f(x + Math.cos(a + 0.09) * 16)} ${f(y + Math.sin(a + 0.09) * 16)}Z`; }).join("");
-  return path("seas", big) + path("seas-2", deep) + path("streak", streaks) + small.map(([x, y, r]) => crater(x, y, r)).join("") + ([[-22, 132, 15], [-66, -22, 11], [-120, -24, 8], [-46, -146, 9], [58, 92, 13], [96, 72, 10], [20, 100, 9], [22, 152, 8], [-70, 108, 11], [128, 42, 8], [12, 10, 7]] as const).map(([x, y, r]) => crater(x, y, r)).join("")
-    + path("limb", "M0 -200A200 200 0 0 0 0 200A204 204 0 0 1 0 -200Z");
+  const seas = "M-168 -108C-150 -150 -104 -172 -62 -160C-30 -150 -34 -122 -8 -116C26 -108 34 -138 66 -134C100 -128 104 -92 86 -74C70 -58 44 -66 30 -50C16 -32 34 -12 12 4C-12 20 -34 2 -58 14C-84 28 -76 62 -104 74C-136 86 -170 58 -186 22C-198 -14 -190 -72 -168 -108Z";
+  return path("seas", `${seas}M118 -52C140 -58 152 -36 146 -14C140 6 116 8 108 -10C102 -26 104 -46 118 -52ZM40 24C62 16 88 26 90 46C92 66 66 76 48 66C30 56 24 32 40 24Z`);
 }
 
 const wave = (x: number, seed: number) => Math.sin(x + seed) * 0.5 + Math.sin(x * 2.17 + seed * 1.9) * 0.3 + Math.sin(x * 4.61 + seed * 3.1) * 0.2;
-const cuts = [0, 0.05, 0.3, 0.62, 1];
-export const veils = [{ seed: 4.2, low: 215, swing: 60, tall: 190, folds: 40 }, { seed: 1.1, low: 372, swing: 80, tall: 300, folds: 52 }];
-export function veil({ seed, low, swing, tall, folds }: (typeof veils)[number], time: number) {
-  const next = random(`veil-${seed}`);
-  const points = Array.from({ length: folds + 1 }, (_, i) => {
-    const t = i / folds;
-    const along = t * 5.2;
-    const odd = i % 2;
-    const x = (t * 1.16 - 0.08) * 1900 + wave(along * 1.4 + time * 0.05, seed) * 85 + (odd ? 11 : 0);
-    const foot = low + wave(along * 0.8 - time * 0.035, seed * 2.3) * swing + (odd ? 13 : 0);
-    const force = Math.max(0.16, 0.62 + 0.55 * wave(along * 1.3 + time * 0.1, seed * 7.3));
-    return { x, foot, high: tall * force * (0.82 + next() * 0.36), jag: [0, next() * 0.02, next() * 0.09, next() * 0.13, 0] };
+const steps = [1, 0.7, 0.43, 0.2, 0.05];
+const ray = (x: number, sharp: number) => Math.abs(Math.sin(x)) ** sharp;
+export const veils = [{ seed: 5.6, low: 170, swing: 60, tall: 230, span: 1 }, { seed: 0.4, low: 290, swing: 100, tall: 430, span: 1.06 }];
+export function veil({ seed, low, swing, tall, span }: (typeof veils)[number], time: number) {
+  const count = 300;
+  const points = Array.from({ length: count + 1 }, (_, i) => {
+    const t = i / count;
+    const x = (t * 1.14 - 0.07) * 1900 * span + Math.sin(t * 9 + seed + time * 0.05) * 80;
+    const foot = low + Math.sin(t * 4.6 + seed - time * 0.035) * swing + Math.sin(t * 9 + seed + 1.35 + time * 0.05) * 20;
+    const body = 0.52 + 0.3 * Math.sin(t * 6.2 + seed * 2.1 + time * 0.08);
+    const rays = 0.46 + 0.5 * ray(t * 15 + seed + time * 0.045, 4) + 0.3 * ray(t * 26 + seed * 2 - time * 0.06, 5);
+    return { x, foot, high: tall * Math.max(0.1, body) * rays };
   });
-  return Array.from({ length: 8 }, (_, n) => {
-    const [band, side] = [n >> 1, n & 1];
-    return points.slice(0, -1).map((a, i) => {
-      if (i % 2 !== side) return "";
-      const b = points[i + 1];
-      const y = (at: typeof a, cut: number) => at.foot - at.high * (cuts[cut] + at.jag[cut]);
-      return poly([[a.x, y(a, band)], [b.x, y(b, band)], [b.x, y(b, band + 1)], [a.x, y(a, band + 1)]]);
-    }).join("");
+  return steps.map((step) => {
+    const top = points.map(({ x, foot, high }) => [x, foot - high * step] as [number, number]);
+    const edge = points.map(({ x, foot }) => [x, foot] as [number, number]).reverse();
+    return poly([...top, ...edge]);
   });
 }

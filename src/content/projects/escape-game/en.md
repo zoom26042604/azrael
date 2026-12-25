@@ -1,6 +1,6 @@
 ---
 title: "Escape game"
-summary: "Get into a house, then into a computer, one riddle at a time."
+summary: "An escape game in the browser: ten minutes to get into a house, then into the computer hidden inside."
 role: "I built the interface: the house seen at an angle, the computer desktop and its windows, the server room, the hints, the sign-in and ranking pages."
 ---
 

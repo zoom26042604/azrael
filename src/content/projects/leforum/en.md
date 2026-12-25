@@ -1,10 +1,12 @@
 ---
 title: "LeForum"
-summary: "A complete forum in Go, written without a framework."
+summary: "A complete discussion forum, with accounts, categories, votes and notifications, written in Go."
 role: "I built the sign-up and sign-in, with Google and GitHub, the server side of the topics, the admin area and the dark theme."
 ---
 
 ## A real forum
+
+LeForum is a discussion site. You open a topic, others reply and vote, and everyone is told when someone answers them.
 
 Topics, replies, categories, votes and notifications. You create an account with an address, or come in with Google or GitHub. There is a light and a dark theme, and the site remembers the choice.
 

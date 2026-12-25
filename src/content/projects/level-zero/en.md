@@ -1,6 +1,6 @@
 ---
 title: "Level Zero"
-summary: "A role-playing game played in a terminal."
+summary: "A role-playing game in the terminal: pick a hero, leave the village, fight and gear up."
 role: "I built the items: the weapons, the potions and the inventory, with their documentation."
 ---
 

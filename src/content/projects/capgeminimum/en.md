@@ -1,10 +1,12 @@
 ---
 title: "Capgeminimum"
-summary: "A connected foosball table that counts goals, with its cluster on a Raspberry Pi."
+summary: "A connected foosball table: sensors count the goals, a site handles players, tournaments and the ranking."
 role: "I was on infrastructure: the automatic Raspberry Pi setup with Ansible, the Kubernetes cluster and the three Helm packages."
 ---
 
 ## A table that keeps score
+
+Capgeminimum turns an ordinary foosball table into a connected game. The table counts goals by itself, and a site keeps the players, matches, tournaments and ranking. We built it as a team during a hackathon.
 
 The hackathon’s brief: make a foosball table smart. Two ultrasonic sensors watch the goals. When the ball passes, the measured distance drops at once: that is a goal. The sensor must then be ignored for almost two seconds, or the same ball counts several times. The score shows on a small screen.
 

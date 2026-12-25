@@ -1,10 +1,12 @@
 ---
 title: "Groupie Tracker"
-summary: "Un site pour chercher un artiste, relié à une source de données externe."
+summary: "Un site pour découvrir des groupes de musique : leurs membres, leurs albums et leurs concerts sur une carte."
 role: "J’ai développé la recherche avec ses suggestions, les filtres, et une bonne part de la mise en page et de la navigation."
 ---
 
 ## Le site
+
+Groupie Tracker est un site pour découvrir des groupes de musique à partir d’une source de données en ligne.
 
 On cherche un groupe, on ouvre sa page et on voit ses membres, ses débuts, son premier album et ses concerts sur une carte. La page d’accueil tire dix artistes au hasard. La recherche propose des noms pendant qu’on écrit, et des filtres trient par date de création, premier album, nombre de membres ou lieu.
 

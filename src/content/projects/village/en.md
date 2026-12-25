@@ -1,6 +1,6 @@
 ---
 title: "Village"
-summary: "My oldest school project: a game in C++."
+summary: "A role-playing game in C++: pick a hero, gear up in the village and go down to fight in the mine."
 role: "I built the game window and its screens: the menu, the class choice, the shop with its inventory, the pause and the mine."
 ---
 
