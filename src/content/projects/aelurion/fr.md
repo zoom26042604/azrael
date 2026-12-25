@@ -1,27 +1,31 @@
 ---
 title: "Aelurion"
-summary: "Un jeu d’action exigeant sur Roblox, où le serveur a toujours le dernier mot."
-role: "J’ai tout fait seul : l’univers, les combats, les ennemis, et le serveur qui vérifie chaque action."
+summary: "Un jeu de rôle et d’action sur Roblox : neuf dieux chats vous donnent neuf vies, et chaque mort vous en retire une."
+role: "Je le développe seul : l’univers, les déplacements, le combat, les animations et l’inventaire."
 ---
 
 ## Le jeu
 
-Aelurion est un jeu d’action exigeant sur Roblox. On explore un monde hostile, on affronte des ennemis difficiles et on meurt souvent. L’histoire, les neuf dieux et les neuf peuples sont inventés pour le jeu.
+Aelurion est un jeu de rôle et d’action en ligne, sur Roblox, dans un monde médiéval sombre où les chats sont sacrés. On crée un héros, on choisit l’un des neuf peuples, puis on part explorer, se battre à l’épée et devenir plus fort. Le jeu est dur exprès, dans l’esprit de Deepwoken : on y meurt, et chaque mort compte.
 
-C’est mon plus gros projet personnel.
+## Neuf vies
 
-## Ne jamais croire le joueur
+C’est l’idée du jeu. Au départ, neuf dieux chats bénissent le héros. Chaque bénédiction est à la fois une vie et un petit pouvoir. À chaque mort, un dieu choisi au hasard l’abandonne, et son pouvoir part avec lui.
 
-Dans un jeu en ligne, on ne peut pas croire ce que dit l’ordinateur du joueur : il est chez lui, il peut le modifier. Ici, il envoie seulement des intentions, « je frappe » ou « j’esquive », jamais un résultat. Le serveur vérifie la forme de la demande, son rythme, la distance et l’état du personnage, puis il décide.
+Quand il n’en reste plus, l’âme tombe dans le Knephas, l’au-delà. Là, il faut réussir l’épreuve d’un dieu pour regagner sa confiance et revenir à la vie. Mourir dans le Knephas, c’est perdre le personnage pour de bon.
 
-Attendre cette réponse rendrait le jeu mou. L’écran montre donc le geste tout de suite, et se corrige si le serveur n’est pas d’accord.
+## Où j’en suis
 
-## Régler sans casser
+Le jeu est en plein développement. On peut déjà courir, glisser, franchir des obstacles, grimper aux murs et s’accrocher aux rebords. Le combat à l’épée a ses enchaînements, ses feintes, ses parades et ses esquives. On s’entraîne contre des mannequins, et il y a un premier inventaire.
 
-Les valeurs d’équilibrage sont rangées dans des fichiers de réglages, à part du code. Je peux rendre un ennemi plus rapide sans toucher à sa logique. Les fichiers de code, eux, ont une taille limite. Quand l’un d’eux déborde, je le coupe selon ce que fait chaque partie.
+Les ennemis, la carte, les quêtes et les neuf vies sont écrits, mais pas encore dans le jeu.
 
-## Un univers écrit à part
+## Un monde inventé
 
-Le monde est décrit dans un dossier commun avec Knephas, mon autre jeu : la création, les dieux, les peuples, les noms, et les règles à ne pas contredire. Quand deux jeux partagent une histoire, il faut un seul endroit qui a raison.
+Ommara, la première chatte, avait neuf vies. Elle les a données une par une pour créer le soleil, la lune, les montagnes et le reste. De chaque vie est né un dieu, et chaque dieu a réveillé un peuple. J’ai écrit cette histoire à part, dans un livre de règles partagé avec mon autre jeu, Knephas, pour que les deux ne se contredisent jamais.
 
-Je ne montre pas le code  : le jeu est encore en cours.
+## Empêcher la triche
+
+Dans un jeu en ligne, un joueur peut modifier ce qui tourne chez lui. Son ordinateur envoie donc seulement une demande, « je frappe » ou « j’esquive ». Le serveur vérifie qu’elle est possible, puis décide du résultat.
+
+Je ne montre pas le code : le jeu est encore en cours.

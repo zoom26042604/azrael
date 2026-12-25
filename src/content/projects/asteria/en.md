@@ -1,14 +1,14 @@
 ---
 title: "Asteria"
-summary: "A platform for playing tabletop role-playing games online, built by a student team."
+summary: "A site for playing tabletop role-playing games remotely: your characters, your games and an online table."
 role: "I handle the infrastructure: architecture, hosting choice, budget. On the site, I built the navigation bar, the home page, the sign-in, account and tables pages, and their mobile version."
 ---
 
 ## The project
 
-Asteria is a platform for playing tabletop role-playing games online. It brings together a site that presents the game, a space for players and their characters, and a table where the game is played. It is a YDAYS project: a team of students, several trades, time taken from the school year. It started in September 2025 and is still going.
+Asteria is a platform for playing tabletop role-playing games remotely. You discover the world on the site, create an account, prepare your characters, then join a table where the game is played with others.
 
-I wear two hats: infrastructure, and a good share of the site.
+It is a YDAYS project: a team of students from several trades, with time taken from the school year. It started in September 2025 and is still going. I wear two hats: infrastructure, and a good share of the site.
 
 ## Deciding before renting
 

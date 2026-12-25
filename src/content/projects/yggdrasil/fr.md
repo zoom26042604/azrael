@@ -1,6 +1,6 @@
 ---
 title: "Yggdrasil"
-summary: "Retrouver qui est qui dans un roman, sans se faire gâcher la suite."
+summary: "Une idée d’application pour les lecteurs : retrouver qui est qui dans un roman, sans se gâcher la suite. Projet arrêté."
 role: "J’ai développé les comptes et la connexion, l’espace d’administration, la base de données et l’environnement Docker."
 ---
 

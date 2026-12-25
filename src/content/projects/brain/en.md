@@ -1,10 +1,12 @@
 ---
 title: "Brain"
-summary: "My notes, linked together, and a page to wander through them."
+summary: "My personal notebook, and a page that shows it as a sky of stars and answers my questions."
 role: "I made all of it: the sky of notes, the search, the way notes are shown, and the tests."
 ---
 
 ## A sky of notes
+
+Brain is where I keep everything I learn: lessons, procedures, decisions, projects. It has two parts: the notes themselves, and a web page, on my own server, to browse them, search them and quiz me.
 
 I write my lessons, decisions and procedures in plain text files, linked together. After a few months, a list of files shows nothing any more. This page displays them as a sky: one star per note, one thread per link. You see at once which subjects touch, and which ones I left aside.
 

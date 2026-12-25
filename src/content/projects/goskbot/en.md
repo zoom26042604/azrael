@@ -1,6 +1,6 @@
 ---
 title: "GoskBot"
-summary: "A Discord bot that tells jokes and runs polls."
+summary: "A bot for Discord servers: it tells jokes and runs polls."
 role: "I built all of it: the command dispatcher, the jokes and the polls."
 ---
 

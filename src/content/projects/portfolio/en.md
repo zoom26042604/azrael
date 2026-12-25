@@ -1,10 +1,12 @@
 ---
 title: "This portfolio"
-summary: "The page you are reading right now."
+summary: "This site: a way down underground, year by year, through everything I have made."
 role: "I came up with the site and everything it tells, and I host it on my own server."
 ---
 
 ## The idea
+
+This is the site you are visiting. It shows who I am, my path and all my projects, with a detailed page for each. You go down by lift, and each floor is a year.
 
 The first version dates from December 2025. This one started from scratch a year later, around one idea: people see the surface, but what is underneath interests me. The further down you go, the further back in time, down to the server that runs the page.
 

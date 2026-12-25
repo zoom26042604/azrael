@@ -1,10 +1,12 @@
 ---
 title: "PokeTeammates"
-summary: "Building a good Pokémon team from data."
+summary: "A data analysis to find the best team of six Pokémon."
 role: "I wrote the six analysis notebooks: data cleaning, statistics, types, strengths, weaknesses and the choice of the team."
 ---
 
 ## The question
+
+PokeTeammates is a data analysis project. We start from each Pokémon’s numbers, study them, and a program ends up suggesting a team of six that complete each other.
 
 What is the best team of six Pokémon? Taking the six strongest does not work: if they all fear water, one opponent is enough. You need strengths and weaknesses that complete each other, and that can be computed.
 

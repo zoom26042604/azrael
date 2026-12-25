@@ -6,6 +6,8 @@ role: "J’ai développé la connexion, dont celle avec Google, l’accès aux r
 
 ## L’application
 
+DrinkUp est une application mobile de cocktails, avec des recettes d’un côté et quatre petits jeux de l’autre.
+
 On cherche une recette par nom, par ingrédient ou par catégorie, on ouvre sa fiche et on garde ses favoris. Quand l’inspiration manque, l’application en tire un au hasard. Les recettes viennent d’une base publique en ligne, TheCocktailDB.
 
 On peut créer un compte avec une adresse ou avec Google, puis relier les deux.

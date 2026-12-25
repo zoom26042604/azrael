@@ -10,6 +10,25 @@ stack:
   - "Roblox"
   - "Luau"
 schemes:
+  - title: { fr: "Neuf dieux, neuf vies", en: "Nine gods, nine lives" }
+    nodes:
+      - { id: a, figure: shield, tone: lamp, x: 0, y: 0, fr: "Neuf dieux|vous bénissent", en: "Nine gods|bless you" }
+      - { id: b, figure: sword, tone: ember, x: 1.1, y: 0, fr: "On se bat,|on meurt", en: "You fight,|you die" }
+      - { id: c, figure: ash, tone: celadon, x: 2.2, y: 0, fr: "Un dieu|s’en va", en: "A god|turns away" }
+      - { id: d, figure: castle, tone: lamp, x: 3.3, y: 0, fr: "Sans dieu,|l’au-delà", en: "No god left,|the afterlife" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Un univers, deux jeux", en: "One world, two games" }
+    nodes:
+      - { id: a, figure: books, tone: lamp, x: 0, y: 0.5, fr: "Un livre|des règles", en: "One rule|book" }
+      - { id: b, figure: sword, tone: ember, x: 1.4, y: 0, fr: "Aelurion,|le combat", en: "Aelurion,|the fight" }
+      - { id: c, figure: ash, tone: celadon, x: 1.4, y: 1, fr: "Knephas,|le silence", en: "Knephas,|the silence" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: a, to: c, step: 2 }
+    after: 4
   - title: { fr: "Le serveur a le dernier mot", en: "The server has the last word" }
     nodes:
       - { id: a, figure: pad, tone: ember, x: 0, y: 0, fr: "Le joueur|demande à frapper", en: "The player|asks to strike" }
@@ -20,23 +39,4 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
-  - title: { fr: "Quatre questions avant de dire oui", en: "Four questions before saying yes" }
-    nodes:
-      - { id: a, figure: clipboard, tone: lamp, x: 0, y: 0, fr: "La demande|a-t-elle un sens ?", en: "Does the request|make sense?" }
-      - { id: b, figure: bolt, tone: ember, x: 1.1, y: 0, fr: "Arrive-t-elle|trop vite ?", en: "Is it coming|too fast?" }
-      - { id: c, figure: signpost, tone: celadon, x: 2.2, y: 0, fr: "Est-il assez|près ?", en: "Are they|close enough?" }
-      - { id: d, figure: shield, tone: lamp, x: 3.3, y: 0, fr: "Est-il en état|de le faire ?", en: "Are they in|a state to?" }
-    links:
-      - { from: a, to: b, step: 1 }
-      - { from: b, to: c, step: 2 }
-      - { from: c, to: d, step: 3 }
-    after: 2
-  - title: { fr: "Un univers, deux jeux", en: "One world, two games" }
-    nodes:
-      - { id: a, figure: books, tone: lamp, x: 0, y: 0.5, fr: "Un livre|des règles", en: "One rule|book" }
-      - { id: b, figure: sword, tone: ember, x: 1.4, y: 0, fr: "Aelurion,|le combat", en: "Aelurion,|the fight" }
-      - { id: c, figure: ash, tone: celadon, x: 1.4, y: 1, fr: "Knephas,|le silence", en: "Knephas,|the silence" }
-    links:
-      - { from: a, to: b, step: 1 }
-      - { from: a, to: c, step: 2 }
-    after: 4
+    after: 5

@@ -1,10 +1,12 @@
 ---
 title: "Capgeminimum"
-summary: "Un baby-foot connecté qui compte les buts, avec son cluster sur Raspberry Pi."
+summary: "Un baby-foot connecté : des capteurs comptent les buts, un site gère les joueurs, les tournois et le classement."
 role: "J’étais à l’infrastructure : l’installation automatique du Raspberry Pi avec Ansible, le cluster Kubernetes et les trois paquets Helm."
 ---
 
 ## Un baby-foot qui compte
+
+Capgeminimum transforme un baby-foot ordinaire en jeu connecté. La table compte les buts toute seule, et un site garde les joueurs, les matchs, les tournois et le classement. Nous l’avons construit en équipe pendant un hackathon.
 
 Le sujet du hackathon : rendre un baby-foot intelligent. Deux capteurs à ultrasons surveillent les buts. Quand la balle passe devant, la distance mesurée chute d’un coup : c’est un but. Il faut ensuite ignorer le capteur presque deux secondes, sinon la même balle compte plusieurs fois. Le score s’affiche sur un petit écran.
 

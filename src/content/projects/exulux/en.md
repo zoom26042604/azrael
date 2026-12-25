@@ -1,12 +1,14 @@
 ---
 title: "Exulux"
-summary: "A Windows application that helps you build your character in Path of Exile 2."
+summary: "A Windows application that advises a Path of Exile 2 player: what to take, what to wear, what to throw away."
 role: "I built all of it: the app, the link with the Path of Building engine, the reading of screenshots, the installer and the updates."
 ---
 
-## The problem
+## The application
 
-In Path of Exile 2, a character has hundreds of settings, and an item found on the ground can change everything. You still have to know it. Exulux keeps my characters, says what to take next during the campaign, and compares the item I just found with the one I wear. You copy it from the game, or give a screenshot the app can read.
+Exulux is an assistant for Path of Exile 2, a game where you build a character out of hundreds of settings. You save your characters in it, and the application answers the two questions that keep coming back: what should I take next, and is this item I just found better than mine?
+
+To compare an item, you copy it from the game, or give a screenshot the application can read. It shows what you gain and what you lose. Everything stays on the computer.
 
 ## Not rewriting what already exists
 

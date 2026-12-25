@@ -1,10 +1,12 @@
 ---
 title: "Exercices Java"
-summary: "Trois séries d’exercices pour apprendre à bien découper un programme."
+summary: "Trois séries d’exercices de cours pour apprendre la programmation objet, jusqu’à un restaurant de burgers."
 role: "J’ai écrit toutes les solutions, des bases de l’objet jusqu’aux modèles de conception du restaurant."
 ---
 
 ## Trois séries
+
+Ce sont mes exercices de cours en Java, réunis dans un dépôt. Chacun est un petit programme qui répond à un problème précis. Mis bout à bout, ils montrent comment on passe d’un code qui marche à un code qu’on peut faire évoluer.
 
 La première pose les bases avec des animaux et leurs maîtres : qu’est-ce qui est commun, qu’est-ce qui change ? La deuxième prend les cinq principes SOLID, un dossier pour chacun, des devis et factures jusqu’aux notifications. La troisième applique sept modèles de conception à un restaurant de burgers.
 

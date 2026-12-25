@@ -1,27 +1,31 @@
 ---
 title: "Aelurion"
-summary: "A demanding action game on Roblox, where the server always has the last word."
-role: "I made all of it: the world, the combat, the enemies, and the server that checks every action."
+summary: "An action role-playing game on Roblox: nine cat gods give you nine lives, and every death takes one away."
+role: "I am building it alone: the world, the movement, the combat, the animations and the inventory."
 ---
 
 ## The game
 
-Aelurion is a demanding action game on Roblox. You explore a hostile world, face difficult enemies and die often. The story, the nine gods and the nine peoples are made up for the game.
+Aelurion is an online action role-playing game on Roblox, in a dark medieval world where cats are sacred. You create a hero, pick one of nine peoples, then set out to explore, fight with a sword and grow stronger. The game is hard on purpose, in the spirit of Deepwoken: you die in it, and every death counts.
 
-It is my biggest personal project.
+## Nine lives
 
-## Never trusting the player
+This is the idea of the game. At the start, nine cat gods bless the hero. Each blessing is both a life and a small power. With every death, a god picked at random turns away, and the power goes too.
 
-In an online game, you cannot believe what the player’s computer says: it is in their home, they can change it. Here it only sends intentions, "I strike" or "I dodge", never a result. The server checks the shape of the request, its pace, the distance and the character’s state, then decides.
+When none are left, the soul falls into the Knephas, the afterlife. There, you must pass a god’s trial to win back their trust and return to life. Dying in the Knephas means losing the character for good.
 
-Waiting for that answer would make the game feel soft. So the screen shows the move at once, and corrects itself if the server disagrees.
+## Where it stands
 
-## Tuning without breaking
+The game is in full development. You can already run, slide, vault over obstacles, climb walls and hang from ledges. Sword fighting has its combos, feints, parries and dodges. You train against dummies, and there is a first inventory.
 
-Balance values are kept in settings files, away from the code. I can make an enemy faster without touching its logic. Code files have a size limit. When one overflows, I cut it by what each part does.
+The enemies, the map, the quests and the nine lives are written down, but not in the game yet.
 
-## A world written apart
+## An invented world
 
-The world is described in a folder shared with Knephas, my other game: the creation, the gods, the peoples, the names, and the rules not to contradict. When two games share a story, one place has to be right.
+Ommara, the first cat, had nine lives. She gave them away one by one to make the sun, the moon, the mountains and the rest. From each life a god was born, and each god woke a people. I wrote this story separately, in a rule book shared with my other game, Knephas, so the two never contradict each other.
+
+## Keeping cheaters out
+
+In an online game, players can change what runs on their own machine. So their computer only sends a request, “I strike” or “I dodge”. The server checks that it is possible, then decides the result.
 
 I do not show the code: the game is still in progress.

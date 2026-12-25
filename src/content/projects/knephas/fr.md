@@ -1,12 +1,16 @@
 ---
 title: "Knephas"
-summary: "Une aventure à énigmes en 3D, dans l’au-delà du monde d’Aelurion."
-role: "J’ai tout fait seul : l’histoire, les énigmes, les règles du jeu et les niveaux générés par script."
+summary: "Une aventure à énigmes en 3D : vous êtes mort, neuf dieux vous ont abandonné, et il faut les convaincre un par un."
+role: "Je le développe seul : l’histoire, les énigmes, les règles du jeu et les niveaux générés par script."
 ---
 
 ## Le jeu
 
-On se réveille dans l’au-delà, abandonné par neuf dieux chats, et il faut réussir leurs épreuves pour revivre. Knephas est une aventure à énigmes en 3D, faite avec Godot. Elle partage son univers avec Aelurion, mais c’est l’opposé : lent, silencieux, sans combat.
+Knephas est une aventure à énigmes en 3D, pour un joueur, faite avec Godot. On se réveille dans l’au-delà sans se souvenir de son nom. Pour revivre, il faut retrouver les sanctuaires de neuf dieux chats et réussir l’épreuve de chacun. Aucune ne se joue comme la précédente : porter une flamme dans le noir, suivre une piste, traverser un lac gelé, résoudre une énigme.
+
+On avance avec une petite lanterne. Elle éclaire le chemin, mais elle attire aussi les Creux, des âmes qui ont échoué et ne savent plus qui elles sont. On ne les combat pas, on les évite.
+
+Le premier chapitre se joue du début à la fin, en vingt minutes environ. Les huit autres épreuves restent à construire. L’histoire se passe dans le monde d’Aelurion, mon autre jeu, du côté des morts.
 
 ## Des règles qu’on peut tester seules
 

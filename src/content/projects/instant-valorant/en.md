@@ -1,10 +1,12 @@
 ---
 title: "Instant Valorant"
-summary: "A personal game library, in PHP and without a framework."
+summary: "A site to keep your video game collection, with play time, levels and achievements."
 role: "I built the foundation with Docker, the accounts and roles, the games, the library, the achievements and the admin area."
 ---
 
 ## The application
+
+Instant Valorant is a site where everyone keeps their video game collection. Despite its name, it is not about a single game.
 
 You keep your games in a library, with time played and date added. You can take a game from the catalogue, only once, or create your own entry. Each game has levels and achievements, and the first one unlocks by itself when you add it.
 

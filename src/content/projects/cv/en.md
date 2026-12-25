@@ -1,10 +1,12 @@
 ---
 title: "My CV"
-summary: "A CV written like code: one text, two versions."
+summary: "My CV and its site: a single text that produces the internship and apprenticeship versions."
 role: "I made all of it: the layout of the CV, its two versions, the PDF check and the site."
 ---
 
 ## One mistake, fixed twice
+
+This project makes my CV and puts it online. I write the content once, a program turns it into two PDFs, one for an internship and one for an apprenticeship, and a small site lets you read and download them.
 
 Keeping two CVs by hand means fixing a mistake in one and forgetting it in the other. Here, the CV is a single text file, written with Typst. One setting picks the internship or apprenticeship version, and both PDFs come from the same text. A date changed once is changed everywhere.
 

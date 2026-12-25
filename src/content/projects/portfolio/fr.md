@@ -1,10 +1,12 @@
 ---
 title: "Ce portfolio"
-summary: "La page que vous êtes en train de lire."
+summary: "Ce site : une descente sous terre, année par année, à travers tout ce que j’ai fabriqué."
 role: "J’ai imaginé le site et tout ce qu’il raconte, et je l’héberge sur mon propre serveur."
 ---
 
 ## L’idée
+
+C’est le site que vous parcourez. Il présente qui je suis, mon parcours et tous mes projets, avec une page détaillée pour chacun. On y descend en ascenseur, et chaque étage est une année.
 
 La première version date de décembre 2025. Celle-ci est repartie de zéro un an plus tard, autour d’une idée : on voit la surface, mais c’est le dessous qui m’intéresse. Plus on descend, plus on remonte dans le temps, jusqu’au serveur qui fait tourner la page.
 

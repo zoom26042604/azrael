@@ -1,10 +1,12 @@
 ---
 title: "Toolbox"
-summary: "The commands I wrote to look after my Linux PC."
+summary: "A command-line toolbox: create a project, tidy my files, back up my work."
 role: "I made all of it: every command, the installation and the Sunday task."
 ---
 
 ## Gestures repeated too often
+
+Toolbox is a set of small commands I wrote for my Linux computer. Each replaces a chore I used to do by hand, and runs as one line in the terminal.
 
 Creating a project in the right place with the right files, seeing where all my repositories stand, saving work not sent yet, tidying downloads: after repeating these gestures, I turned them into commands. They are written in Bash and Python, and kept in a repository with their install script.
 

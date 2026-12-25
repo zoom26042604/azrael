@@ -1,10 +1,12 @@
 ---
 title: "Éco-slogan"
-summary: "Un petit jeu sur l’impact de ce qu’on mange."
+summary: "Un petit jeu contre le gaspillage : soixante secondes pour décider quel aliment on sauve et lequel on jette."
 role: "J’ai choisi et décrit les aliments, puis repris à la main l’interface que l’outil avait générée."
 ---
 
 ## Le jeu
+
+Éco-slogan est un petit jeu dans le navigateur, pour parler du gaspillage alimentaire sans faire la leçon.
 
 Une pomme tachée, une banane trop mûre, du pain rassis : on sauve ou on jette ? On a soixante secondes pour trier le plus d’aliments possible. Après chaque choix, le jeu dit ce qu’on pouvait en faire, une compote ou du pain perdu. Beaucoup de ce qu’on jette était encore bon, et c’est tout le sujet.
 

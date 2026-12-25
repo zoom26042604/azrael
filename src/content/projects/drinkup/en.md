@@ -6,6 +6,8 @@ role: "I built the sign-in, Google included, the access to recipes, the favourit
 
 ## The app
 
+DrinkUp is a mobile cocktail app, with recipes on one side and four small games on the other.
+
 You look for a recipe by name, ingredient or category, open its page and keep favourites. When inspiration is missing, the app picks one at random. Recipes come from a public online database, TheCocktailDB.
 
 You can create an account with an address or with Google, then link the two.

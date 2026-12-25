@@ -1,10 +1,12 @@
 ---
 title: "Toolbox"
-summary: "Les commandes que j’ai écrites pour entretenir mon PC sous Linux."
+summary: "Une boîte à outils en ligne de commande : créer un projet, ranger mes fichiers, sauvegarder mon travail."
 role: "J’ai tout fait : chaque commande, l’installation et la tâche du dimanche."
 ---
 
 ## Des gestes refaits trop souvent
+
+Toolbox est un ensemble de petites commandes que j’ai écrites pour mon ordinateur sous Linux. Chacune remplace une corvée que je faisais à la main, et s’utilise en une ligne dans le terminal.
 
 Créer un projet au bon endroit avec les bons fichiers, voir où en sont tous mes dépôts, mettre à l’abri le travail pas encore envoyé, ranger les téléchargements : à force de refaire ces gestes, j’en ai fait des commandes. Elles sont écrites en Bash et en Python, et rangées dans un dépôt avec leur script d’installation.
 
