@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import type { Lang } from "../lib/i18n";
+import { dictionary, formatPeriod, projectPath, routes } from "../lib/i18n";
+import { inLayer, layerOrder, loadProjects } from "../lib/projects";
+import Figure from "./Figure.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const other: Lang = lang === "fr" ? "en" : "fr";
+const projects = await loadProjects(lang);
+---
+<Base lang={lang} title={t.listTitle} description={t.listIntro} paths={routes.list} body="list">
+  <header class="bar"><a href={routes.home[lang]}>{t.back}</a><a href={routes.list[other]} hreflang={other} lang={other}>{t.otherLang}</a></header>
+  <main id="main">
+    <h1>{t.listTitle}</h1>
+    <p class="lead">{t.listIntro}</p>
+    {layerOrder.map((layer) => (
+      <section class:list={["shelf", layer]}>
+        <h2>{t.layers[layer].name}</h2>
+        <ul>
+          {inLayer(projects, layer).map(({ slug, data, story }) => (
+            <li class={`tone-${data.tone}`}>
+              <Figure name={data.figure} />
+              <div><h3><a href={projectPath(lang, slug)}>{story.data.title}</a></h3><p>{story.data.summary}</p><p class="small">{data.stack.slice(0, 4).join(", ")}, {formatPeriod(lang, data.start, data.end, data.ongoing)}</p></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</Base>

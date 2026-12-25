@@ -1,0 +1,54 @@
+---
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import type { Lang } from "../lib/i18n";
+import { dictionary, formatPeriod, projectPath, routes } from "../lib/i18n";
+import type { Project } from "../lib/projects";
+import { ridge } from "../lib/rough";
+import Cave from "./Cave.astro";
+import Figure from "./Figure.astro";
+
+interface Props { lang: Lang; project: Project; above?: Project; below?: Project }
+const { lang, project: { slug, data, story }, above, below } = Astro.props;
+const t = dictionary[lang];
+const other: Lang = lang === "fr" ? "en" : "fr";
+const { Content } = await render(story);
+const repository = (url: string) => url.split("/").at(-1);
+---
+<Base lang={lang} title={story.data.title} description={story.data.summary} paths={{ fr: projectPath("fr", slug), en: projectPath("en", slug) }} body={`project ${data.layer}`}>
+  <header class="bar"><a href={`${routes.home[lang]}#${data.layer}`}>{t.back}</a><a href={projectPath(other, slug)} hreflang={other} lang={other}>{t.otherLang}</a></header>
+  <main id="main">
+    <div class="opening">
+      <div class="title"><h1>{story.data.title}</h1><p class="lead">{story.data.summary}</p></div>
+      <div class:list={["room", "large", "lit", `tone-${data.tone}`]} data-open={slug}><div class="cave"><Cave seed={slug} wide /><Figure name={data.figure} /></div></div>
+    </div>
+    <div class="deep">
+      <svg class="cut" viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path class="cut-earth" transform="translate(0 20)" d={ridge(slug, 2400, 90, 74)} /></svg>
+      {data.path && (
+        <section class="path" aria-label={t.howItRuns}>
+          <ol>{data.path.map((step, i) => <li class={i % 2 ? "tone-celadon" : "tone-ember"}><Figure name={step.figure} /><span>{step[lang]}</span></li>)}</ol>
+        </section>
+      )}
+      <div class="columns">
+        <div class="prose"><Content /></div>
+        <aside class="facts">
+          <dl>
+          <div><dt>{t.myPart}</dt><dd>{story.data.role}</dd></div>
+          <div><dt>{t.when}</dt><dd>{formatPeriod(lang, data.start, data.end, data.ongoing)}</dd></div>
+          <div><dt>{t.madeWith}</dt><dd>{data.stack.join(", ")}</dd></div>
+          </dl>
+          <div class="out">
+            {data.site && <a class="button" href={data.site}>{t.visit}</a>}
+            {data.code.length === 1 && <a class:list={[data.site ? "plain" : "button"]} href={data.code[0]}>{t.code}</a>}
+            {data.code.length > 1 && <Fragment><p>{t.code}</p><ul>{data.code.map((url) => <li><a href={url}>{repository(url)}</a></li>)}</ul></Fragment>}
+            {data.code.length === 0 && <p>{t.privateCode}</p>}
+          </div>
+        </aside>
+      </div>
+      <nav class="next">
+        {above && <a class="go-up" href={projectPath(lang, above.slug)}><span>{t.above}</span><b>{above.story.data.title}</b></a>}
+        {below && <a class="go-down" href={projectPath(lang, below.slug)}><span>{t.below}</span><b>{below.story.data.title}</b></a>}
+      </nav>
+    </div>
+  </main>
+</Base>

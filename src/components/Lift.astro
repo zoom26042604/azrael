@@ -1,0 +1,39 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary } from "../lib/i18n";
+import { layerOrder } from "../lib/projects";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const floors = [
+  { id: "surface", floor: "0", name: t.surface },
+  ...layerOrder.map((id) => ({ id: id as string, floor: t.layers[id].floor, name: t.layers[id].name })),
+  { id: "contact", floor: "−5", name: t.contactFloor },
+];
+---
+<div class="shaft" aria-hidden="true">
+  <div class="cabin">
+    <svg viewBox="0 0 120 170">
+      <path class="cage-back" d="M8 26H112V158H8Z" />
+      <path class="glow" d="M50 34H70L104 154H16Z" />
+      <g class="rider">
+        <path class="hair" d="M40 66Q36 44 60 42Q84 44 80 66L84 92Q72 98 60 96Q48 98 36 92Z" />
+        <path class="shirt" d="M32 154V112Q34 96 52 94H68Q86 96 88 112V154Z" />
+        <path class="skin" d="M53 84H67V100Q60 106 53 100Z" />
+        <path class="skin" d="M46 62Q46 52 60 52T74 62V76Q72 90 60 91Q48 90 46 76Z" />
+        <path class="hair" d="M44 66Q44 50 60 50Q76 50 76 66Q70 58 60 56Q50 58 44 66ZM47 76Q50 82 60 80Q70 82 73 76Q74 92 60 94Q46 92 47 76Z" />
+        <path class="glasses" d="M49 64H58V72H49ZM62 64H71V72H62ZM58 67H62" />
+      </g>
+      <path class="cage" d="M8 26V158M112 26V158M8 116H112M36 116V158M60 116V158M84 116V158" />
+      <path class="cage-roof" d="M2 28L20 12H100L118 28Z" />
+      <path class="cage-floor" d="M2 156H118V168H2Z" />
+      <path class="hook" d="M60 0V14" />
+    </svg>
+  </div>
+</div>
+<nav class="panel" aria-label={t.lift}>
+  {floors.map(({ id, floor, name }) => (
+    <a href={`#${id}`} data-to={id}><b aria-hidden="true">{floor}</b><span>{name}</span></a>
+  ))}
+</nav>

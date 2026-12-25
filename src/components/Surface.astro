@@ -1,0 +1,62 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary, links, routes } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const other: Lang = lang === "fr" ? "en" : "fr";
+const windows = (xs: number[], ys: number[], w = 16, h = 26) => xs.flatMap((x) => ys.map((y) => `M${x} ${y}h${w}v${h}h${-w}Z`)).join("");
+const stars = [[8, 14], [21, 7], [34, 19], [47, 9], [58, 24], [71, 6], [88, 12], [94, 30], [15, 36]];
+---
+<section class="surface" id="surface" data-floor aria-label={t.surface}>
+  <div class="sky" aria-hidden="true">
+    <svg class="stars" width="100%" height="100%">
+      {stars.map(([x, y], i) => (
+        <svg x={`${x}%`} y={`${y}%`} overflow="visible"><path transform={`scale(${0.6 + (i % 3) * 0.3}) rotate(${i * 17})`} d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" /></svg>
+      ))}
+    </svg>
+    <div class="sun"></div>
+    <svg class="hills far" viewBox="0 0 1600 300" preserveAspectRatio="none"><path d="M0 170L120 128L260 160L420 92L560 148L700 110L860 156L1030 78L1180 130L1330 96L1480 142L1600 104V300H0Z" /></svg>
+  </div>
+  <div class="hello">
+    <h1><span>Nathan</span> <span>Ferre</span></h1>
+    <p class="intro">{t.intro}</p>
+    <p class="looking">{t.looking}</p>
+    <p class="actions">
+      <a class="button" href={links.cv}>{t.seeCv}</a>
+      <a class="plain" href="#b3">{t.goDown}</a>
+    </p>
+  </div>
+  <a class="language" href={routes.home[other]} hreflang={other} lang={other}>{t.otherLang}</a>
+  <div class="ground" aria-hidden="true">
+    <svg class="hills near" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0 96L150 70L330 112L520 60L700 104L900 74L1090 118L1290 66L1450 100L1600 78V200H0Z" /></svg>
+    <svg class="town" viewBox="0 0 900 380">
+      <g class="ink"><path d="M8 382V214L72 158L136 214V382ZM150 382V196H300V382ZM318 382V238H386V206H374V178H386V160H398V136H410V114H422V92L436 20L450 92V114H462V136H474V160H486V178H498V206H486V238H560V382ZM576 382V230L640 176L704 230V382Z" /></g>
+      <path class="brick" d="M18 380V220L72 172L126 220V380Z" /><path class="roof" d="M4 218L72 154L140 218L130 230L72 178L14 230Z" />
+      <path class="brick-2" d="M158 380V206H292V380Z" /><path class="roof" d="M146 188H304V208H146Z" />
+      <path class="brick" d="M328 380V248H552V380Z" /><path class="roof" d="M318 234H562V252H318Z" />
+      <path class="brick-2" d="M384 246V186H488V246Z" /><path class="brick" d="M396 186V144H476V186Z" /><path class="brick-2" d="M408 144V104H464V144Z" /><path class="roof" d="M420 104L436 26L452 104Z" />
+      <path class="stonework" d="M380 182H492V190H380ZM392 140H480V148H392ZM404 100H468V108H404Z" />
+      <path class="ink" d="M398 246V214a10 10 0 0 1 20 0V246ZM426 246V214a10 10 0 0 1 20 0V246ZM454 246V214a10 10 0 0 1 20 0V246ZM408 186V166a8 8 0 0 1 16 0V186ZM448 186V166a8 8 0 0 1 16 0V186ZM428 144V126a8 8 0 0 1 16 0V144Z" />
+      <path class="ink" d="M412 380V320a28 28 0 0 1 56 0V380Z" /><path class="lit" d="M356 288h22v36h-22zM502 288h22v36h-22z" />
+      <path class="brick-2" d="M586 380V236L640 190L694 236V380Z" /><path class="roof" d="M572 234L640 172L708 234L698 246L640 196L582 246Z" />
+      <path class="lit" d={windows([42, 84], [240, 292]) + windows([178, 217, 256], [228, 278]) + windows([606, 658], [256])} />
+      <path class="stonework" d="M38 268H62V273H38ZM80 268H104V273H80ZM174 256H198V261H174ZM213 256H237V261H213ZM252 256H276V261H252Z" />
+      <path class="ink" d="M206 380V332H240V380ZM626 380V318H656V380Z" />
+      <path class="ink" d="M752 380L758 232H768L774 380Z" /><path class="leaves" d="M690 218Q700 176 742 182Q764 150 800 178Q838 180 836 218Q800 238 764 230Q722 240 690 218Z" />
+      <path class="ink" d="M806 380V332H812V380ZM892 380V332H898V380Z" /><path class="net" d="M812 338H892V372H812ZM828 338V372M844 338V372M860 338V372M876 338V372M812 350H892M812 361H892" />
+      <path class="ball" d="M842 296a11 11 0 1 0 .1 0Z" />
+      <path class="ink cat-roof" d="M222 188Q216 168 230 160L229 148L237 153H246L254 148L253 162Q262 172 258 188Z" /><path class="tail" d="M256 184Q276 184 272 166" />
+    </svg>
+    <div class="tower">
+      <svg viewBox="0 0 200 380">
+        <path class="frame-back" d="M100 60L176 380M100 60L24 380" />
+        <path class="frame" d="M66 380L92 70M134 380L108 70M74 300H126M80 220H120M86 140H114M74 300L120 220M126 300L80 220M80 220L114 140M120 220L86 140" />
+        <g class="wheel"><circle cx="100" cy="56" r="40" /><path d="M100 16V96M60 56H140M72 28L128 84M128 28L72 84" /><circle class="hub" cx="100" cy="56" r="8" /></g>
+        <path class="roof" d="M58 380V338H142V380Z" />
+      </svg>
+    </div>
+    <div class="turf"></div>
+  </div>
+</section>

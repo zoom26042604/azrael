@@ -1,0 +1,15 @@
+---
+import { figures, type FigureName } from "../lib/figures";
+
+interface Props { name: FigureName; class?: string }
+const { name, class: extra } = Astro.props;
+const layers = figures[name];
+---
+<svg class:list={["figure", extra]} viewBox="-10 -14 120 128" aria-hidden="true">
+  <g class="edge">
+    {layers.map(([, path, stroke, cap]) => <path d={path} class={stroke ? "line" : undefined} stroke-width={stroke ? stroke + 6 : 6} stroke-linecap={cap} />)}
+  </g>
+  {layers.map(([tone, path, stroke, cap]) => stroke
+    ? <path d={path} class:list={["line", `s-${tone}`]} stroke-width={stroke} stroke-linecap={cap} />
+    : <path d={path} class={`t-${tone}`} />)}
+</svg>
