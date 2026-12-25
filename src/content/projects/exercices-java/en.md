@@ -4,6 +4,12 @@ summary: "Three sets of exercises to learn how to split a program well."
 role: "Solo, course work."
 ---
 
-Object basics, then one folder per SOLID principle, then seven design patterns applied to a restaurant.
+## Three series
 
-I used them again later: in Wishtris, a factory creates the pieces.
+The first lays the basics with animals and their owners: what is shared, what changes? The second takes the five SOLID principles, one folder each, from quotes and invoices to notifications. The third applies seven design patterns to a burger restaurant.
+
+## Why a restaurant
+
+A design pattern learned alone looks like vocabulary. In a restaurant, each one answers a real need. A factory makes the burgers, a builder puts a sandwich together step by step. There is only one payment terminal, so only one object. Delivery changes method without changing the order. Subscribed customers hear about promotions. An adapter reads old sales in another format, and a facade hides all this behind one button: confirm.
+
+I used them again afterwards. In Wishtris a factory creates the pieces, and in GoskBot each command is an object.

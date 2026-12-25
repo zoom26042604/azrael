@@ -9,3 +9,14 @@ stack:
   - "Maven"
 code:
   - https://github.com/zoom26042604/Wishtris
+schemes:
+  - title: { fr: "Une demi-seconde de jeu", en: "Half a second of play" }
+    nodes:
+      - { id: a, figure: bolt, tone: lamp, x: 0, y: 0, fr: "Le temps passe", en: "Time passes" }
+      - { id: b, figure: bricks, tone: ember, x: 1.1, y: 0, fr: "La pièce descend|d’une case", en: "The piece drops|one square" }
+      - { id: c, figure: wall, tone: celadon, x: 2.2, y: 0, fr: "Elle touche :|elle se fixe", en: "It touches:|it locks" }
+      - { id: d, figure: chart, tone: lamp, x: 3.3, y: 0, fr: "Une ligne pleine|disparaît", en: "A full line|disappears" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }

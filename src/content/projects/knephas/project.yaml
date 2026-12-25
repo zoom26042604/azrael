@@ -8,3 +8,25 @@ stack:
   - "Godot 4"
   - "GDScript"
   - "Blender"
+schemes:
+  - title: { fr: "Neuf dieux, neuf épreuves", en: "Nine gods, nine trials" }
+    nodes:
+      - { id: a, figure: ash, tone: ember, x: 0, y: 0, fr: "On se réveille|dans l’au-delà", en: "You wake up|in the afterlife" }
+      - { id: b, figure: castle, tone: lamp, x: 1.1, y: 0, fr: "L’épreuve|d’un dieu chat", en: "A cat god’s|trial" }
+      - { id: c, figure: key, tone: celadon, x: 2.2, y: 0, fr: "Un morceau|de l’histoire", en: "A piece of|the story" }
+      - { id: d, figure: leaf, tone: lamp, x: 3.3, y: 0, fr: "Revenir|à la vie", en: "Coming back|to life" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Le même script, le même décor", en: "Same script, same scenery" }
+    nodes:
+      - { id: a, figure: terminal, tone: ember, x: 0, y: 0, fr: "Un script", en: "A script" }
+      - { id: b, figure: dice, tone: lamp, x: 1.2, y: 0, fr: "Un tirage fixé|à l’avance", en: "A draw fixed|in advance" }
+      - { id: c, figure: castle, tone: celadon, x: 2.4, y: 0, fr: "Le niveau", en: "The level" }
+      - { id: d, figure: clipboard, tone: ember, x: 3.6, y: 0, fr: "On voit ce qui|a vraiment changé", en: "You see what|really changed" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 3

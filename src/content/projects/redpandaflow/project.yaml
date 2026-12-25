@@ -28,6 +28,39 @@ schemes:
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
-      - { from: b, to: d, step: 3, fr: "SignalR", en: "SignalR", bend: down }
+      - { from: b, to: d, step: 3 }
     zones:
       - { x: [3.2, 3.2], y: [0, 0], fr: "Réseau fermé", en: "Closed network" }
+  - title: { fr: "Les règles au centre, le reste autour", en: "Rules in the middle, the rest around them" }
+    nodes:
+      - { id: a, figure: browser, tone: ember, x: 0, y: 0, fr: "Demande|reçue", en: "Request|received" }
+      - { id: b, figure: clipboard, tone: lamp, x: 1.1, y: 0, fr: "Ce qu’on|veut faire", en: "What we|want to do" }
+      - { id: c, figure: shield, tone: celadon, x: 2.2, y: 0, fr: "Règles|du métier", en: "Business|rules" }
+      - { id: d, figure: disks, tone: ember, x: 3.3, y: 0, fr: "Enregistrement", en: "Saving" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: b, to: d, step: 3, bend: down }
+    after: 2
+  - title: { fr: "Un jeton qui ne sert qu’une fois", en: "A token that works only once" }
+    nodes:
+      - { id: a, figure: key, tone: lamp, x: 0, y: 0, fr: "Connexion", en: "Sign-in" }
+      - { id: b, figure: badge, tone: celadon, x: 1.1, y: 0, fr: "Accès court,|15 minutes", en: "Short access,|15 minutes" }
+      - { id: c, figure: gears, tone: ember, x: 2.2, y: 0, fr: "Renouvelé|en silence", en: "Renewed|quietly" }
+      - { id: d, figure: lock, tone: lamp, x: 3.3, y: 0, fr: "Ancien jeton|réutilisé : refus", en: "Old token|reused: refused" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 3
+  - title: { fr: "Avant chaque publication", en: "Before every release" }
+    nodes:
+      - { id: a, figure: lock, tone: ember, x: 0, y: 0, fr: "Aucun secret|oublié ?", en: "Any secret|left behind?" }
+      - { id: b, figure: gears, tone: lamp, x: 1.1, y: 0, fr: "Le code|compile", en: "The code|builds" }
+      - { id: c, figure: clipboard, tone: celadon, x: 2.2, y: 0, fr: "Les tests|passent", en: "Tests|pass" }
+      - { id: d, figure: helm, tone: ember, x: 3.3, y: 0, fr: "Image Docker|publiée", en: "Docker image|published" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 4

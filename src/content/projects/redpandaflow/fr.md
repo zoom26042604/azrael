@@ -4,18 +4,24 @@ summary: "Des tableaux de tâches partagés, qui bougent en direct chez tout le 
 role: "À deux. J’ai fait 94 commits sur 156 côté serveur, 86 sur 103 côté interface et 17 sur 20 pour l’infrastructure."
 ---
 
-## Tout bouge en direct
+## Le projet
 
-Quand quelqu’un déplace une carte, les autres la voient bouger sans recharger la page. Les notifications arrivent de la même façon.
+RedPandaFlow est un tableau de tâches partagé, dans l’esprit de Trello. Une équipe a un espace de travail, avec des tableaux, des colonnes et des cartes. Une carte porte une description, une liste à cocher, des étiquettes, des commentaires et des personnes. On peut chercher, archiver et relire l’activité.
 
-## Des règles à l’abri
+Le plus intéressant est ce qui se passe à plusieurs. Quand quelqu’un déplace une carte, elle bouge aussi chez les autres, sans recharger la page. On voit qui est présent, et les notifications arrivent par le même chemin : une connexion qui reste ouverte entre le navigateur et le serveur, avec SignalR.
 
-Côté serveur, les règles du métier ne connaissent ni la base de données ni le web. On peut donc les tester seules. Côté infrastructure, deux réseaux séparés : l’API est la seule à toucher les deux, donc la base n’est jamais exposée.
+## Les règles d’abord
+
+Le serveur est découpé en quatre parties. Au centre, les règles du métier ne connaissent ni la base de données ni le web. Autour, une partie décrit ce qu’on peut demander, une autre parle à PostgreSQL, la dernière reçoit les demandes. Je peux donc tester une règle sans lancer de base, et changer un outil sans réécrire le reste.
 
 ## La connexion, mon plus gros morceau
 
-Le jeton d’accès dure peu, et le navigateur le garde hors de portée du JavaScript. Celui qui le renouvelle change à chaque usage : si un ancien revient, c’est sans doute qu’il a été volé, et on le détecte. Les essais trop rapprochés sont ralentis.
+Le jeton d’accès dure quinze minutes. Celui qui le renouvelle dure sept jours et change à chaque usage. Si un ancien jeton réapparaît, c’est sans doute qu’il a été volé : on le repère et on refuse. Les deux sont rangés dans des cookies que le JavaScript de la page ne peut pas lire. Au-delà de cinq essais par minute, le serveur fait patienter.
 
-## Ce qui manque
+## Livrer sans surprise
 
-Avant chaque publication, les contrôles automatiques cherchent des secrets oubliés, compilent et lancent les tests. Il reste une limite : les tests couvrent la logique, pas encore l’API avec sa vraie base.
+Une seule commande lance l’ensemble. Il y a deux réseaux séparés : l’API est la seule à toucher les deux, donc la base n’est jamais exposée. Elle démarre aussi après la base, et pas avant, grâce à un contrôle de santé.
+
+À chaque envoi de code, des contrôles cherchent un secret oublié, compilent, testent, puis publient l’image. Des scripts sauvegardent et restaurent la base.
+
+Il reste deux limites. Les tests couvrent la logique, pas encore l’API avec sa vraie base. Et la mise en ligne se fait encore à la main.

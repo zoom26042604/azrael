@@ -6,12 +6,22 @@ role: "Projet personnel. Tous les commits sont de moi."
 
 ## Le problème
 
-Dans Path of Exile 2, un personnage a des centaines de réglages, et un objet trouvé par terre peut tout changer. Exulux garde les personnages, dit quoi prendre ensuite et compare l’objet qu’on vient de trouver avec celui qu’on porte.
+Dans Path of Exile 2, un personnage a des centaines de réglages, et un objet trouvé par terre peut tout changer. Encore faut-il le savoir. Exulux garde mes personnages, dit quoi prendre ensuite pendant la campagne et compare l’objet que je viens de trouver avec celui que je porte. On le copie depuis le jeu, ou on donne une capture d’écran que l’application sait lire.
 
 ## Ne pas réécrire ce qui existe
 
-Les formules du jeu sont très complexes, et une référence libre existe déjà : Path of Building. Plutôt que de tout réécrire en Python, je fais tourner son vrai moteur à l’intérieur de l’application. Les chiffres affichés sont donc les siens.
+Les formules du jeu sont très complexes, et une référence libre existe déjà : Path of Building, écrit en Lua. Tout réécrire en Python aurait donné des chiffres presque justes, donc faux. Je fais donc tourner son vrai moteur à l’intérieur de l’application, sans son interface. Les dégâts et la résistance affichés sont les siens.
 
-## Tenir dans la durée
+L’écran est une page web, servie par le programme lui-même et montrée dans une fenêtre Windows. Le serveur n’écoute que l’ordinateur où il tourne.
 
-Les données de chaque saison du jeu sont séparées du code : une mise à jour du jeu modifie des fichiers de données, pas la logique. L’application a un installeur et se met à jour. Une nouvelle version n’est publiée que si les contrôles automatiques passent, avec une empreinte pour vérifier le fichier téléchargé.
+## Suivre un jeu qui bouge
+
+Chaque saison du jeu a son dossier : dates, récompenses, noms des objets. Quand une mise à jour sort, je change ces fichiers, pas la logique. Une commande recalcule alors des personnages de référence et dit ce qui est cassé, ce qui a changé et ce qui est intact.
+
+Le journal du jeu peut aussi être lu, pour suivre le niveau et la zone. C’est éteint au départ, et les lignes de discussion sont ignorées. Rien ne quitte le PC.
+
+## Livrer pour de vrai
+
+Exulux est fait pour être installé par d’autres que moi. L’installeur ne demande pas les droits d’administrateur. Une mise à jour ne télécharge que les fichiers changés, et chacun est comparé à une empreinte. Si la nouvelle version ne démarre pas, la précédente revient seule.
+
+L’installeur est passé de 140 à 39 Mo en livrant des images déjà préparées, et le premier démarrage est plus rapide.

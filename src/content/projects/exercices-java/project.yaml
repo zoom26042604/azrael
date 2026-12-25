@@ -6,3 +6,27 @@ figure: coffee
 tone: lamp
 stack:
   - "Java"
+schemes:
+  - title: { fr: "Commander un burger", en: "Ordering a burger" }
+    nodes:
+      - { id: a, figure: coffee, tone: lamp, x: 0, y: 0, fr: "Une commande", en: "An order" }
+      - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "Une fabrique|fait le burger", en: "A factory|makes the burger" }
+      - { id: c, figure: badge, tone: celadon, x: 2.2, y: 0, fr: "Un seul terminal|encaisse", en: "One terminal|takes payment" }
+      - { id: d, figure: signpost, tone: lamp, x: 3.3, y: 0, fr: "Livraison|au choix", en: "Choice of|delivery" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Un principe par dossier", en: "One principle per folder" }
+    nodes:
+      - { id: a, figure: sheet, tone: ember, x: 0, y: 0, fr: "Devis|et factures", en: "Quotes|and invoices" }
+      - { id: b, figure: chart, tone: lamp, x: 1, y: 0, fr: "Remises|par client", en: "Discounts|per client" }
+      - { id: c, figure: safe, tone: celadon, x: 2, y: 0, fr: "Comptes|bancaires", en: "Bank|accounts" }
+      - { id: d, figure: clipboard, tone: ember, x: 3, y: 0, fr: "Imprimantes", en: "Printers" }
+      - { id: e, figure: bubbles, tone: lamp, x: 4, y: 0, fr: "Notifications", en: "Notifications" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+      - { from: d, to: e, step: 4 }
+    after: 1

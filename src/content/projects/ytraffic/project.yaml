@@ -12,5 +12,23 @@ stack:
 code:
   - https://github.com/Goosen5/Ytraffic
   - https://github.com/zoom26042604/ytraffic-front
+schemes:
+  - title: { fr: "D’une question à une courbe", en: "From a question to a curve" }
+    nodes:
+      - { id: a, figure: metro, tone: lamp, x: 0, y: 0, fr: "Une ligne|et une station", en: "A line|and a station" }
+      - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "Le modèle|de l’équipe", en: "The team’s|model" }
+      - { id: c, figure: chart, tone: celadon, x: 2.2, y: 0, fr: "L’affluence,|heure par heure", en: "Crowding,|hour by hour" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+  - title: { fr: "23 h et minuit sont voisins", en: "11 pm and midnight are neighbours" }
+    nodes:
+      - { id: a, figure: clipboard, tone: ember, x: 0, y: 0, fr: "Pour un ordinateur,|23 et 0 sont loin", en: "To a computer,|23 and 0 are far" }
+      - { id: b, figure: gears, tone: lamp, x: 1.4, y: 0, fr: "On place l’heure|sur un cercle", en: "The hour goes|on a circle" }
+      - { id: c, figure: bubbles, tone: celadon, x: 2.8, y: 0, fr: "Elles se|touchent", en: "They|touch" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+    after: 3
 shots:
   - { src: ./accueil.png, fr: "La page d’accueil", en: "The home page" }

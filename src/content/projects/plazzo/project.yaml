@@ -33,3 +33,27 @@ schemes:
       - { from: w, to: s, step: 3 }
       - { from: w, to: h, step: 3 }
       - { from: w, to: d, step: 3 }
+  - title: { fr: "Trois copies, deux supports, une ailleurs", en: "Three copies, two media, one elsewhere" }
+    nodes:
+      - { id: a, figure: rack, tone: ember, x: 0, y: 0, fr: "Les serveurs", en: "The servers" }
+      - { id: b, figure: safe, tone: celadon, x: 1.1, y: 0, fr: "Copie locale,|chaque nuit", en: "Local copy,|every night" }
+      - { id: c, figure: lighthouse, tone: lamp, x: 2.2, y: 0, fr: "Copie prévue|dans le cloud", en: "Copy planned|in the cloud" }
+      - { id: d, figure: clipboard, tone: ember, x: 3.3, y: 0, fr: "Test chaque mois", en: "Tested monthly" }
+    links:
+      - { from: a, to: b, step: 1, planned: true }
+      - { from: b, to: c, step: 2, planned: true }
+      - { from: c, to: d, step: 3, planned: true }
+    after: 3
+  - title: { fr: "L’application de l’agence", en: "The agency’s application" }
+    nodes:
+      - { id: a, figure: browser, tone: ember, x: 0, y: 0, fr: "Le site,|avec une carte", en: "The site,|with a map" }
+      - { id: b, figure: sharp, tone: lamp, x: 1.2, y: 0, fr: "L’API des biens|et des offres", en: "The API for homes|and offers" }
+      - { id: c, figure: disks, tone: celadon, x: 2.4, y: 0, fr: "PostgreSQL", en: "PostgreSQL" }
+      - { id: d, figure: snake, tone: ember, x: 3.6, y: 0, fr: "Analyses|en Python", en: "Python|analysis" }
+      - { id: e, figure: chart, tone: lamp, x: 3.6, y: 1, fr: "Prix et biens|les plus vus", en: "Prices and most|viewed homes" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+      - { from: d, to: e, step: 4 }
+    after: 4

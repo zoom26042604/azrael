@@ -13,10 +13,32 @@ schemes:
   - title: { fr: "Une question, et le passage qui y répond", en: "A question, and the passage that answers it" }
     nodes:
       - { id: a, figure: bubbles, tone: ember, x: 0, y: 0, fr: "Une question", en: "A question" }
-      - { id: b, figure: books, tone: lamp, x: 1, y: 0, fr: "Mes notes", en: "My notes" }
-      - { id: c, figure: clipboard, tone: celadon, x: 2, y: 0, fr: "Le passage|qui répond", en: "The passage|that answers" }
-      - { id: d, figure: browser, tone: ember, x: 3, y: 0, fr: "Recopié,|avec sa source", en: "Copied out,|with its source" }
+      - { id: b, figure: books, tone: lamp, x: 1.1, y: 0, fr: "Mes notes", en: "My notes" }
+      - { id: c, figure: clipboard, tone: celadon, x: 2.2, y: 0, fr: "Le passage|qui répond", en: "The passage|that answers" }
+      - { id: d, figure: browser, tone: ember, x: 3.3, y: 0, fr: "Recopié,|avec sa source", en: "Copied out,|with its source" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
+  - title: { fr: "D’une note à un décor", en: "From a note to a stage" }
+    nodes:
+      - { id: a, figure: sheet, tone: lamp, x: 0, y: 1, fr: "Une note,|en texte simple", en: "A note,|in plain text" }
+      - { id: b, figure: books, tone: ember, x: 1.4, y: 0, fr: "Un tableau de liens|devient des affiches", en: "A table of links|becomes posters" }
+      - { id: c, figure: clipboard, tone: celadon, x: 1.4, y: 1, fr: "Une liste à cocher|devient une scène", en: "A checklist|becomes a scene" }
+      - { id: d, figure: signpost, tone: lamp, x: 1.4, y: 2, fr: "Un schéma écrit|devient un dessin", en: "A written diagram|becomes a drawing" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: a, to: c, step: 2 }
+      - { from: a, to: d, step: 3 }
+    after: 3
+  - title: { fr: "Les fichiers d’abord", en: "Files first" }
+    nodes:
+      - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Mes fichiers", en: "My files" }
+      - { id: b, figure: browser, tone: celadon, x: 1.3, y: 0, fr: "La page|qui les montre", en: "The page|that shows them" }
+      - { id: c, figure: leaf, tone: ember, x: 2.6, y: 0, fr: "La page|disparaît", en: "The page|goes away" }
+      - { id: d, figure: books, tone: lamp, x: 2.6, y: 1, fr: "Les notes|sont toujours là", en: "The notes|are still there" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: a, to: d, step: 3, bend: down }
+    after: 4

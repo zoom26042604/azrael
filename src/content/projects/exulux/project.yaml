@@ -15,10 +15,34 @@ schemes:
   - title: { fr: "D’un objet trouvé à une réponse", en: "From an item to an answer" }
     nodes:
       - { id: a, figure: clipboard, tone: lamp, x: 0, y: 0, fr: "Objet copié|du jeu", en: "Item copied|from the game" }
-      - { id: b, figure: snake, tone: celadon, x: 1, y: 0, fr: "Exulux,|en Python", en: "Exulux,|in Python" }
-      - { id: c, figure: gears, tone: ember, x: 2, y: 0, fr: "Moteur de|Path of Building", en: "Path of Building’s|engine" }
-      - { id: d, figure: monitor, tone: celadon, x: 3, y: 0, fr: "Réponse|à l’écran", en: "Answer|on screen" }
+      - { id: b, figure: snake, tone: celadon, x: 1.1, y: 0, fr: "Exulux,|en Python", en: "Exulux,|in Python" }
+      - { id: c, figure: gears, tone: ember, x: 2.2, y: 0, fr: "Moteur de|Path of Building", en: "Path of Building’s|engine" }
+      - { id: d, figure: monitor, tone: celadon, x: 3.3, y: 0, fr: "Réponse|à l’écran", en: "Answer|on screen" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
+  - title: { fr: "Le jeu change, le code reste", en: "The game changes, the code stays" }
+    nodes:
+      - { id: a, figure: potion, tone: ember, x: 0, y: 0, fr: "Le jeu reçoit|une mise à jour", en: "The game|gets a patch" }
+      - { id: b, figure: folders, tone: lamp, x: 1.2, y: 0, fr: "On remplace|les données", en: "The data|is replaced" }
+      - { id: c, figure: gears, tone: celadon, x: 2.4, y: 0, fr: "Mes personnages|sont recalculés", en: "My characters|are recomputed" }
+      - { id: d, figure: signpost, tone: ember, x: 3.6, y: 0, fr: "Cassé, changé|ou intact", en: "Broken, changed|or intact" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 3
+  - title: { fr: "Une mise à jour qui sait revenir en arrière", en: "An update that can step back" }
+    nodes:
+      - { id: a, figure: terminal, tone: lamp, x: 0, y: 0, fr: "Nouvelle|version", en: "New|version" }
+      - { id: b, figure: clipboard, tone: ember, x: 1.1, y: 0, fr: "Les tests|passent", en: "Tests|pass" }
+      - { id: c, figure: lock, tone: celadon, x: 2.2, y: 0, fr: "Empreinte|vérifiée", en: "Fingerprint|checked" }
+      - { id: d, figure: monitor, tone: lamp, x: 3.3, y: 0, fr: "L’application|démarre", en: "The app|starts" }
+      - { id: e, figure: safe, tone: ember, x: 3.3, y: 1, fr: "Sinon, l’ancienne|revient", en: "If not, the old|one returns" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+      - { from: d, to: e, step: 4 }
+    after: 4

@@ -6,12 +6,20 @@ role: "En équipe (YDAYS). Je m’occupe de l’infrastructure, et j’ai fait 4
 
 ## Le projet
 
-Asteria réunit un site vitrine, un espace joueur et une table de jeu de rôle en ligne. Le projet a commencé en septembre 2025 et continue.
+Asteria est une plateforme pour jouer au jeu de rôle en ligne. Elle réunit un site qui présente le jeu, un espace pour le joueur et ses personnages, et une table où la partie se joue. C’est un projet YDAYS : une équipe d’étudiants, plusieurs métiers, du temps pris sur l’année. Il a commencé en septembre 2025 et continue.
+
+J’y ai deux casquettes : l’infrastructure, et une bonne part du site.
 
 ## Décider avant de louer
 
-Côté infrastructure, j’ai décrit l’architecture visée, comparé des hébergeurs et chiffré le budget. Ces documents sont lus par des gens qui ne sont pas techniciens : il faut des schémas, des coûts et des alternatives, pas du jargon. Chaque grande décision est notée avec sa raison, pour ne pas la rediscuter plus tard.
+Avant de louer quoi que ce soit, j’ai écrit l’architecture visée, comparé des hébergeurs, chiffré le budget et étudié le nom de domaine. Ces documents sont lus par des gens qui ne sont pas techniciens. Un mot comme « conteneur » ne les aide pas. Un schéma, un prix et une autre solution possible, si.
 
-## Le site vitrine
+Chaque grande décision est notée avec sa raison. Six mois plus tard, quand quelqu’un demande pourquoi, la réponse existe, et on ne rejoue pas la discussion.
 
-Je l’ai développé en Angular. Les pages publiques sont préparées à l’avance pour s’afficher vite, et seules celles qui dépendent du joueur sont construites dans le navigateur.
+## Le site
+
+Je l’ai développé avec Angular. Les pages publiques sont préparées à l’avance : elles s’affichent vite et les moteurs de recherche les lisent sans effort. Les pages qui dépendent du joueur, elles, sont construites dans son navigateur. Choisir page par page évite de payer partout le prix de la solution la plus lourde.
+
+## Le cœur du jeu
+
+La première API a été écrite avec Express. L’équipe construit maintenant un service de jeu en Java, où les règles sont isolées de tout le reste. Elles ne lisent même pas l’heure du système : on la leur donne. Un test peut donc rejouer exactement la même partie. Cette partie a été commencée par un coéquipier, et j’y ai surtout appris.

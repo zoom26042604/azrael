@@ -479,7 +479,7 @@ figure { margin: 0; }
   .contact { padding-bottom: 3rem; }
   .scheme .across { display: none; } .scheme .down { display: block; }
   .facts { position: static; }
-  .shots figure { flex-basis: 100%; } .scheme .down { width: 100%; }
+  .shots figure { flex-basis: 100%; } .scheme .down { width: 100%; } .scheme .down.slim { width: min(64%, 15rem); margin-inline: auto; }
   .opening { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 5.5rem 1.25rem 5rem; }
   .columns { grid-template-columns: minmax(0, 1fr); }
   .prose { font-size: 1.15rem; }

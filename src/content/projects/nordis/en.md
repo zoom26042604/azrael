@@ -6,18 +6,22 @@ role: "A team of two, third-year project."
 
 ## The need
 
-The company has five departments, and each should only see what concerns it. We had to build its whole information system from nothing, in virtual machines, then prove that it works.
+Nordis Distribution is a fictional company with five departments. We had to build its information system from nothing, in virtual machines, then prove it works. Proving means a command, a result and a screenshot for every step.
 
-## Separate first
+The network is split in six, and a pfSense firewall decides what goes from one to another. We started there: as long as the network is not safe, nothing you put on it is.
 
-The network is split in six, and a firewall decides what goes from one to another. We started there: as long as the network is not safe, nothing you put on it is.
+## Accounts, by script
 
-A central directory then handles accounts, workstation policies and Windows updates. Shared folders have quotas and rights per department.
+An Active Directory gives every machine its accounts, names, addresses and time. The sixteen users come from a file: a script first checks it without creating anything, then creates each account with its groups and folder. It can be run again, and does not redo what already exists.
 
-## Windows and Linux together
+## Rights you can read
 
-A Debian server joined the same domain: you log in with the same account. Its disks are mirrored, and it gathers the logs of the other machines, so nobody has to look for a fault in five places.
+A right is never given to a person. The person joins their department’s group, and that group has a right on a folder. When someone changes jobs, one line changes. Folders have quotas, sit on mirrored disks, and appear on their own at sign-in.
 
-## Writing for the next person
+A Debian server joined the same domain: you sign in with the same account. It gathers the logs of the Linux machines.
 
-A large part of the work was writing: an operations manual with every step, the incidents we met and how they were solved. The goal was for someone else to take over without us.
+## Twenty-five incidents
+
+The final report describes twenty-five of them, with cause and fix. The most telling: one server is an hour late, and the directory refuses to talk to it. No message says "look at the clock". Since then, time is checked at every start.
+
+What we had no time to do is in there too: the second domain controller, the public zone and the backup. We chose to write it down rather than claim it was done.

@@ -9,3 +9,25 @@ stack:
   - "C++"
   - "SFML"
   - "CMake"
+schemes:
+  - title: { fr: "Toujours plus d’ennemis", en: "Always more enemies" }
+    nodes:
+      - { id: a, figure: badge, tone: lamp, x: 0, y: 0, fr: "Une classe", en: "A class" }
+      - { id: b, figure: coffee, tone: celadon, x: 1.1, y: 0, fr: "Le village|pour se préparer", en: "The village|to get ready" }
+      - { id: c, figure: sword, tone: ember, x: 2.2, y: 0, fr: "La mine|et ses ennemis", en: "The mine|and its enemies" }
+      - { id: d, figure: chart, tone: lamp, x: 3.3, y: 0, fr: "La suivante|en a plus", en: "The next one|has more" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Quatre écrans, un seul allumé", en: "Four screens, only one lit" }
+    nodes:
+      - { id: a, figure: clipboard, tone: lamp, x: 0, y: 0, fr: "Le menu", en: "The menu" }
+      - { id: b, figure: house, tone: celadon, x: 1.1, y: 0, fr: "Le village", en: "The village" }
+      - { id: c, figure: shop, tone: ember, x: 2.2, y: 0, fr: "La boutique", en: "The shop" }
+      - { id: d, figure: sword, tone: lamp, x: 3.3, y: 0, fr: "Le combat", en: "The fight" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 2

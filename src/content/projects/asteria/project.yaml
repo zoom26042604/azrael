@@ -18,9 +18,9 @@ schemes:
   - title: { fr: "Du joueur à sa partie", en: "From the player to the game" }
     nodes:
       - { id: a, figure: dice, tone: ember, x: 0, y: 0, fr: "Les joueurs", en: "Players" }
-      - { id: b, figure: angular, tone: ember, x: 1, y: 0, fr: "Le site", en: "The site" }
-      - { id: c, figure: castle, tone: lamp, x: 2, y: 0, fr: "La table de jeu", en: "The game table" }
-      - { id: d, figure: book, tone: celadon, x: 3, y: 0, fr: "Les parties|enregistrées", en: "Saved|games" }
+      - { id: b, figure: angular, tone: ember, x: 1.1, y: 0, fr: "Le site", en: "The site" }
+      - { id: c, figure: castle, tone: lamp, x: 2.2, y: 0, fr: "La table de jeu", en: "The game table" }
+      - { id: d, figure: book, tone: celadon, x: 3.3, y: 0, fr: "Les parties|enregistrées", en: "Saved|games" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
@@ -35,3 +35,18 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
+    after: 2
+  - title: { fr: "Deux sortes de pages", en: "Two kinds of pages" }
+    nodes:
+      - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Page publique", en: "Public page" }
+      - { id: b, figure: gears, tone: ember, x: 1.2, y: 0, fr: "Préparée|à l’avance", en: "Prepared|in advance" }
+      - { id: c, figure: browser, tone: celadon, x: 2.4, y: 0, fr: "Affichée|tout de suite", en: "Shown|at once" }
+      - { id: d, figure: badge, tone: lamp, x: 0, y: 1, fr: "Page du joueur", en: "Player page" }
+      - { id: e, figure: angular, tone: ember, x: 1.2, y: 1, fr: "Construite dans|le navigateur", en: "Built in|the browser" }
+      - { id: f, figure: browser, tone: celadon, x: 2.4, y: 1, fr: "À jour, avec|ses données", en: "Up to date, with|their data" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: d, to: e, step: 1 }
+      - { from: e, to: f, step: 2 }
+    after: 3

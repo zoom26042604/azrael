@@ -15,8 +15,30 @@ schemes:
   - title: { fr: "Chaque fonction est découpée en trois", en: "Every feature is split in three" }
     nodes:
       - { id: a, figure: disks, tone: lamp, x: 0, y: 0, fr: "D’où viennent|les données", en: "Where the data|comes from" }
-      - { id: b, figure: gears, tone: ember, x: 1, y: 0, fr: "Ce que l’application|en fait", en: "What the app|does with it" }
-      - { id: c, figure: phone, tone: celadon, x: 2, y: 0, fr: "Ce qu’on voit", en: "What you see" }
+      - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "Ce que l’application|en fait", en: "What the app|does with it" }
+      - { id: c, figure: phone, tone: celadon, x: 2.2, y: 0, fr: "Ce qu’on voit", en: "What you see" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
+  - title: { fr: "Une panne devient une phrase", en: "A failure becomes a sentence" }
+    nodes:
+      - { id: a, figure: tower, tone: ember, x: 0, y: 0, fr: "Le réseau|tombe", en: "The network|goes down" }
+      - { id: b, figure: clipboard, tone: lamp, x: 1.2, y: 0, fr: "L’erreur|est traduite", en: "The error|is translated" }
+      - { id: c, figure: phone, tone: celadon, x: 2.4, y: 0, fr: "Un message|clair", en: "A clear|message" }
+      - { id: d, figure: cocktail, tone: lamp, x: 2.4, y: 1, fr: "Les favoris|marchent encore", en: "Favourites|still work" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: b, to: d, step: 3, bend: down }
+    after: 3
+  - title: { fr: "Du code au téléphone", en: "From code to phone" }
+    nodes:
+      - { id: a, figure: terminal, tone: ember, x: 0, y: 0, fr: "Une version|est marquée", en: "A version|is tagged" }
+      - { id: b, figure: key, tone: lamp, x: 1.1, y: 0, fr: "Les clés sont|ajoutées", en: "Keys are|added" }
+      - { id: c, figure: gears, tone: celadon, x: 2.2, y: 0, fr: "L’application|est construite", en: "The app|is built" }
+      - { id: d, figure: phone, tone: ember, x: 3.3, y: 0, fr: "Un fichier par type|de téléphone", en: "One file per type|of phone" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 4

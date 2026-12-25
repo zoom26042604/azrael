@@ -4,6 +4,12 @@ summary: "Trois séries d’exercices pour apprendre à bien découper un progra
 role: "Seul, travaux de cours."
 ---
 
-Les bases de l’objet, puis un dossier par principe SOLID, puis sept modèles de conception appliqués à un restaurant.
+## Trois séries
 
-Je m’en suis resservi ensuite : dans Wishtris, c’est une fabrique qui crée les pièces.
+La première pose les bases avec des animaux et leurs maîtres : qu’est-ce qui est commun, qu’est-ce qui change ? La deuxième prend les cinq principes SOLID, un dossier pour chacun, des devis et factures jusqu’aux notifications. La troisième applique sept modèles de conception à un restaurant de burgers.
+
+## Pourquoi un restaurant
+
+Un modèle de conception appris seul ressemble à du vocabulaire. Dans un restaurant, chacun répond à un vrai besoin. Une fabrique prépare les burgers, un assembleur compose un sandwich étape par étape. Il n’y a qu’un terminal de paiement, donc un seul objet. La livraison change de méthode sans changer la commande. Les clients abonnés sont prévenus des promotions. Un adaptateur lit de vieilles ventes dans un autre format, et une façade cache tout cela derrière un seul bouton : valider.
+
+Je m’en suis resservi ensuite. Dans Wishtris, c’est une fabrique qui crée les pièces, et dans GoskBot, chaque commande est un objet.

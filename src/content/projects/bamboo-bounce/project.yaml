@@ -7,3 +7,36 @@ cat: loaf
 stack:
   - "Unity"
   - "C#"
+schemes:
+  - title: { fr: "Une fiche, un nouvel ennemi", en: "One sheet, a new enemy" }
+    nodes:
+      - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Une fiche|à remplir", en: "A sheet|to fill in" }
+      - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "Le même code|pour tous", en: "The same code|for all" }
+      - { id: c, figure: bamboo, tone: celadon, x: 2.2, y: 0, fr: "Un ennemi|de plus", en: "One more|enemy" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+  - title: { fr: "Une tour sans fin", en: "An endless tower" }
+    nodes:
+      - { id: a, figure: leaf, tone: celadon, x: 0, y: 0, fr: "Une plateforme|sort par le bas", en: "A platform leaves|at the bottom" }
+      - { id: b, figure: gears, tone: lamp, x: 1.1, y: 0, fr: "On la reprend", en: "It is taken|back" }
+      - { id: c, figure: dice, tone: ember, x: 2.2, y: 0, fr: "On tire|sa forme", en: "Its shape|is drawn" }
+      - { id: d, figure: bamboo, tone: celadon, x: 3.3, y: 0, fr: "Elle revient|en haut", en: "It returns|at the top" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 2
+  - title: { fr: "Trois façons de jouer", en: "Three ways to play" }
+    nodes:
+      - { id: a, figure: pad, tone: ember, x: 0, y: 0, fr: "Manette", en: "Gamepad" }
+      - { id: b, figure: terminal, tone: lamp, x: 0, y: 1, fr: "Clavier", en: "Keyboard" }
+      - { id: c, figure: phone, tone: celadon, x: 0, y: 2, fr: "Doigt", en: "Finger" }
+      - { id: d, figure: gears, tone: lamp, x: 1.3, y: 1, fr: "Une seule|intention", en: "One single|intention" }
+      - { id: e, figure: bamboo, tone: celadon, x: 2.6, y: 1, fr: "Le panda|bouge", en: "The panda|moves" }
+    links:
+      - { from: a, to: d, step: 1 }
+      - { from: b, to: d, step: 1 }
+      - { from: c, to: d, step: 1 }
+      - { from: d, to: e, step: 2 }
+    after: 3

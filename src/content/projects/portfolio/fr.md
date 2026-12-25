@@ -6,16 +6,22 @@ role: "Projet personnel."
 
 ## L’idée
 
-La première version date de décembre 2025. Celle-ci est repartie de zéro un an plus tard, autour d’une idée : on voit la surface, mais c’est le dessous qui m’intéresse. Plus on descend, plus on remonte dans le temps, jusqu’au serveur qui fait tourner la page.
+La première version date de décembre 2025. Celle-ci est repartie de zéro un an plus tard, autour d’une idée : on voit la surface, mais c’est le dessous qui m’intéresse. Plus on descend, plus on remonte dans le temps, jusqu’au serveur qui fait tourner la page.
 
-## Des dessins écrits en code
+Le projet s’appelle Azrael, comme mon chat. C’est lui, le chat noir qui se promène ici.
 
-Il n’y a presque aucune image. Les salles, les icônes, les schémas et le paysage sont dessinés en SVG, avec les mêmes couleurs et le même bord coupé aux ciseaux. La saison suit la date, et on peut en changer en haut de la page.
+## Un chat qui marche comme un chat
 
-Luigi se promène vraiment : il cherche un rebord libre, vérifie qu’il ne cache pas de texte, puis il saute. Il y a aussi dix clins d’œil à trouver.
+Une première version dessinée à la main bougeait mal. Celle-ci a un squelette : un bassin, une poitrine, une tête, quatre pattes articulées et une queue. La marche est réglée sur des photographies d’Eadweard Muybridge, qui a décomposé le mouvement d’un chat en 1887. Le reste, le saut, la toilette ou la sieste, passe d’une pose à l’autre.
+
+Avant de sauter, il cherche un rebord libre et vérifie qu’il ne cache pas de texte.
+
+## Le vrai ciel
+
+Le soleil se lève et se couche ici comme à Toulouse. La nuit, la lune montre sa phase du jour. Tout est calculé dans la page, sans demander à un service extérieur. Je l’ai vérifié avec des dates d’éclipses, où la phase est connue d’avance. La saison suit le calendrier, et on peut changer les deux en haut de la page.
 
 ## Léger par choix
 
-Les pages sont préparées à l’avance et servies telles quelles. Il n’y a ni base de données, ni mesure d’audience. Seule la carte postale a besoin d’un petit service à part, qui m’envoie le message et ne garde rien.
+Il n’y a presque aucune image : salles, icônes, schémas et paysage sont dessinés en code. Les pages sont préparées à l’avance, sans base de données ni mesure d’audience. Seule la carte postale a besoin d’un petit service, qui m’envoie le message et ne garde rien.
 
-Chaque projet est un dossier de trois petits fichiers. Pour en ajouter un, j’écris ces fichiers, et la salle se creuse toute seule à la bonne profondeur.
+Chaque projet tient en trois petits fichiers. Je les écris, et la salle se creuse à la bonne profondeur.

@@ -10,9 +10,31 @@ stack:
 schemes:
   - title: { fr: "Le serveur a le dernier mot", en: "The server has the last word" }
     nodes:
-      - { id: a, figure: pad, tone: celadon, x: 0, y: 0, fr: "Le joueur dit :|« je frappe »", en: "The player says:|“I strike”" }
-      - { id: b, figure: shield, tone: lamp, x: 1, y: 0, fr: "Le serveur vérifie|distance et rythme", en: "The server checks|distance and timing" }
-      - { id: c, figure: sword, tone: ember, x: 2, y: 0, fr: "Il décide|du résultat", en: "It decides|the outcome" }
+      - { id: a, figure: pad, tone: ember, x: 0, y: 0, fr: "Le joueur|demande à frapper", en: "The player|asks to strike" }
+      - { id: b, figure: wall, tone: lamp, x: 1.1, y: 0, fr: "Le serveur|vérifie", en: "The server|checks" }
+      - { id: c, figure: sword, tone: celadon, x: 2.2, y: 0, fr: "Il décide|du résultat", en: "It decides|the result" }
+      - { id: d, figure: bubbles, tone: ember, x: 3.3, y: 0, fr: "Tout le monde|voit la même chose", en: "Everyone sees|the same thing" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Quatre questions avant de dire oui", en: "Four questions before saying yes" }
+    nodes:
+      - { id: a, figure: clipboard, tone: lamp, x: 0, y: 0, fr: "La demande|a-t-elle un sens ?", en: "Does the request|make sense?" }
+      - { id: b, figure: bolt, tone: ember, x: 1.1, y: 0, fr: "Arrive-t-elle|trop vite ?", en: "Is it coming|too fast?" }
+      - { id: c, figure: signpost, tone: celadon, x: 2.2, y: 0, fr: "Est-il assez|près ?", en: "Are they|close enough?" }
+      - { id: d, figure: shield, tone: lamp, x: 3.3, y: 0, fr: "Est-il en état|de le faire ?", en: "Are they in|a state to?" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 2
+  - title: { fr: "Un univers, deux jeux", en: "One world, two games" }
+    nodes:
+      - { id: a, figure: books, tone: lamp, x: 0, y: 0.5, fr: "Un livre|des règles", en: "One rule|book" }
+      - { id: b, figure: sword, tone: ember, x: 1.4, y: 0, fr: "Aelurion,|le combat", en: "Aelurion,|the fight" }
+      - { id: c, figure: ash, tone: celadon, x: 1.4, y: 1, fr: "Knephas,|le silence", en: "Knephas,|the silence" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: a, to: c, step: 2 }
+    after: 4

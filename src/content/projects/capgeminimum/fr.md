@@ -4,12 +4,20 @@ summary: "Un baby-foot connecté qui compte les buts, avec son cluster sur Raspb
 role: "En équipe, pendant un hackathon Ynov. J’étais à l’infrastructure."
 ---
 
-## Du but au classement
+## Un baby-foot qui compte
 
-Des capteurs à ultrasons dans les buts, un écran pour le score, puis des tournois et un classement en ligne calculé comme aux échecs : battre plus fort que soi rapporte davantage.
+Le sujet du hackathon : rendre un baby-foot intelligent. Deux capteurs à ultrasons surveillent les buts. Quand la balle passe devant, la distance mesurée chute d’un coup : c’est un but. Il faut ensuite ignorer le capteur presque deux secondes, sinon la même balle compte plusieurs fois. Le score s’affiche sur un petit écran.
 
-## Ma partie : ce qui fait tourner le tout
+Le site gère les joueurs, les tournois et un classement calculé comme aux échecs : battre plus fort que soi rapporte davantage. Un nouveau joueur part à mille points.
 
-J’ai monté un petit cluster Kubernetes sur un Raspberry Pi 5. L’installation est écrite dans un script Ansible : si la carte mémoire meurt, on relance le script au lieu de se souvenir de ce qu’on avait fait.
+## Ma partie : ce qui fait tourner le tout
 
-Chaque service a son propre paquet Helm : l’interface, l’API et la base. On peut donc en mettre un à jour sans toucher aux autres.
+J’étais à l’infrastructure, avec un Raspberry Pi 5 à la place d’un serveur. Plutôt que de tout installer à la main, j’ai écrit un script Ansible : il met le système à jour, installe un Kubernetes léger, puis attend qu’il réponde vraiment avant de se dire fini.
+
+Si la carte mémoire meurt, on en met une autre et on relance le script. Personne n’a besoin de se souvenir de ce que j’avais fait. L’adresse réelle de la machine reste hors du dépôt, qui ne contient qu’un exemple.
+
+## Trois services, trois paquets
+
+Chaque service a son propre paquet Helm. L’interface et l’API peuvent passer d’une à deux copies quand la charge monte. La base garde une seule copie et un disque à elle, parce que ses données doivent survivre à un redémarrage.
+
+On peut donc changer l’interface sans toucher au reste, ce qui compte quand plusieurs personnes travaillent en même temps et contre la montre.

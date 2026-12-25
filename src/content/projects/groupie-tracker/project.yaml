@@ -6,3 +6,21 @@ tone: ember
 stack:
   - "Go"
   - "HTML et CSS"
+schemes:
+  - title: { fr: "Quatre demandes en même temps", en: "Four requests at once" }
+    nodes:
+      - { id: a, figure: gopher, tone: celadon, x: 0, y: 1.5, fr: "Le serveur|démarre", en: "The server|starts" }
+      - { id: b, figure: vinyl, tone: ember, x: 1.3, y: 0, fr: "Artistes", en: "Artists" }
+      - { id: c, figure: signpost, tone: lamp, x: 1.3, y: 1, fr: "Lieux", en: "Places" }
+      - { id: d, figure: clipboard, tone: celadon, x: 1.3, y: 2, fr: "Dates", en: "Dates" }
+      - { id: e, figure: gears, tone: ember, x: 1.3, y: 3, fr: "Relations", en: "Relations" }
+      - { id: f, figure: browser, tone: lamp, x: 2.6, y: 1.5, fr: "Les pages|sont prêtes", en: "Pages|are ready" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: a, to: c, step: 1 }
+      - { from: a, to: d, step: 1 }
+      - { from: a, to: e, step: 1 }
+      - { from: b, to: f, step: 2 }
+      - { from: c, to: f, step: 2 }
+      - { from: d, to: f, step: 2 }
+      - { from: e, to: f, step: 2 }

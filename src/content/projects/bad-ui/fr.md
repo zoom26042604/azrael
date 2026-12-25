@@ -4,6 +4,12 @@ summary: "Un site volontairement pénible à utiliser."
 role: "À trois. J’ai fait 4 commits sur 8."
 ---
 
-Le sujet du cours : faire la pire interface possible. Des couleurs qui se battent, un fond hypnotique, un formulaire qui déborde.
+## La pire interface possible
 
-Pour la rater exprès, il faut savoir ce qui rend une interface agréable, puis faire l’inverse avec application.
+C’était le sujet du cours, et nous l’avons pris au sérieux. Un singe et des confettis en page d’accueil, des couleurs qui se battent, un fond hypnotique, un bouton qui ne sert à rien. Plus loin, un formulaire de contact qui déborde et une page entière sur les lits, sans raison valable.
+
+Le sommet s’appelle « Catch me if you can » : le bouton s’enfuit quand on approche, au milieu de cinquante faux.
+
+## Rater exprès demande du travail
+
+Pour rendre une page pénible, il faut savoir ce qui la rend agréable, puis faire l’inverse avec application. Un bouton doit rester en place, se reconnaître et répondre. Un texte doit se détacher du fond. Un mouvement doit vouloir dire quelque chose. Chaque mauvaise idée ici est une bonne règle, retournée.

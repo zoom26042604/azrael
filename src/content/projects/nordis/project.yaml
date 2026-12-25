@@ -29,17 +29,40 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: b, to: e, step: 2 }
       - { from: b, to: f, step: 2 }
-      - { from: c, to: d, step: 3, fr: "droits", en: "rights" }
+      - { from: c, to: d, step: 3 }
       - { from: f, to: g, step: 3 }
     zones:
       - { x: [2.3, 3.5], y: [0, 2], fr: "À l’intérieur", en: "Inside" }
-  - title: { fr: "Un compte, et tout suit", en: "One account, and the rest follows" }
+  - title: { fr: "Un fichier, seize comptes", en: "One file, sixteen accounts" }
     nodes:
-      - { id: a, figure: badge, tone: lamp, x: 0, y: 0, fr: "Un nouvel|employé", en: "A new|employee" }
-      - { id: b, figure: key, tone: ember, x: 1.1, y: 0, fr: "Un compte dans|son service", en: "An account in|their department" }
-      - { id: c, figure: monitor, tone: celadon, x: 2.2, y: 0, fr: "Un poste déjà|réglé", en: "A workstation|already set up" }
-      - { id: d, figure: folders, tone: lamp, x: 3.3, y: 0, fr: "Ses dossiers,|pas les autres", en: "Their folders,|not the others" }
+      - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "La liste|du personnel", en: "The staff|list" }
+      - { id: b, figure: clipboard, tone: ember, x: 1.1, y: 0, fr: "Contrôle|à blanc", en: "Dry|run" }
+      - { id: c, figure: terminal, tone: celadon, x: 2.2, y: 0, fr: "Le script crée|les comptes", en: "The script makes|the accounts" }
+      - { id: d, figure: folders, tone: lamp, x: 3.3, y: 0, fr: "Groupes, droits|et dossiers", en: "Groups, rights|and folders" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
+    after: 2
+  - title: { fr: "Donner un droit sans nommer personne", en: "Giving access without naming anyone" }
+    nodes:
+      - { id: a, figure: badge, tone: lamp, x: 0, y: 0, fr: "Une personne", en: "A person" }
+      - { id: b, figure: bubbles, tone: celadon, x: 1.1, y: 0, fr: "Son service", en: "Their department" }
+      - { id: c, figure: key, tone: ember, x: 2.2, y: 0, fr: "Un droit sur|un dossier", en: "A right on|a folder" }
+      - { id: d, figure: folders, tone: celadon, x: 3.3, y: 0, fr: "Le dossier", en: "The folder" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 3
+  - title: { fr: "Une heure de retard bloque tout", en: "One hour late blocks everything" }
+    nodes:
+      - { id: a, figure: rack, tone: ember, x: 0, y: 0, fr: "Un serveur retarde|d’une heure", en: "One server is|an hour late" }
+      - { id: b, figure: lock, tone: lamp, x: 1.1, y: 0, fr: "L’annuaire refuse|son ticket", en: "The directory|refuses its ticket" }
+      - { id: c, figure: clipboard, tone: celadon, x: 2.2, y: 0, fr: "La panne|est écrite", en: "The fault|is written down" }
+      - { id: d, figure: chart, tone: ember, x: 3.3, y: 0, fr: "L’heure est vérifiée|à chaque reprise", en: "Time is checked|at every start" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 4

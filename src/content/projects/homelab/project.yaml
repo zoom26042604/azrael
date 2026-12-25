@@ -37,6 +37,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: d, to: e, step: 1 }
       - { from: e, to: f, step: 2 }
+    after: 2
   - title: { fr: "Qui regarde quoi", en: "Who watches what" }
     nodes:
       - { id: a, figure: browser, tone: celadon, x: 0, y: 0, fr: "Chaque site", en: "Every site" }
@@ -47,5 +48,6 @@ schemes:
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
-      - { from: a, to: d, step: 1 }
+      - { from: a, to: d, step: 1, bend: down }
       - { from: d, to: e, step: 2 }
+    after: 3

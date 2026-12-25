@@ -9,3 +9,27 @@ stack:
   - "JLine"
 code:
   - https://github.com/Zeteox/Level-Zero
+schemes:
+  - title: { fr: "Une arme change la façon de se battre", en: "A weapon changes how you fight" }
+    nodes:
+      - { id: a, figure: badge, tone: ember, x: 0, y: 0, fr: "Un héros", en: "A hero" }
+      - { id: b, figure: sword, tone: lamp, x: 1.1, y: 0, fr: "Prend une épée,|un bâton, un bouclier", en: "Takes a sword,|a staff, a shield" }
+      - { id: c, figure: gears, tone: celadon, x: 2.2, y: 0, fr: "L’arme porte|sa manière d’agir", en: "The weapon carries|its way to act" }
+      - { id: d, figure: bolt, tone: ember, x: 3.3, y: 0, fr: "Le combat|l’applique", en: "The fight|applies it" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Trois potions, une fabrique", en: "Three potions, one factory" }
+    nodes:
+      - { id: a, figure: clipboard, tone: lamp, x: 0, y: 1, fr: "Une taille|demandée", en: "A size|is asked for" }
+      - { id: b, figure: gears, tone: ember, x: 1.2, y: 1, fr: "La fabrique", en: "The factory" }
+      - { id: c, figure: potion, tone: celadon, x: 2.5, y: 0, fr: "Petite", en: "Small" }
+      - { id: d, figure: potion, tone: lamp, x: 2.5, y: 1, fr: "Moyenne", en: "Medium" }
+      - { id: e, figure: potion, tone: ember, x: 2.5, y: 2, fr: "Grande", en: "Large" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: b, to: d, step: 2 }
+      - { from: b, to: e, step: 2 }
+    after: 2

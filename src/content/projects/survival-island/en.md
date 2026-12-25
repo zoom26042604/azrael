@@ -4,6 +4,14 @@ summary: "Last thirty days on a desert island, without leaving the terminal."
 role: "A team of two. I made 61 commits out of 66."
 ---
 
-Each day you choose an action: fish, look for water, sleep or explore. Hunger, thirst and tiredness decide the rest, along with rain and wolves.
+## Thirty days
 
-The rules are kept apart from the display, which made it possible to write tests.
+Everything happens in the terminal. Each day you choose: fish, look for water, sleep or explore. Three gauges, hunger, thirst and energy, decide whether you see tomorrow. After thirty days, you win.
+
+## No free choice
+
+Fishing feeds you but tires you. Sleeping rests you, but you wake up hungry and thirsty. Exploring costs the most, and it is the only way to come across something. The island has its say too: rain eases thirst, an animal sometimes comes by and you must flee or hunt, and now and then you find something to keep you going.
+
+## Testing chance
+
+The rules are kept apart from the display. About thirty tests check the game without anyone typing: a gauge never goes past one hundred, the game stops when it should.

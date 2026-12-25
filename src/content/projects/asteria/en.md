@@ -6,12 +6,20 @@ role: "Team project (YDAYS). I handle the infrastructure, and made 47 commits ou
 
 ## The project
 
-Asteria brings together a showcase site, a player area and an online role-playing table. The project started in September 2025 and is still going.
+Asteria is a platform for playing tabletop role-playing games online. It brings together a site that presents the game, a space for players and their characters, and a table where the game is played. It is a YDAYS project: a team of students, several trades, time taken from the school year. It started in September 2025 and is still going.
+
+I wear two hats: infrastructure, and a good share of the site.
 
 ## Deciding before renting
 
-On the infrastructure side, I described the target architecture, compared hosting providers and worked out the budget. These documents are read by people who are not technicians: they need diagrams, costs and alternatives, not jargon. Each major decision is written down with its reason, so that we do not argue about it again later.
+Before renting anything, I wrote down the target architecture, compared hosts, costed the budget and looked into the domain name. These documents are read by people who are not technical. A word like "container" does not help them. A diagram, a price and another possible solution do.
 
-## The showcase site
+Every big decision is written down with its reason. Six months later, when someone asks why, the answer exists, and nobody replays the discussion.
 
-I built it in Angular. Public pages are prepared in advance so they load fast, and only the ones that depend on the player are built in the browser.
+## The site
+
+I built it with Angular. Public pages are prepared in advance: they show up fast and search engines read them easily. Pages that depend on the player are built in their browser. Choosing page by page avoids paying the price of the heaviest solution everywhere.
+
+## The heart of the game
+
+The first API was written with Express. The team is now building a game service in Java, where the rules are kept apart from everything else. They do not even read the system clock: the time is handed to them. So a test can replay exactly the same game. A teammate started this part, and I mostly learned from it.
