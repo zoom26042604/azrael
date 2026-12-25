@@ -1,4 +1,8 @@
 ---
 import Azrael from "./Azrael.astro";
+
+interface Props { flight?: boolean }
+const { flight = false } = Astro.props;
 ---
-<div class="roaming" aria-hidden="true"><div class="roamer" data-roamer hidden><span><Azrael roaming /></span></div></div>
+<div class="roaming" aria-hidden="true"><div class="stage"><div class="roamer" data-roamer hidden><Azrael roaming /></div></div></div>
+{flight && <div class="flight" data-flight><svg aria-hidden="true" width="100%" height="100%"><path /></svg></div>}

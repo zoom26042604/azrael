@@ -1,4 +1,5 @@
 import { releaseAzrael, wakeHiddenCats } from "./azrael";
+import { releaseSnitch } from "./snitch";
 import { changeSeasons, followTheSky, letItFall } from "./season";
 import { watchPause } from "./still";
 
@@ -141,4 +142,5 @@ changeSeasons();
 letItFall();
 followTheSky();
 wakeHiddenCats();
+releaseSnitch();
 releaseAzrael();

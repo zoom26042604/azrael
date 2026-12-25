@@ -2,6 +2,7 @@
 import type { Lang } from "../lib/i18n";
 import { dictionary, links } from "../lib/i18n";
 import { random } from "../lib/rough";
+import { bank, curtain, firs } from "../lib/scenery";
 import { moonPath } from "../lib/sky";
 import Controls from "./Controls.astro";
 import Wink from "./Wink.astro";
@@ -13,6 +14,8 @@ const windows = (xs: number[], ys: number[], w = 16, h = 26) => xs.flatMap((x) =
 const stars = [[6, 12], [17, 5], [39, 8], [50, 17], [57, 7], [93, 16], [97, 34], [4, 40], [46, 34], [53, 46]];
 const next = random("night");
 const field = Array.from({ length: 90 }, () => ({ x: Number((next() * 100).toFixed(1)), y: Number((next() ** 1.4 * 62).toFixed(1)), r: Number((0.8 + next() ** 3 * 2).toFixed(1)) }));
+const veils = [curtain("north", 292, 44, 210, 0.4), curtain("polar", 214, 34, 170, 2.6)];
+const wood = firs("wood", 1900, 58, 70, 132, 292);
 const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 ? 470 : 405 }));
 ---
 <section class="surface" id="surface" data-floor data-surface aria-label={t.surface}>
@@ -22,8 +25,9 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
         <svg x={`${x}%`} y={`${y}%`} overflow="visible"><path class={`twinkle-${i % 4}`} transform={`scale(${0.6 + (i % 3) * 0.3}) rotate(${i * 17})`} d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" /></svg>
       ))}
     </svg>
-    <svg class="aurora" viewBox="0 0 1900 420" preserveAspectRatio="none"><path class="a1" d="M0 150C240 40 420 220 700 120S1180 10 1420 110S1760 190 1900 60V150C1740 270 1600 200 1400 190S960 130 700 210S260 170 0 250Z" /><path class="a2" d="M0 250C260 170 460 290 700 210S1120 130 1400 190S1740 270 1900 150V200C1720 330 1600 260 1400 246S980 200 720 268S260 250 0 306Z" /></svg>
+    <svg class="aurora" viewBox="0 0 1900 420" preserveAspectRatio="none">{veils.map(({ veil, rays: beams, hem }, i) => <g class={`veil-${i}`}><path class="veil" d={veil} /><path class="beams" d={beams} /><path class="hem" d={hem} /></g>)}</svg>
     <svg class="night-stars" width="100%" height="100%">{field.map(({ x, y, r }, i) => <circle class={`twinkle-${i % 5}`} cx={`${x}%`} cy={`${y}%`} r={r} />)}</svg>
+    <svg class="meteor" viewBox="0 0 200 60"><path d="M0 0L186 48A7 7 0 1 1 180 57Z" /></svg>
     <div class="moon">
       <svg viewBox="-300 -300 600 600">
         <defs><clipPath id="lit"><path data-moon="200" d={moonPath(180, 200)} /></clipPath></defs>
@@ -47,7 +51,7 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
   <svg class="range mid" viewBox="0 0 1900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path class="stone" d="M0 150L170 92L330 158L520 84L720 160L930 104L1130 170L1340 100L1540 164L1720 96L1900 150V300H0Z" />
     <path class="glint" d="M170 92L330 158L262 170L220 132ZM520 84L720 160L630 172L570 124ZM930 104L1130 170L1040 184L980 142ZM1340 100L1130 170L1230 184L1300 138ZM1720 96L1540 164L1640 176L1690 132Z" />
-    <path class="firs" d="M27 166l-17 110h34zM76 183l-12 89h24zM124 165l-12 70h24zM149 173l-19 75h38zM204 184l-13 96h26zM245 150l-15 86h30zM292 161l-18 70h36zM354 154l-14 99h28zM395 178l-14 68h28zM422 150l-15 109h30zM474 160l-14 78h28zM524 162l-15 71h30zM582 162l-18 79h36zM606 173l-18 70h36zM656 166l-13 81h26zM707 188l-12 98h24zM765 171l-13 79h26zM801 169l-19 104h38zM846 161l-19 90h38zM904 161l-12 76h24zM928 172l-18 61h36zM991 176l-17 84h34zM1038 150l-19 62h38zM1088 161l-15 67h30zM1136 165l-19 82h38zM1174 172l-16 109h32zM1218 156l-17 78h34zM1251 177l-13 73h26zM1306 182l-17 69h34zM1352 167l-13 79h26zM1409 170l-16 71h32zM1436 190l-14 106h28zM1502 169l-19 70h38zM1549 153l-13 98h26zM1589 175l-12 75h24zM1641 188l-17 76h34zM1678 176l-14 63h28zM1730 152l-19 81h38zM1762 158l-14 100h28zM1815 156l-14 87h28zM1859 159l-12 86h24z" />
+    <path class="firs" d={wood.trees} /><path class="snow on-firs" d={wood.snow} />
   </svg>
   <canvas class="weather" data-weather aria-hidden="true"></canvas>
   <div class="hello">
@@ -63,7 +67,6 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
   <div class="ground">
     <Wink lang={lang} name="burrow" />
     <Wink lang={lang} name="snitch" />
-    <span class="ledge" data-perch></span><span class="lane" data-perch></span>
     <svg class="town" aria-hidden="true" viewBox="0 0 900 380">
       <g class="ink"><path d="M8 382V214L72 158L136 214V382ZM150 382V196H300V382ZM318 382V238H386V206H374V178H386V160H398V136H410V114H422V92L436 20L450 92V114H462V136H474V160H486V178H498V206H486V238H560V382ZM576 382V230L640 176L704 230V382Z" /></g>
       <path class="brick" d="M18 380V220L72 172L126 220V380Z" /><path class="roof" d="M4 218L72 154L140 218L130 230L72 178L14 230Z" />
@@ -78,8 +81,8 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
       <path class="stonework" d="M38 268H62V273H38ZM80 268H104V273H80ZM174 256H198V261H174ZM213 256H237V261H213ZM252 256H276V261H252Z" />
       <path class="ink" d="M206 380V332H240V380ZM626 380V318H656V380Z" />
       <path class="ink" d="M752 380L758 232H768L774 380Z" /><path class="leaves" d="M690 218Q700 176 742 182Q764 150 800 178Q838 180 836 218Q800 238 764 230Q722 240 690 218Z" />
-      <path class="ink" d="M806 380V332H812V380ZM892 380V332H898V380Z" /><path class="net" d="M812 338H892V372H812ZM828 338V372M844 338V372M860 338V372M876 338V372M812 350H892M812 361H892" />
-      <path class="ball" d="M842 296a11 11 0 1 0 .1 0Z" />
+      <g class="lamp"><path class="pool" d="M532 380L557 300H575L600 380Z" /><path class="ink" d="M563 380V304H569V380ZM558 374H574V380H558ZM553 282H579L575 306H557ZM550 283L566 270L582 283Z" /><path class="glass" d="M558 286H574L571.5 302H560.5Z" /></g><g class="lamp"><path class="pool" d="M824 380L849 300H867L892 380Z" /><path class="ink" d="M855 380V304H861V380ZM850 374H866V380H850ZM845 282H871L867 306H849ZM842 283L858 270L874 283Z" /><path class="glass" d="M850 286H866L863.5 302H852.5Z" /></g>
+      <path class="ink" d="M806 372H846V378H806ZM810 356H842V361H810ZM812 378H817V382H812ZM835 378H840V382H835Z" />
       <g class="snow"><path d="M2 220L72 150L142 220L130 226Q116 214 104 210Q92 188 72 176Q54 186 44 206Q28 212 14 228ZM144 190V180Q170 170 200 178T262 176T306 184V192Q290 202 276 194T238 196T196 194T160 198ZM316 236V228Q344 220 376 228H380V238Q350 246 316 236ZM492 228Q530 218 564 230V238Q530 246 492 238ZM570 236L640 166L710 236L698 244Q684 230 672 226Q658 206 640 194Q622 206 612 224Q596 230 582 246ZM430 58L436 24L443 58Q436 66 430 58ZM690 214Q700 170 742 178Q764 146 800 174Q838 176 836 206Q820 198 806 206T770 200T726 208T690 214Z"/></g>
       <g class="garland"><path d="M146 210Q186 236 226 212T304 210M318 254Q360 280 400 256M474 256Q520 282 562 254"/><path class="g1" d="M168 220h9v11h-9zM246 220h9v11h-9zM336 264h9v11h-9zM494 266h9v11h-9z"/><path class="g2" d="M196 222h9v11h-9zM276 220h9v11h-9zM364 268h9v11h-9zM528 270h9v11h-9z"/></g>
       <g class="bloom"><circle cx="724" cy="196" r="7"/><circle cx="756" cy="184" r="8"/><circle cx="790" cy="190" r="7"/><circle cx="812" cy="208" r="8"/><circle cx="770" cy="212" r="7"/><circle cx="738" cy="216" r="6"/></g>
@@ -92,6 +95,6 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
         <path class="roof" d="M58 380V338H142V380Z" />
       </svg>
     </div>
-    <div class="turf"></div>
+    <svg class="turf" viewBox="0 0 1900 60" preserveAspectRatio="none" aria-hidden="true"><path class="grass" d={bank("turf", 1900, 60, 90, 11)} /><path class="grass-shade" d={bank("turf-low", 1900, 60, 120, 9)} transform="translate(0 26)" /></svg>
   </div>
 </section>
