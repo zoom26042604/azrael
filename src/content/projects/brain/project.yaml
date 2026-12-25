@@ -3,13 +3,12 @@ status: ongoing
 team: solo
 figure: books
 tone: lamp
-cat: turned
+cat: sleep
 stack:
   - "Python"
   - "JavaScript"
   - "WebGL"
   - "Obsidian"
-  - "K3s"
 schemes:
   - title: { fr: "Une question, et le passage qui y répond", en: "A question, and the passage that answers it" }
     nodes:

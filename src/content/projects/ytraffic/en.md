@@ -4,6 +4,6 @@ summary: "Forecasting how busy the Toulouse metro will be from the time, the wea
 role: "Team project. I built the interface, the model is my teammates’ work."
 ---
 
-The interface shows the forecasts as charts.
+You choose a station, a date, a time and the weather, and the site shows the expected crowd as charts. I built that interface.
 
-What I learned from the team’s work: for a model, 11 pm and midnight are two very distant numbers. You have to place the hour on a circle to make them neighbours again.
+The model is my teammates’ work, but I learned a trick from it: to a computer, 11 pm and midnight are two numbers far apart. You have to place the hour on a circle for them to be neighbours again.

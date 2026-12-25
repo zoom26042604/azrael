@@ -4,8 +4,12 @@ summary: "Un baby-foot connecté qui compte les buts, avec son cluster sur Raspb
 role: "En équipe, pendant un hackathon Ynov. J’étais à l’infrastructure."
 ---
 
-Des capteurs à ultrasons dans les buts, un écran pour le score, des tournois et un classement en ligne.
+## Du but au classement
 
-Je me suis occupé de ce qui fait tourner l’ensemble : un cluster Kubernetes sur un Raspberry Pi 5. L’installation est écrite dans un script Ansible, donc on peut la refaire à l’identique, et chaque service a son propre paquet Helm.
+Des capteurs à ultrasons dans les buts, un écran pour le score, puis des tournois et un classement en ligne calculé comme aux échecs : battre plus fort que soi rapporte davantage.
 
-La liste réelle des machines reste hors du dépôt : seul un exemple est publié.
+## Ma partie : ce qui fait tourner le tout
+
+J’ai monté un petit cluster Kubernetes sur un Raspberry Pi 5. L’installation est écrite dans un script Ansible : si la carte mémoire meurt, on relance le script au lieu de se souvenir de ce qu’on avait fait.
+
+Chaque service a son propre paquet Helm : l’interface, l’API et la base. On peut donc en mettre un à jour sans toucher aux autres.

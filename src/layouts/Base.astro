@@ -19,6 +19,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <title>{fullTitle}</title>
     <meta name="description" content={summary} />
     {!index && <meta name="robots" content="noindex" />}
+    <script is:inline src="/saison.js"></script>
     <meta name="theme-color" content="#13494f" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />

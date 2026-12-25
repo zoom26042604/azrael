@@ -4,8 +4,12 @@ summary: "A connected foosball table that counts goals, with its cluster on a Ra
 role: "Team project, during a Ynov hackathon. I was in charge of the infrastructure."
 ---
 
-Ultrasonic sensors in the goals, a screen for the score, tournaments and an online leaderboard.
+## From the goal to the leaderboard
 
-I took care of what keeps it all running: a Kubernetes cluster on a Raspberry Pi 5. The setup is written as an Ansible script, so it can be repeated exactly, and each service has its own Helm package.
+Ultrasonic sensors in the goals, a screen for the score, then tournaments and an online ranking worked out as in chess: beating someone stronger earns you more.
 
-The real list of machines stays out of the repository: only an example is published.
+## My part: what keeps it running
+
+I set up a small Kubernetes cluster on a Raspberry Pi 5. The installation is written as an Ansible script: if the memory card dies, you run the script again instead of trying to remember what you did.
+
+Each service has its own Helm package: the interface, the API and the database. One can be updated without touching the others.

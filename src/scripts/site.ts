@@ -1,3 +1,7 @@
+import { releaseLuigi } from "./luigi";
+import { changeSeasons, letItFall } from "./season";
+import { watchPause } from "./still";
+
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const all = <T extends HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
 
@@ -44,6 +48,25 @@ function hideCats() {
       const found = cats.filter(({ classList }) => classList.contains("found")).length;
       const text = found === cats.length ? status.dataset.done : status.dataset.found;
       status.textContent = (text ?? "").replace("{n}", String(found)).replace("{total}", String(cats.length));
+    });
+  }
+}
+
+function findWinks() {
+  const winks = all<HTMLButtonElement>("[data-wink]");
+  const toast = document.querySelector<HTMLElement>("[data-toast]");
+  if (!toast) return;
+  let timer = 0;
+  for (const wink of winks) {
+    wink.addEventListener("click", () => {
+      wink.classList.add("seen");
+      const found = winks.filter(({ classList }) => classList.contains("seen")).length;
+      const count = document.createElement("span");
+      count.textContent = (toast.dataset.count ?? "").replace("{n}", String(found)).replace("{total}", String(winks.length));
+      toast.replaceChildren(wink.dataset.wink ?? "", count);
+      toast.classList.add("up");
+      clearTimeout(timer);
+      timer = window.setTimeout(() => toast.classList.remove("up"), 6000);
     });
   }
 }
@@ -108,3 +131,8 @@ lightRooms();
 followFloors();
 hideCats();
 postCard();
+findWinks();
+watchPause();
+changeSeasons();
+letItFall();
+releaseLuigi();

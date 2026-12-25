@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import type { Lang } from "../lib/i18n";
-import { routes } from "../lib/i18n";
+import { dictionary, routes } from "../lib/i18n";
 import { byYear, loadProjects } from "../lib/projects";
 import Bottom from "./Bottom.astro";
 import Lift from "./Lift.astro";
+import Luigi from "./Luigi.astro";
 import Me from "./Me.astro";
 import Stratum from "./Stratum.astro";
 import Surface from "./Surface.astro";
@@ -23,4 +24,6 @@ const years = byYear(await loadProjects(lang));
       <Bottom lang={lang} />
     </div>
   </main>
+  <Luigi />
+  <p class="toast" data-toast data-count={dictionary[lang].winkCount} role="status"></p>
 </Base>

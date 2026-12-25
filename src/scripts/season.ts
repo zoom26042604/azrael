@@ -1,0 +1,88 @@
+import { still } from "./still";
+
+type Season = "spring" | "summer" | "autumn" | "winter";
+const root = document.documentElement;
+
+const looks: Record<Season, { colors: string[]; count: number; fall: number; sway: number }> = {
+  spring: { colors: ["#ffb3c1", "#ff9fb0", "#ffe1e6"], count: 34, fall: 26, sway: 38 },
+  summer: { colors: ["#ffe08a", "#ffc24a"], count: 26, fall: -7, sway: 24 },
+  autumn: { colors: ["#e2602a", "#ffb45a", "#a83c1a", "#c98a2f"], count: 30, fall: 44, sway: 52 },
+  winter: { colors: ["#ffffff", "#dcebf2", "#b9d3e2"], count: 90, fall: 40, sway: 22 },
+};
+
+const shapes: Record<Season, (pen: CanvasRenderingContext2D, size: number) => void> = {
+  spring: (pen, size) => { pen.ellipse(0, 0, size, size * 0.55, 0, 0, Math.PI * 2); },
+  summer: (pen, size) => { pen.arc(0, 0, size * 0.42, 0, Math.PI * 2); },
+  autumn: (pen, size) => { pen.moveTo(-size, size * 0.7); pen.quadraticCurveTo(-size * 0.7, -size, size, -size); pen.quadraticCurveTo(size * 0.9, size * 0.8, -size, size * 0.7); },
+  winter: (pen, size) => { for (let i = 0; i < 6; i += 1) pen.lineTo(Math.cos(i * 1.05) * size * 0.55, Math.sin(i * 1.05) * size * 0.55); },
+};
+
+export function changeSeasons() {
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-pick]")];
+  const mark = () => { for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.pick === root.dataset.season)); };
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const pick = button.dataset.pick as Season;
+      root.dataset.season = pick;
+      if (pick === root.dataset.today) localStorage.removeItem("season");
+      else localStorage.setItem("season", pick);
+      mark();
+    });
+  }
+  mark();
+}
+
+export function letItFall() {
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-weather]");
+  const scene = document.querySelector<HTMLElement>("[data-surface]");
+  const pen = canvas?.getContext("2d");
+  if (!canvas || !scene || !pen) return;
+  let width = 0, height = 0, wind = 0, frame = 0, last = 0, visible = false;
+  const pieces = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), size: 4 + Math.random() * 6, phase: Math.random() * 6.28, speed: 0.6 + Math.random() * 0.8 }));
+
+  const paint = (now: number) => {
+    const step = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const season = (root.dataset.season ?? "autumn") as Season;
+    const { colors, count, fall, sway } = looks[season];
+    const total = Math.round(count * Math.min(1, 0.35 + width / 1900));
+    wind *= 0.97;
+    pen.clearRect(0, 0, width, height);
+    pieces.slice(0, total).forEach((piece, i) => {
+      piece.phase += step * piece.speed;
+      piece.y = (piece.y + (fall * piece.speed * step) / height + 1) % 1;
+      piece.x = (piece.x + (Math.sin(piece.phase) * sway * step + wind * step * piece.size) / width + 1) % 1;
+      pen.save();
+      pen.translate(piece.x * width, piece.y * height);
+      pen.rotate(season === "winter" ? piece.phase * 0.4 : Math.sin(piece.phase) * 1.4 + i);
+      pen.globalAlpha = season === "summer" ? 0.35 + 0.65 * Math.abs(Math.sin(piece.phase * 1.3)) : 1;
+      pen.fillStyle = colors[i % colors.length];
+      pen.beginPath();
+      shapes[season](pen, piece.size);
+      pen.fill();
+      pen.restore();
+    });
+    frame = requestAnimationFrame(paint);
+  };
+  const update = () => {
+    cancelAnimationFrame(frame);
+    if (!visible || still()) return;
+    last = performance.now();
+    frame = requestAnimationFrame(paint);
+  };
+  new ResizeObserver(() => {
+    const sharp = Math.min(devicePixelRatio, 2);
+    ({ clientWidth: width, clientHeight: height } = scene);
+    canvas.width = width * sharp;
+    canvas.height = height * sharp;
+    pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+  }).observe(scene);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(scene);
+  addEventListener("stillness", update);
+  scene.addEventListener("pointermove", ({ clientX, clientY, movementX, pointerType }) => {
+    if (pointerType !== "mouse" || still()) return;
+    wind = Math.max(-14, Math.min(14, wind + movementX * 0.05));
+    scene.style.setProperty("--px", (clientX / innerWidth - 0.5).toFixed(3));
+    scene.style.setProperty("--py", (clientY / innerHeight - 0.5).toFixed(3));
+  }, { passive: true });
+}

@@ -4,6 +4,6 @@ summary: "Prévoir l’affluence du métro de Toulouse selon l’heure, la mét�
 role: "En équipe. J’ai fait l’interface, le modèle est l’œuvre de mes coéquipiers."
 ---
 
-L’interface affiche les prévisions sous forme de graphiques.
+On choisit une station, une date, une heure et une météo, et le site affiche l’affluence prévue sous forme de graphiques. J’ai fait cette interface.
 
-Ce que j’ai retenu du travail de l’équipe : pour un modèle, 23 h et minuit sont deux nombres très éloignés. Il faut placer l’heure sur un cercle pour qu’ils redeviennent voisins.
+Le modèle est l’œuvre de mes coéquipiers, mais j’en ai retenu une astuce : pour un ordinateur, 23 h et minuit sont deux nombres très éloignés. Il faut placer l’heure sur un cercle pour qu’ils redeviennent voisins.
