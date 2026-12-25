@@ -2,7 +2,6 @@
 import type { Lang } from "../lib/i18n";
 import { dictionary, projectPath } from "../lib/i18n";
 import { cave } from "../lib/rough";
-import luigi from "../assets/drawings/luigi-loaf.svg?url";
 import nathan from "../assets/drawings/nathan.svg?url";
 import Figure from "./Figure.astro";
 import Soil from "./Soil.astro";
@@ -27,25 +26,21 @@ const t = dictionary[lang];
           <path class="coping" d="M0 452L160 447L330 453L600 446V484L0 488Z" />
           <path class="bricks" d="M0 486L600 483V640H0Z" />
           <path class="joints" d="M0 522H600M0 562H600M0 602H600M64 486V522M176 486V522M288 486V522M400 486V522M512 486V522M8 522V562M120 522V562M232 522V562M344 522V562M456 522V562M568 522V562M64 562V602M176 562V602M288 562V602M400 562V602M512 562V602M456 602V640M568 602V640" />
-          <image href={luigi} x="372" y="292" width="236" height="159" />
           <image href={nathan} x="22" y="146" width="396" height="495" />
         </g>
       </svg>
       <div class="words">
         <h2 id="nom-moi">{t.aboutTitle}</h2>
         {t.about.map((line) => <p>{line}</p>)}
-        <h3>{t.catTitle}</h3>
-        <p>{t.cat}</p>
-        <p class="hint" data-cat-status data-found={t.catFound} data-done={t.catDone} role="status">{t.catHint}</p>
       </div>
     </div>
     <header class="journey-head"><h2 class="journey-title">{t.journeyTitle}</h2><Wink lang={lang} name="platform" /></header>
     <ol class="train">
       {t.journey.map(({ figure, tone, when, what, where }) => (
-        <li class:list={[`tone-${tone}`, !figure && "free"]}>
-          <div class="load" aria-hidden="true" data-perch={figure ? undefined : ""}>
-            {figure && <Figure name={figure} />}
-            <svg class="wagon" viewBox="0 0 160 84"><path class="tow" d="M-60 44H8" /><path class="tub" d="M4 6H156L140 62H20Z" /><path class="band" d="M6 14H154L151 25H9Z" /><circle cx="46" cy="68" r="14" /><circle cx="114" cy="68" r="14" /><circle class="axle" cx="46" cy="68" r="4" /><circle class="axle" cx="114" cy="68" r="4" /></svg>
+        <li class:list={[`tone-${tone}`, figure === "chair" && "free"]}>
+          <div class="load" aria-hidden="true">
+            <Figure name={figure} />
+            <svg class="wagon" viewBox="0 0 160 46"><path class="tow" d="M-24 27H20" /><path class="tub" d="M2 8H158V22H2Z" /><path class="band" d="M14 22H146L138 32H22Z" /><circle cx="40" cy="34" r="11" /><circle cx="120" cy="34" r="11" /><circle class="axle" cx="40" cy="34" r="3.4" /><circle class="axle" cx="120" cy="34" r="3.4" /></svg>
           </div>
           <p class="when">{when}</p>
           <h3>{figure === "shop" ? <a href={projectPath(lang, "atelier-de-camille")}>{what}</a> : what}</h3>

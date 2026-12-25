@@ -6,8 +6,7 @@ import type { Year } from "../lib/projects";
 import { ridge } from "../lib/rough";
 import Room from "./Room.astro";
 import Soil from "./Soil.astro";
-import Cat from "./Cat.astro";
-import Wink from "./Wink.astro";
+import Niche from "./Niche.astro";
 
 interface Props { lang: Lang; year: Year }
 const { lang, year: { year, soil, projects } } = Astro.props;
@@ -21,9 +20,9 @@ const parts = middle > 0 ? [rooms.slice(0, middle), rooms.slice(middle)] : [room
     <header class="landing">
       <h2 id={`nom-${year}`}>{year}</h2>
       {dictionary[lang].years[year] && <p>{dictionary[lang].years[year]}</p>}
-      {year === "2026" && <Wink lang={lang} name="throne"><Cat pose="sleep" /></Wink>}
-      {year === "2025" && <Wink lang={lang} name="helmet" />}
-      {year === "2024" && <Wink lang={lang} name="jar" />}
+      {year === "2026" && <Niche lang={lang} name="eggs" />}
+      {year === "2025" && <Niche lang={lang} name="helmet" />}
+      {year === "2024" && <Niche lang={lang} name="jar" />}
     </header>
     {parts.map((part, i) => (
       <div class:list={["rooms", i > 0 && "deeper"]}>

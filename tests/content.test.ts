@@ -25,11 +25,9 @@ describe("projects", () => {
     expect(text).not.toMatch(/tailscale|wireguard|traefik|\bredis\b|uptime kuma|réseau privé|private network|hostNetwork|\bv?\d+\.\d+\.\d+\b|\bssh\b/i);
   });
 
-  it("hides exactly the number of cats the text announces", () => {
+  it("hides Azrael in exactly four rooms", () => {
     const cats = projects.filter((slug) => /^cat:/m.test(readFileSync(join(root, slug, "project.yaml"), "utf8")));
     expect(cats).toHaveLength(4);
-    expect(dictionary.fr.catHint).toContain("quatre");
-    expect(dictionary.en.catHint).toContain("four");
   });
 });
 

@@ -1,3 +1,4 @@
+import { isDay, moon, moonPath } from "../lib/sky";
 import { still } from "./still";
 
 type Season = "spring" | "summer" | "autumn" | "winter";
@@ -32,12 +33,37 @@ export function changeSeasons() {
   mark();
 }
 
+export function followTheSky() {
+  const button = document.querySelector<HTMLButtonElement>("[data-light-switch]");
+  const shine = document.querySelector<SVGPathElement>("[data-moon]");
+  if (!button || !shine) return;
+  const now = () => (isDay(new Date()) ? "day" : "night");
+  const names = (button.dataset.phases ?? "").split("|");
+  const mark = () => {
+    const { angle, phase } = moon(new Date());
+    shine.setAttribute("d", moonPath(angle, Number(shine.dataset.moon)));
+    const night = root.dataset.light === "night";
+    const label = night ? `${button.dataset.day} (${names[phase]})` : button.dataset.night ?? "";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  };
+  button.addEventListener("click", () => {
+    const light = root.dataset.light === "night" ? "day" : "night";
+    root.dataset.light = light;
+    if (light === now()) localStorage.removeItem("light");
+    else localStorage.setItem("light", light);
+    mark();
+  });
+  setInterval(() => { if (!localStorage.getItem("light")) { root.dataset.light = now(); mark(); } }, 60_000);
+  mark();
+}
+
 export function letItFall() {
   const canvas = document.querySelector<HTMLCanvasElement>("[data-weather]");
   const scene = document.querySelector<HTMLElement>("[data-surface]");
   const pen = canvas?.getContext("2d");
   if (!canvas || !scene || !pen) return;
-  let width = 0, height = 0, wind = 0, frame = 0, last = 0, visible = false;
+  let width = 0, height = 0, frame = 0, last = 0, visible = false;
   const pieces = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), size: 4 + Math.random() * 6, phase: Math.random() * 6.28, speed: 0.6 + Math.random() * 0.8 }));
 
   const paint = (now: number) => {
@@ -46,12 +72,11 @@ export function letItFall() {
     const season = (root.dataset.season ?? "autumn") as Season;
     const { colors, count, fall, sway } = looks[season];
     const total = Math.round(count * Math.min(1, 0.35 + width / 1900));
-    wind *= 0.97;
     pen.clearRect(0, 0, width, height);
     pieces.slice(0, total).forEach((piece, i) => {
       piece.phase += step * piece.speed;
       piece.y = (piece.y + (fall * piece.speed * step) / height + 1) % 1;
-      piece.x = (piece.x + (Math.sin(piece.phase) * sway * step + wind * step * piece.size) / width + 1) % 1;
+      piece.x = (piece.x + (Math.sin(piece.phase) * sway * step) / width + 1) % 1;
       pen.save();
       pen.translate(piece.x * width, piece.y * height);
       pen.rotate(season === "winter" ? piece.phase * 0.4 : Math.sin(piece.phase) * 1.4 + i);
@@ -79,10 +104,4 @@ export function letItFall() {
   }).observe(scene);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(scene);
   addEventListener("stillness", update);
-  scene.addEventListener("pointermove", ({ clientX, clientY, movementX, pointerType }) => {
-    if (pointerType !== "mouse" || still()) return;
-    wind = Math.max(-14, Math.min(14, wind + movementX * 0.05));
-    scene.style.setProperty("--px", (clientX / innerWidth - 0.5).toFixed(3));
-    scene.style.setProperty("--py", (clientY / innerHeight - 0.5).toFixed(3));
-  }, { passive: true });
 }
