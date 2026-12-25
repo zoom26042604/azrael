@@ -1,34 +1,9 @@
 ---
-interface Props { pose: "sleep" | "sit" | "upside" | "stretch"; label?: string }
+import luigi from "../assets/drawings/luigi-small.svg?url";
+
+interface Props { pose: "sit" | "turned" | "peek"; label?: string }
 const { pose, label } = Astro.props;
 const Tag = label ? "button" : "span";
 const attributes = label ? { type: "button" as const, "data-cat": true, "aria-label": label } : { "aria-hidden": "true" as const };
 ---
-<Tag class:list={["cat", pose]} {...attributes}>
-  <svg viewBox="0 0 100 70" aria-hidden="true">
-    {pose === "sleep" && <Fragment>
-      <path d="M8 62Q2 34 36 28Q74 22 88 44Q96 58 86 64H16Q10 66 8 62Z" />
-      <path d="M12 60Q6 46 16 38L15 26L25 33Q32 31 38 34L47 28L46 41Q50 56 38 61Q24 68 12 60Z" />
-      <path class="tail" d="M86 60Q74 70 44 64" />
-      <path class="face" d="M18 48Q22 51 25 48M33 48Q36 51 40 48" />
-    </Fragment>}
-    {pose === "sit" && <Fragment>
-      <path d="M34 66Q30 40 42 30H60Q76 42 72 66Z" />
-      <path d="M32 24L31 4L43 12H57L68 4L68 24Q68 38 50 38T32 24Z" />
-      <path class="tail" d="M70 62Q92 62 88 38" />
-      <path class="eyes" d="M40 21h5v5h-5zM55 21h5v5h-5z" />
-    </Fragment>}
-    {pose === "upside" && <Fragment>
-      <path d="M22 60Q18 40 46 38Q78 36 86 52Q88 64 76 65H32Q24 66 22 60Z" />
-      <path d="M4 44Q4 34 16 34Q30 34 32 46Q32 58 22 60L20 69L13 61L4 66L6 57Q3 52 4 44Z" />
-      <path class="legs" d="M42 42Q36 24 42 16M52 40Q52 24 60 20M72 42Q74 28 84 26M80 48Q90 40 96 44" />
-      <path class="face" d="M10 47Q13 44 16 47M21 47Q24 44 27 47" />
-    </Fragment>}
-    {pose === "stretch" && <Fragment>
-      <path d="M8 66Q8 58 22 58L44 50Q58 24 78 26Q92 30 90 66H78L74 50Q62 60 40 66Z" />
-      <path d="M20 50L18 34L28 40Q34 38 40 41L50 35L47 51Q42 60 32 60T20 50Z" />
-      <path class="tail" d="M84 32Q98 20 90 4" />
-      <path class="eyes" d="M27 47h4v4h-4zM37 47h4v4h-4z" />
-    </Fragment>}
-  </svg>
-</Tag>
+<Tag class:list={["cat", pose]} {...attributes}><img src={luigi} alt="" width="513" height="813" loading="lazy" decoding="async" /></Tag>

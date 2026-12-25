@@ -2,9 +2,9 @@
 import type { Lang } from "../lib/i18n";
 import { dictionary, projectPath } from "../lib/i18n";
 import { cave } from "../lib/rough";
-import Cat from "./Cat.astro";
+import luigi from "../assets/drawings/luigi.svg?url";
+import nathan from "../assets/drawings/nathan.svg?url";
 import Figure from "./Figure.astro";
-import Person from "./Person.astro";
 import Soil from "./Soil.astro";
 
 interface Props { lang: Lang }
@@ -15,20 +15,21 @@ const t = dictionary[lang];
   <Soil name="moi" soil="topsoil" pebbles={26} />
   <div class="inside">
     <div class="me">
-      <div class="den" aria-hidden="true">
-        <svg class="walls" viewBox="0 0 600 620" preserveAspectRatio="none">
-          <path class="rim" d={cave("den-rim", 600, 620, 5)} /><path class="wall" d={cave("den", 600, 620, 15)} />
-          <path class="beam" d="M286 70H314L520 604H80Z" />
-          <path class="cord" d="M300 0V52" /><path class="shade" d="M292 50H308L324 72H276Z" /><path class="bulb" d="M286 72H314L308 84H292Z" />
-          <path class="plank" d="M34 214H196V228H34ZM404 262H566V276H404ZM52 228L66 252M178 228L164 252M422 276L436 300M548 276L534 300" />
-          <path class="floor" d="M16 560L200 556L400 562L584 558V605H16Z" />
-        </svg>
-        <div class="shelf-left tone-ember"><Figure name="books" /></div>
-        <div class="shelf-right"><Cat pose="upside" /></div>
-        <div class="wall-racket tone-lamp"><Figure name="racket" /></div>
-        <div class="floor-pad tone-celadon"><Figure name="pad" /></div>
-        <Person arms />
-      </div>
+      <svg class="den" viewBox="0 0 600 640" role="img" aria-label={t.portrait}>
+        <defs><clipPath id="den"><path d={cave("den", 600, 640, 15)} /></clipPath></defs>
+        <path class="rim" d={cave("den-rim", 600, 640, 5)} />
+        <g clip-path="url(#den)">
+          <path class="dusk" d="M0 0H600V640H0Z" />
+          <circle class="dusk-sun" cx="330" cy="262" r="196" />
+          <path class="peaks" d="M0 400L70 322L128 366L214 280L292 356L372 300L446 362L528 306L600 366V640H0Z" />
+          <path class="slopes" d="M0 440L120 396L238 430L372 392L486 424L600 398V640H0Z" />
+          <path class="coping" d="M0 452L160 447L330 453L600 446V484L0 488Z" />
+          <path class="bricks" d="M0 486L600 483V640H0Z" />
+          <path class="joints" d="M0 522H600M0 562H600M0 602H600M64 486V522M176 486V522M288 486V522M400 486V522M512 486V522M8 522V562M120 522V562M232 522V562M344 522V562M456 522V562M568 522V562M64 562V602M176 562V602M288 562V602M400 562V602M512 562V602M456 602V640M568 602V640" />
+          <image href={luigi} x="392" y="188" width="172" height="273" />
+          <image href={nathan} x="26" y="120" width="368" height="545" />
+        </g>
+      </svg>
       <div class="words">
         <h2 id="nom-moi">{t.aboutTitle}</h2>
         {t.about.map((line) => <p>{line}</p>)}

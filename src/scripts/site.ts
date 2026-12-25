@@ -50,12 +50,42 @@ function hideCats() {
 
 function postCard() {
   const card = document.querySelector<HTMLFormElement>("[data-card]");
-  card?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const fields = new FormData(card);
-    const text = [card.dataset.hello, "", String(fields.get("message")).trim(), "", String(fields.get("name")).trim()].join("\r\n");
-    location.href = `mailto:${card.dataset.mail}?subject=${encodeURIComponent(card.dataset.subject ?? "")}&body=${encodeURIComponent(text)}`;
-  });
+  const status = document.querySelector<HTMLElement>("[data-card-status]");
+  const posted = document.querySelector<HTMLElement>("[data-posted]");
+  if (card && status && posted) {
+    const help = status.textContent;
+    const button = card.querySelector<HTMLButtonElement>("[type=submit]")!;
+    const say = (text = "", failed = false) => { status.textContent = text; status.classList.toggle("failed", failed); };
+    card.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const fields = Object.fromEntries(new FormData(card));
+      button.disabled = true;
+      say(card.dataset.sending);
+      const code = await fetch("/api/carte/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+        signal: AbortSignal.timeout(20_000),
+      }).then((response) => response.status, () => 0);
+      button.disabled = false;
+      if (code !== 204) {
+        say(code === 429 ? card.dataset.many : code === 400 ? card.dataset.refused : card.dataset.failed, true);
+        return;
+      }
+      posted.querySelector("[data-reply]")!.textContent = String(fields.email);
+      card.classList.add("sent");
+      posted.hidden = false;
+      posted.focus({ preventScroll: true });
+      say(help ?? "");
+      card.reset();
+    });
+    posted.querySelector("[data-again]")!.addEventListener("click", () => {
+      card.classList.remove("sent");
+      posted.hidden = true;
+      card.querySelector("textarea")!.focus();
+    });
+  }
   const copy = document.querySelector<HTMLButtonElement>("[data-copy]");
   copy?.addEventListener("click", async () => {
     await navigator.clipboard.writeText(copy.dataset.copy ?? "");

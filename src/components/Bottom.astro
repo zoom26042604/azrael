@@ -55,13 +55,16 @@ const shelf = [
   <h2 id="contact-name">{t.contactTitle}</h2>
   <p class="lead">{t.contact}</p>
   <div class="desk">
-    <form class="card" data-card data-mail={links.mail} data-subject={t.cardSubject} data-hello={t.cardHello}>
+    <form class="card" data-card data-sending={t.cardSending} data-failed={t.cardFailed} data-many={t.cardTooMany} data-refused={t.cardRefused}>
       <div class="message">
         <p class="hello-line">{t.cardHello}</p>
         <label for="card-text">{t.cardMessage}</label>
-        <textarea id="card-text" name="message" rows="6" required maxlength="1500" placeholder={t.cardPlaceholder}></textarea>
+        <textarea id="card-text" name="message" rows="5" required minlength="2" maxlength="3000" placeholder={t.cardPlaceholder}></textarea>
         <label for="card-name">{t.cardName}</label>
-        <input id="card-name" name="name" autocomplete="name" maxlength="80" />
+        <input id="card-name" name="name" autocomplete="name" required maxlength="80" />
+        <label for="card-mail">{t.cardMail}</label>
+        <input id="card-mail" name="email" type="email" autocomplete="email" required maxlength="160" />
+        <p class="honey" aria-hidden="true"><label for="card-website">Website</label><input id="card-website" name="website" tabindex="-1" autocomplete="off" /></p>
       </div>
       <div class="address">
         <div class="stamp" aria-hidden="true"><Cat pose="sit" /><svg class="postmark" viewBox="0 0 120 70"><circle cx="34" cy="35" r="29" /><circle cx="34" cy="35" r="20" /><path d="M58 18Q74 10 88 18T118 18M61 32Q76 24 90 32T120 32M58 46Q74 38 88 46T118 46" /></svg></div>
@@ -69,7 +72,12 @@ const shelf = [
         <button class="button" type="submit">{t.cardSend}</button>
         <button class="copy" type="button" data-copy={links.mail} data-done={t.copied}>{t.copy}</button>
       </div>
-      <p class="help">{t.cardHelp}</p>
+      <p class="help" data-card-status role="status">{t.cardHelp}</p>
+      <div class="posted" data-posted tabindex="-1" hidden>
+        <p class="thanks">{t.cardSent}</p>
+        <p>{t.cardSentMore} <strong data-reply></strong></p>
+        <button class="copy" type="button" data-again>{t.cardAgain}</button>
+      </div>
     </form>
     <ul class="plank" aria-label={t.shelf}>
       {shelf.map(({ href, name, figure, tone }) => <li class={`tone-${tone}`}><a href={href}><Figure name={figure} /><span>{name}</span></a></li>)}

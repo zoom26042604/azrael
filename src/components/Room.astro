@@ -6,14 +6,15 @@ import type { Project } from "../lib/projects";
 import Cat from "./Cat.astro";
 import Cave from "./Cave.astro";
 import Figure from "./Figure.astro";
+import Workshop from "./Workshop.astro";
 
 interface Props { lang: Lang; project: Project; shape: Shape; side?: "left" | "right" }
 const { lang, project: { slug, data, story }, shape, side } = Astro.props;
 const t = dictionary[lang];
 ---
-<article class:list={["room", shape, `tone-${data.tone}`, side]} data-room={slug}>
+<article class:list={["room", shape, `tone-${data.tone}`, side, data.company && "pro"]} data-room={slug}>
   <div class="cave">
-    <Cave seed={slug} wide={shape === "large"} />
+    {data.company ? <Workshop seed={slug} wide={shape === "large"} company={data.company} /> : <Cave seed={slug} wide={shape === "large"} />}
     <Figure name={data.figure} />
     {data.cat && <Cat pose={data.cat} label={t.catLabel} />}
   </div>
@@ -21,6 +22,7 @@ const t = dictionary[lang];
     <h3><a href={projectPath(lang, slug)}>{story.data.title}</a></h3>
     <p>{story.data.summary}</p>
     <p class="techs">{data.stack.slice(0, shape === "large" ? 5 : 3).join(", ")}</p>
+    {data.company && <p class="state">{t.internship(data.company)}</p>}
     {data.status !== "done" && <p class={`state ${data.status}`}>{t.status[data.status]}</p>}
   </div>
 </article>
