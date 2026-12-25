@@ -1,0 +1,55 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary, projectPath } from "../lib/i18n";
+import { cave } from "../lib/rough";
+import Cat from "./Cat.astro";
+import Figure from "./Figure.astro";
+import Person from "./Person.astro";
+import Soil from "./Soil.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dictionary[lang];
+---
+<section class="stratum topsoil" id="moi" data-floor aria-labelledby="nom-moi">
+  <Soil name="moi" soil="topsoil" pebbles={26} />
+  <div class="inside">
+    <div class="me">
+      <div class="den" aria-hidden="true">
+        <svg class="walls" viewBox="0 0 600 620" preserveAspectRatio="none">
+          <path class="rim" d={cave("den-rim", 600, 620, 5)} /><path class="wall" d={cave("den", 600, 620, 15)} />
+          <path class="beam" d="M286 70H314L520 604H80Z" />
+          <path class="cord" d="M300 0V52" /><path class="shade" d="M292 50H308L324 72H276Z" /><path class="bulb" d="M286 72H314L308 84H292Z" />
+          <path class="plank" d="M34 214H196V228H34ZM404 262H566V276H404ZM52 228L66 252M178 228L164 252M422 276L436 300M548 276L534 300" />
+          <path class="floor" d="M16 560L200 556L400 562L584 558V605H16Z" />
+        </svg>
+        <div class="shelf-left tone-ember"><Figure name="books" /></div>
+        <div class="shelf-right"><Cat pose="upside" /></div>
+        <div class="wall-racket tone-lamp"><Figure name="racket" /></div>
+        <div class="floor-pad tone-celadon"><Figure name="pad" /></div>
+        <Person arms />
+      </div>
+      <div class="words">
+        <h2 id="nom-moi">{t.aboutTitle}</h2>
+        {t.about.map((line) => <p>{line}</p>)}
+        <h3>{t.catTitle}</h3>
+        <p>{t.cat}</p>
+        <p class="hint" data-cat-status data-found={t.catFound} data-done={t.catDone} role="status">{t.catHint}</p>
+      </div>
+    </div>
+    <h2 class="journey-title">{t.journeyTitle}</h2>
+    <ol class="train">
+      {t.journey.map(({ figure, tone, when, what, where }) => (
+        <li class:list={[`tone-${tone}`, !figure && "free"]}>
+          <div class="load" aria-hidden="true">
+            {figure && <Figure name={figure} />}
+            <svg class="wagon" viewBox="0 0 160 84"><path class="tow" d="M-60 44H8" /><path class="tub" d="M4 6H156L140 62H20Z" /><path class="band" d="M6 14H154L151 25H9Z" /><circle cx="46" cy="68" r="14" /><circle cx="114" cy="68" r="14" /><circle class="axle" cx="46" cy="68" r="4" /><circle class="axle" cx="114" cy="68" r="4" /></svg>
+          </div>
+          <p class="when">{when}</p>
+          <h3>{figure === "shop" ? <a href={projectPath(lang, "atelier-de-camille")}>{what}</a> : what}</h3>
+          <p>{where}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

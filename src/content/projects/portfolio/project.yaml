@@ -1,6 +1,6 @@
-layer: b2
 start: "2025-12"
-ongoing: true
+status: ongoing
+featured: true
 team: solo
 figure: signpost
 tone: ember

@@ -1,4 +1,4 @@
-import type { LayerId } from "./projects";
+import type { FigureName } from "./figures";
 
 export type Lang = "fr" | "en";
 
@@ -26,8 +26,6 @@ export function formatPeriod(lang: Lang, start: string, end?: string, ongoing = 
   return lang === "fr" ? `de ${format(start, !sameYear)} à ${format(end)}` : `${format(start, !sameYear)} to ${format(end)}`;
 }
 
-interface Layer { floor: string; name: string; years: string; about: string }
-
 const fr = {
   siteTitle: "Nathan Ferre, infrastructure et réseaux",
   siteDescription: "Étudiant en infrastructure et réseaux à Toulouse. Tous mes projets, rangés comme des couches de terrain, jusqu’au serveur qui fait tourner cette page.",
@@ -40,16 +38,20 @@ const fr = {
   otherLang: "English",
   lift: "Ascenseur",
   surface: "Surface",
+  top: "Haut",
+  bedrockShort: "Socle",
   contactFloor: "Contact",
   listLink: "Tous les projets en liste",
-  layers: {
-    b3: { floor: "−1", name: "Bachelor 3", years: "2026 et 2027", about: "L’année en cours. Je me spécialise dans l’infrastructure et les réseaux." },
-    b2: { floor: "−2", name: "Bachelor 2", years: "2025 et 2026", about: "Beaucoup de projets d’équipe, un hackathon et mon premier stage." },
-    b1: { floor: "−3", name: "Bachelor 1", years: "2024 et 2025", about: "Les débuts. Tout n’est pas propre, mais c’est là que ça commence." },
-    base: { floor: "−4", name: "Le socle", years: "Depuis 2024", about: "Tout ce qui est au-dessus repose là-dessus." },
-  } satisfies Record<LayerId, Layer>,
+  years: {
+    "2026": "L’année la plus chargée : un stage, un hackathon, beaucoup d’équipe, et l’infrastructure qui prend le dessus.",
+    "2025": "Des sites, des petits jeux, un forum, et le début d’Asteria.",
+    "2024": "Mes deux premiers projets à l’école.",
+  } as Record<string, string>,
+  bedrock: "Le socle",
+  bedrockAbout: "Tout ce qui est au-dessus repose là-dessus, depuis 2024.",
+  status: { ongoing: "En cours", done: "Terminé", stopped: "Arrêté" },
   open: "Ouvrir la salle",
-  homelabLead: "Vous êtes au fond. Cette page sort de ce serveur.",
+  homelabLead: "Vous êtes au fond. Cette page sort d’ici.",
   homelabLink: "Comment il est monté",
   toolsTitle: "Ce que je sais utiliser",
   tools: [
@@ -60,25 +62,47 @@ const fr = {
     ["Surveillance et données", "Grafana, Prometheus, Uptime Kuma, PostgreSQL, MySQL"],
     ["Code", "Bash, PowerShell, Python, Go, Java, JavaScript, TypeScript, PHP"],
   ],
-  aboutTitle: "Qui je suis",
+  meFloor: "Moi",
+  aboutTitle: "Salut !",
   about: [
-    "J’encadre trois groupes de tennis chaque semaine à Aussonne, près de Toulouse, depuis 2023.",
-    "Le reste du temps : lire, cuisiner, jouer à des jeux d’aventure, et vivre avec Luigi, un chat qui dort dans des positions impossibles.",
+    "Je m’appelle Nathan FERRE. J’aime créer des projets intéressants quand j’ai du temps libre et apprendre de nouvelles choses pas forcément qu’en informatique.",
+    "Actuellement étudiant à Ynov Campus Toulouse, je prépare un bachelor en infrastructure pour ensuite me diriger vers un master en infrastructure.",
+    "En dehors de mes cours, j’aime passer du temps à faire du sport, jouer au tennis et lire des livres. Mais aussi réaliser des projets personnels en développement web et en devops et passer du temps avec mon chat, Luigi. Et bien entendu jouer aux jeux vidéo (plutôt des jeux solo d’aventure ou d’exploration).",
+  ],
+  catTitle: "Mon chat (Luigi) !",
+  cat: "Mon chat est horrible. Il adore faire des siestes très longues dans des positions les unes plus étranges que les autres et explorer tout ce qui l’entoure et essayer de chasser tout ce qui l’entoure aussi.",
+  journeyTitle: "Mon parcours",
+  journey: [
+    { figure: "gears", tone: "lamp", when: "2021 à 2024", what: "Bac STI2D", where: "Lycée Saint-Exupéry, à Blagnac" },
+    { figure: "racket", tone: "celadon", when: "Depuis septembre 2023", what: "Initiateur de tennis", where: "Trois groupes par semaine au Tennis Club Aussonne" },
+    { figure: "cap", tone: "ember", when: "2024 à 2027", what: "Bachelor Infrastructure et réseaux", where: "Ynov Campus Toulouse, je suis en troisième année" },
+    { figure: "shop", tone: "ember", when: "Été 2026", what: "Stage full-stack", where: "Chez Loud, sur L’Atelier de Camille" },
+    { figure: null, tone: "lamp", when: "Dès maintenant", what: "Place libre pour un stage", where: "Trois mois minimum, deux semaines sur trois en entreprise" },
+    { figure: null, tone: "lamp", when: "Septembre 2027", what: "Place libre pour une alternance", where: "Deux ans, au même rythme" },
   ],
   catHint: "Il s’est caché dans quatre salles.",
-  contactTitle: "On en parle ?",
-  contact: "Un stage, une alternance, une question sur un projet : écrivez-moi, je réponds.",
-  mail: "M’écrire",
-  cvStage: "CV pour un stage",
-  cvAlternance: "CV pour une alternance",
+  contactTitle: "Une petite carte ?",
+  contact: "Un stage, une alternance, une question sur un projet, ou un mot pour Luigi.",
+  cardHello: "Salut Nathan,",
+  cardMessage: "Votre message",
+  cardPlaceholder: "Écrivez ici…",
+  cardName: "Votre nom",
+  cardSend: "Poster la carte",
+  cardHelp: "Votre messagerie s’ouvre avec la carte déjà écrite. Rien ne passe par ce site.",
+  cardSubject: "Une carte depuis votre portfolio",
+  copy: "Copier l’adresse",
+  copied: "Adresse copiée",
+  shelf: "Sur l’étagère",
+  cvStage: "CV stage",
+  cvAlternance: "CV alternance",
   goUp: "Remonter à la surface",
   catLabel: "Luigi, le chat",
   catFound: "Luigi trouvé {n} fois sur {total}",
   catDone: "Les quatre ! Il est déjà reparti dormir ailleurs.",
-  back: "Retour au puits",
+  back: "Retour à la descente",
   myPart: "Ma part",
   when: "Quand",
-  madeWith: "Fait avec",
+  madeWith: "Technos utilisées",
   howItRuns: "Le chemin, dans l’ordre",
   code: "Voir le code",
   visit: "Ouvrir le site",
@@ -91,7 +115,9 @@ const fr = {
   lostText: "La page demandée n’existe pas, ou plus.",
 };
 
-type Dictionary = typeof fr;
+type Widen<T> = T extends string ? string : T extends readonly (infer Item)[] ? Widen<Item>[] : T extends object ? { [Key in keyof T]: Widen<T[Key]> } : T;
+type Step = { figure: FigureName | null; tone: string; when: string; what: string; where: string };
+type Dictionary = Omit<Widen<typeof fr>, "journey"> & { journey: Step[] };
 
 const en: Dictionary = {
   siteTitle: "Nathan Ferre, infrastructure and networks",
@@ -105,14 +131,18 @@ const en: Dictionary = {
   otherLang: "Français",
   lift: "Lift",
   surface: "Surface",
+  top: "Top",
+  bedrockShort: "Bedrock",
   contactFloor: "Contact",
   listLink: "All projects as a list",
-  layers: {
-    b3: { floor: "−1", name: "Third year", years: "2026 and 2027", about: "The current year. I am specialising in infrastructure and networks." },
-    b2: { floor: "−2", name: "Second year", years: "2025 and 2026", about: "Many team projects, a hackathon and my first internship." },
-    b1: { floor: "−3", name: "First year", years: "2024 and 2025", about: "The beginnings. Not everything is tidy, but this is where it starts." },
-    base: { floor: "−4", name: "Bedrock", years: "Since 2024", about: "Everything above rests on this." },
+  years: {
+    "2026": "The busiest year: an internship, a hackathon, a lot of teamwork, and infrastructure taking over.",
+    "2025": "Websites, small games, a forum, and the start of Asteria.",
+    "2024": "My first two school projects.",
   },
+  bedrock: "Bedrock",
+  bedrockAbout: "Everything above has rested on this since 2024.",
+  status: { ongoing: "In progress", done: "Finished", stopped: "Stopped" },
   open: "Open the room",
   homelabLead: "You have reached the bottom. This page comes out of this server.",
   homelabLink: "How it is built",
@@ -125,17 +155,39 @@ const en: Dictionary = {
     ["Monitoring and data", "Grafana, Prometheus, Uptime Kuma, PostgreSQL, MySQL"],
     ["Code", "Bash, PowerShell, Python, Go, Java, JavaScript, TypeScript, PHP"],
   ],
-  aboutTitle: "Who I am",
+  meFloor: "Me",
+  aboutTitle: "Hey!",
   about: [
-    "I coach three tennis groups every week in Aussonne, near Toulouse, and have done so since 2023.",
-    "The rest of the time: reading, cooking, playing adventure games, and living with Luigi, a cat who sleeps in impossible positions.",
+    "My name is Nathan FERRE. I love creating interesting projects when I have free time and learning new things not necessarily only in computer science.",
+    "Currently studying at Ynov Campus Toulouse, I am preparing a bachelor’s degree in infrastructure to then move towards a master’s degree in infrastructure.",
+    "Outside of my classes, I like to spend time exercising, playing tennis and reading books. But also working on personal projects in web development and devops and spending time with my cat, Luigi. And of course playing video games (mostly solo adventure or exploration games).",
+  ],
+  catTitle: "My cat (Luigi)!",
+  cat: "My cat is terrible. He loves taking very long naps in increasingly strange positions and exploring everything around him and trying to hunt everything around him too.",
+  journeyTitle: "How I got here",
+  journey: [
+    { figure: "gears", tone: "lamp", when: "2021 to 2024", what: "STI2D technical baccalaureate", where: "Lycée Saint-Exupéry, Blagnac" },
+    { figure: "racket", tone: "celadon", when: "Since September 2023", what: "Tennis coach", where: "Three groups a week at Tennis Club Aussonne" },
+    { figure: "cap", tone: "ember", when: "2024 to 2027", what: "Bachelor in Infrastructure and networks", where: "Ynov Campus Toulouse, now in third year" },
+    { figure: "shop", tone: "ember", when: "Summer 2026", what: "Full-stack internship", where: "At Loud, on L’Atelier de Camille" },
+    { figure: null, tone: "lamp", when: "From now", what: "Free seat for an internship", where: "Three months minimum, two weeks out of three in the company" },
+    { figure: null, tone: "lamp", when: "September 2027", what: "Free seat for an apprenticeship", where: "Two years, same rhythm" },
   ],
   catHint: "He is hiding in four rooms.",
-  contactTitle: "Shall we talk?",
-  contact: "An internship, an apprenticeship, a question about a project: write to me, I will answer.",
-  mail: "Write to me",
-  cvStage: "CV for an internship (French)",
-  cvAlternance: "CV for an apprenticeship (French)",
+  contactTitle: "Send a postcard?",
+  contact: "An internship, an apprenticeship, a question about a project, or a word for Luigi.",
+  cardHello: "Hi Nathan,",
+  cardMessage: "Your message",
+  cardPlaceholder: "Write here…",
+  cardName: "Your name",
+  cardSend: "Post the card",
+  cardHelp: "Your mail app opens with the card already written. Nothing goes through this site.",
+  cardSubject: "A postcard from your portfolio",
+  copy: "Copy the address",
+  copied: "Address copied",
+  shelf: "On the shelf",
+  cvStage: "Internship CV, in French",
+  cvAlternance: "Apprenticeship CV, in French",
   goUp: "Back to the surface",
   catLabel: "Luigi the cat",
   catFound: "Luigi found {n} times out of {total}",
@@ -143,7 +195,7 @@ const en: Dictionary = {
   back: "Back to the shaft",
   myPart: "My part",
   when: "When",
-  madeWith: "Made with",
+  madeWith: "Technologies used",
   howItRuns: "The path, in order",
   code: "See the code",
   visit: "Open the site",
@@ -156,4 +208,4 @@ const en: Dictionary = {
   lostText: "The page you asked for does not exist, or no longer does.",
 };
 
-export const dictionary: Record<Lang, Dictionary> = { fr, en };
+export const dictionary: Record<Lang, Dictionary> = { fr: fr as Dictionary, en };

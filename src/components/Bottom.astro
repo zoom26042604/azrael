@@ -3,15 +3,25 @@ import type { Lang } from "../lib/i18n";
 import { dictionary, links, projectPath, routes } from "../lib/i18n";
 import { cave } from "../lib/rough";
 import Cat from "./Cat.astro";
-import Cave from "./Cave.astro";
 import Figure from "./Figure.astro";
+import Soil from "./Soil.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = dictionary[lang];
 const racks = [0, 1, 2, 3, 4, 5, 6, 7];
 const units = [0, 1, 2, 3, 4, 5];
+const shelf = [
+  { href: links.cv, name: t.cvStage, figure: "sheet", tone: "ember" },
+  { href: links.cvAlternance, name: t.cvAlternance, figure: "sheet", tone: "celadon" },
+  { href: links.linkedin, name: "LinkedIn", figure: "badge", tone: "lamp" },
+  { href: links.github, name: "GitHub", figure: "terminal", tone: "celadon" },
+] as const;
 ---
+<section class="stratum base" id="socle" data-floor aria-labelledby="nom-socle">
+<Soil name="socle" soil="base" pebbles={46} />
+<div class="inside">
+<header class="landing"><h2 id="nom-socle">{t.bedrock}</h2><p>{t.bedrockAbout}</p></header>
 <article class="homelab" data-room="homelab">
   <div class="cave">
     <svg class="walls" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
@@ -37,27 +47,35 @@ const units = [0, 1, 2, 3, 4, 5];
   </div>
   <div class="sign"><h3><a href={projectPath(lang, "homelab")}>Homelab</a></h3><p>{t.homelabLead} <span class="more">{t.homelabLink}</span></p></div>
 </article>
-<div class="cellar">
-  <section class="tools"><h3>{t.toolsTitle}</h3>
-    <dl>{t.tools.map(([name, list]) => <div><dt>{name}</dt><dd>{list}</dd></div>)}</dl>
-  </section>
-  <section class="me room tone-lamp" data-room="me">
-    <div class="cave"><Cave seed="me" wide /><Figure name="racket" /><Cat pose="sleep" /></div>
-    <h3>{t.aboutTitle}</h3>
-    {t.about.map((line) => <p>{line}</p>)}
-    <p class="hint" data-cat-status data-found={t.catFound} data-done={t.catDone} role="status">{t.catHint}</p>
-  </section>
-</div>
+<section class="tools">
+  <h3>{t.toolsTitle}</h3>
+  <dl>{t.tools.map(([name, list]) => <div><dt>{name}</dt><dd>{list}</dd></div>)}</dl>
+</section>
 <section class="contact" id="contact" data-floor aria-labelledby="contact-name">
   <h2 id="contact-name">{t.contactTitle}</h2>
-  <p>{t.contact}</p>
-  <p class="actions"><a class="button" href={`mailto:${links.mail}`}>{t.mail}</a><span class="address">{links.mail}</span></p>
-  <ul>
-    <li><a href={links.cv}>{t.cvStage}</a></li>
-    <li><a href={links.cvAlternance}>{t.cvAlternance}</a></li>
-    <li><a href={links.linkedin}>LinkedIn</a></li>
-    <li><a href={links.github}>GitHub</a></li>
-    <li><a href={routes.list[lang]}>{t.listLink}</a></li>
-  </ul>
-  <a class="up" href="#surface">{t.goUp}</a>
+  <p class="lead">{t.contact}</p>
+  <div class="desk">
+    <form class="card" data-card data-mail={links.mail} data-subject={t.cardSubject} data-hello={t.cardHello}>
+      <div class="message">
+        <p class="hello-line">{t.cardHello}</p>
+        <label for="card-text">{t.cardMessage}</label>
+        <textarea id="card-text" name="message" rows="6" required maxlength="1500" placeholder={t.cardPlaceholder}></textarea>
+        <label for="card-name">{t.cardName}</label>
+        <input id="card-name" name="name" autocomplete="name" maxlength="80" />
+      </div>
+      <div class="address">
+        <div class="stamp" aria-hidden="true"><Cat pose="sit" /><svg class="postmark" viewBox="0 0 120 70"><circle cx="34" cy="35" r="29" /><circle cx="34" cy="35" r="20" /><path d="M58 18Q74 10 88 18T118 18M61 32Q76 24 90 32T120 32M58 46Q74 38 88 46T118 46" /></svg></div>
+        <p class="to">Nathan Ferre<br /><a href={`mailto:${links.mail}`}>{links.mail}</a><br />Toulouse</p>
+        <button class="button" type="submit">{t.cardSend}</button>
+        <button class="copy" type="button" data-copy={links.mail} data-done={t.copied}>{t.copy}</button>
+      </div>
+      <p class="help">{t.cardHelp}</p>
+    </form>
+    <ul class="plank" aria-label={t.shelf}>
+      {shelf.map(({ href, name, figure, tone }) => <li class={`tone-${tone}`}><a href={href}><Figure name={figure} /><span>{name}</span></a></li>)}
+    </ul>
+  </div>
+  <p class="leave"><a href="#surface">{t.goUp}</a><a href={routes.list[lang]}>{t.listLink}</a></p>
+</section>
+</div>
 </section>

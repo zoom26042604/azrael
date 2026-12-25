@@ -4,7 +4,7 @@ export default defineConfig({
   site: "https://nathan-ferre.fr",
   trailingSlash: "always",
   build: { inlineStylesheets: "never" },
-  markdown: { syntaxHighlight: false },
+  markdown: { syntaxHighlight: false, smartypants: false },
   devToolbar: { enabled: false },
   fonts: [
     {

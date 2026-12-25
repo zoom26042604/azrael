@@ -1,13 +1,61 @@
 ---
-title: "L’Atelier de Camille"
-summary: "Mon stage : une plateforme de réservation pour une prothésiste ongulaire."
+title: "L'Atelier de Camille"
+summary: "Stage de développement full-stack au sein de Loud."
+lead: "Stage de développement full-stack au sein de Loud : audit technique de l'existant, modélisation et API sécurisée des réservations, correction d'un bug de sécurité, et finalisation du parcours d'inscription pour une plateforme de réservation en ligne destinée à une prothésiste ongulaire."
 role: "Stage chez Loud, en équipe. J’ai fait les réservations côté serveur et la page d’inscription."
 ---
 
-Les clientes veulent réserver depuis leur téléphone. Camille veut garder la main : pas de réservation sans créneau ouvert par elle, et chaque demande passe par sa validation.
+## Le Projet
 
-Je suis arrivé sur un projet déjà commencé par d’autres. J’ai d’abord lu et comparé le code avec le cahier des charges, puis pris en charge les réservations : le modèle, les actions de l’administratrice, et la lecture, où chaque cliente ne voit que les siennes.
+Ce stage s'est déroulé au sein de Loud, l'auto-entreprise de mon maître de stage, Ludovic Roux, basée à Toulouse (31) et créée en 2025 à la fin de ses études, dans le secteur de la prestation de services informatiques et plus précisément du développement sur mesure. Son activité principale est le développement pour une prop firm (société de trading pour compte propre), son client principal, mais il intervient en parallèle sur des projets plus ponctuels pour d'autres structures, comme une mairie pour la gestion d'une cantine, ou encore L'Atelier de Camille, ainsi qu'une activité complémentaire de formation dans l'enseignement supérieur. Sur le marché du développement sur mesure, où se côtoient ESN, solutions SaaS standardisées et indépendants, Loud se positionne sur des besoins spécifiques de TPE, d'indépendants et de collectivités, avec une clientèle surtout locale.
 
-Le prix est recopié dans la réservation au moment où elle est créée. Si Camille change ses tarifs, les réservations passées ne bougent pas.
+L'Atelier de Camille est précisément ce type de mission : une plateforme de réservation en ligne pour une prothésiste ongulaire indépendante, dans le secteur de la beauté et du soin, engagé dans une digitalisation croissante. Les clientes attendent aujourd'hui de pouvoir réserver depuis leur téléphone, tandis que la professionnelle veut garder un contrôle total sur son agenda, la validation de chaque demande et le suivi de sa clientèle. Le cahier des charges est précis sur ce point : aucune réservation n'est possible sans que Camille n'ait explicitement ouvert un créneau, et chaque demande passe par une validation manuelle avant tout encaissement d'acompte.
 
-En testant avec plusieurs comptes, j’ai vu qu’un accès refusé renvoyait une erreur serveur au lieu d’un refus propre. Le problème venait du traitement central des erreurs, et le corriger là a réglé tous les cas concernés d’un coup.
+Le projet a fait l'objet d'une continuité dans le travail d'équipe avec d'autres stagiaires, notamment Loïc Delprat et Ylan Dessenne, intervenus sur différentes sessions du projet. Pour structurer les tâches et assurer le suivi de l'avancement, nous avons utilisé un espace Notion muni d'un tableau Kanban mis en place par Ludovic Roux, regroupant l'ensemble des tickets et des fonctionnalités. Les échanges en temps réel, le partage d'écran et la coordination technique entre les membres se faisaient via Discord. Mon environnement de travail personnel s'est articulé autour de VS Code pour le développement, complété par l'outil Postman pour tester rigoureusement les routes de l'API, simuler les requêtes HTTP, valider les codes de retour et gérer l'authentification par token JWT.
+
+Je suis intervenu sur un projet déjà engagé : une API backend en Spring Boot relativement avancée (authentification JWT, gestion des utilisateurs, des services et des créneaux de disponibilité déjà fonctionnelle), et un frontend Next.js encore au stade de gabarit. Avant de produire la moindre ligne de code, j'ai consacré la première partie du stage à un audit complet : cartographie de l'architecture existante (couches controller/service/repository, conventions de nommage, sécurité), comparaison systématique avec le cahier des charges fonctionnel, la stack technique cible et le schéma de base de données cible déjà défini pour le projet, puis recensement précis des écarts (versions de Spring Boot, entités manquantes comme les réservations ou les paiements, dépendances non installées) et des questions à trancher avant d'agir. Plutôt qu'un audit ponctuel, j'ai pris l'habitude de documenter chacune de mes actions tout au long du stage, ticket par ticket : cette documentation technique personnelle m'a servi de fil directeur pour savoir précisément ce que j'avais fait et où j'en étais, et m'a aussi permis de m'approprier le fonctionnement de Spring Boot en l'expliquant avec le code réel du projet, pour m'assurer de bien maîtriser le terrain avant d'y toucher.
+
+Sur cette base, j'ai pris en charge la fonctionnalité de réservation de bout en bout côté backend, découpée en plusieurs tickets successifs. J'ai d'abord modélisé l'entité Booking : au-delà du strict critère d'acceptation, j'ai choisi d'y inclure le créneau réservé (cohérent avec le schéma de base de données) et de représenter le statut par un type énuméré plutôt qu'une simple chaîne de caractères, pour plus de sûreté. J'ai vérifié ce travail en conditions réelles en démarrant l'application et en contrôlant que le schéma SQL généré automatiquement par Hibernate correspondait exactement aux colonnes attendues.
+
+J'ai ensuite construit l'API de gestion des réservations : création, modification et suppression, réservées à l'administratrice. Deux choix de conception ont structuré ce travail : le prix et l'acompte sont copiés depuis la prestation au moment de la création (un instantané tarifaire, pour qu'une modification ultérieure des prix par Camille ne réécrive pas rétroactivement des réservations déjà passées), et la modification fonctionne en mise à jour partielle, un champ non transmis dans la requête reste inchangé, en cohérence avec les conventions déjà en place sur les autres ressources du projet. J'ai testé chaque cas (création, modification, suppression, mais aussi les cas d'erreur : accès sans jeton, prestation inexistante, requête invalide) et documenté les résultats obtenus.
+
+Le ticket suivant a ajouté les routes de lecture, avec une exigence d'autorisation plus fine que sur les autres ressources : l'administratrice doit voir toutes les réservations, mais chaque cliente ne doit voir que les siennes. J'ai réutilisé un motif d'autorisation déjà présent dans le projet (rôle ADMIN ou propriétaire de la ressource) pour rester cohérent avec les conventions établies. En vérifiant ce comportement avec plusieurs comptes de test, j'ai découvert qu'un refus d'accès renvoyait un code 500 au lieu d'un 403 attendu, un problème qui touchait en réalité plusieurs endpoints du projet, pas seulement les réservations. J'ai identifié la cause dans le gestionnaire d'erreurs central de l'application, qui ne traitait pas ce type d'exception de sécurité, et j'ai corrigé le comportement en y ajoutant la prise en charge manquante. La correction s'est révélée efficace sur l'ensemble des endpoints concernés du projet.
+
+En parallèle, côté frontend, j'ai terminé la page d'inscription, dont une première structure (mise en page, dépendances de validation) avait déjà été posée. Il manquait plusieurs éléments pour couvrir l'ensemble des critères attendus : champs prénom et nom distincts plutôt qu'un unique champ nom complet, un véritable appel à l'API d'inscription avec redirection en cas de succès (l'ébauche se contentait d'un simple affichage en console), une validation côté client réellement alignée sur les règles du backend (format de mot de passe, format de téléphone français), et surtout la gestion des erreurs renvoyées par le serveur : conflit d'email ou de téléphone déjà utilisé, erreurs de validation détaillées par champ, erreurs réseau génériques. J'ai vérifié ce contrat de bout en bout, backend démarré, avec le payload exact envoyé par le formulaire. Une fois ces critères couverts, j'ai ajouté plusieurs améliorations d'ergonomie sans dépendance supplémentaire : mise en page plus compacte, bouton d'affichage/masquage du mot de passe, indicatif visuel du pays sur le champ téléphone, et deux cases de consentement RGPD obligatoires (conditions générales et politique de confidentialité), en documentant clairement la limite de cette implémentation : le consentement n'est pour l'instant géré que côté frontend, une vraie conformité nécessiterait de le persister côté backend.
+
+L'ensemble de ce travail suit des conventions de projet que j'ai respectées : une branche Git dédiée par ticket, fusion par pull request vers une branche d'intégration commune. Cette organisation m'a habitué à intervenir sur un code déjà écrit par d'autres, à en comprendre le fonctionnement avant de le modifier, et à documenter mes changements pour qu'ils restent compréhensibles par le reste de l'équipe.
+
+## Pile Technologique
+
+- Java 21 / Spring Boot, architecture en couches (controller → service → interface/service → repository)
+- Spring Data JPA / Hibernate pour la persistance, relations @ManyToOne et enums typés (@Enumerated)
+- Spring Security et authentification JWT stateless, filtre d'authentification dédié, autorisation au niveau méthode (@PreAuthorize) avec expressions SpEL
+- Gestion centralisée des erreurs via plusieurs @RestControllerAdvice coexistants (format de réponse unifié)
+- Validation déclarative (Bean Validation) avec expressions régulières alignées entre frontend et backend
+- DTO séparés en objets de requête et de réponse, isolant les entités du contrat d'API
+- Documentation d'API interactive avec Swagger / SpringDoc OpenAPI
+- Base H2 en mémoire pour le développement avec seeders de données de test, PostgreSQL prévu en cible
+- Next.js (App Router), React et TypeScript, formulaires avec react-hook-form et validation Zod
+- Tailwind CSS et composants shadcn/ui (Radix UI), gestion de paquets via pnpm
+- Outils de développement et de collaboration : VS Code, Postman, Notion (tableaux Kanban), Discord pour la communication d'équipe
+- Workflow Git en équipe : une branche par ticket, revue et fusion via pull request vers une branche d'intégration
+
+## Fonctionnalités
+
+- Collaboration et continuité de projet au sein de l'équipe de stage (avec Loïc Delprat et Ylan Dessenne) via Notion (Kanban) et Discord
+- Audit technique complet de l'existant, comparaison avec le cahier des charges, la stack cible et le schéma de base de données cible du projet, avec recensement précis des écarts et questions ouvertes
+- Documentation technique personnelle tenue tout au long du stage, ticket par ticket, servant de fil directeur de l'avancement
+- Modèle de réservation (Booking) : statut typé, prix et acompte, liée à la cliente, à la prestation et au créneau
+- API sécurisée de gestion des réservations (création, modification, suppression) testée via Postman et réservée à l'administratrice
+- Routes de lecture des réservations avec autorisation fine admin/propriétaire
+- Diagnostic et correction d'un bug de sécurité transversal (codes 500 au lieu de 403 sur les accès refusés) dans le gestionnaire d'erreurs central
+- Finalisation du formulaire d'inscription sous VS Code : validation, appel serveur, gestion des erreurs
+- Améliorations d'ergonomie du formulaire : affichage du mot de passe, indicatif téléphonique, consentement RGPD
+
+## Conclusion
+
+Ce stage m'a fait passer d'un rôle d'apprenant sur des projets personnels à celui de contributeur sur un code déjà écrit par d'autres, avec ses conventions, ses choix historiques et ses contraintes. Le ressenti principal est celui d'une bascule : apprendre à lire et respecter le travail des autres avant d'apprendre à écrire le sien, une rigueur différente de celle d'un projet démarré seul de zéro.
+
+La principale difficulté a été la gestion des dépendances entre mes propres tickets non encore fusionnés : la création du modèle de réservation, son API de gestion, puis ses routes de lecture s'enchaînaient sur des branches distinctes pas encore intégrées à la branche commune. Il fallait donc suivre précisément l'avancement de chacune pour ne perdre ni code ni cohérence. Cette contrainte a révélé une vraie force chez moi : documenter et tracer mes choix de conception pour qu'ils restent compréhensibles en dehors de mon poste de travail, mais aussi une marge de progression sur l'anticipation des dépendances entre tâches avant de les découper en tickets.
+
+Ce stage a surtout révélé l'intérêt que je porte aux pratiques d'ingénierie logicielle et, plus spécifiquement, à tout ce qui touche à l'infrastructure et à l'environnement d'exécution. Lors de l'audit initial, ce qui a le plus retenu mon attention n'était pas telle ou telle fonctionnalité, mais des sujets comme l'externalisation des secrets, la séparation des configurations de développement et de production, ou l'absence encore de conteneurisation (Docker, PostgreSQL) pourtant prévue par le cahier des charges. Ces questions de configuration, de déploiement et de fiabilité de l'environnement m'intéressent aujourd'hui davantage que l'ajout de nouvelles fonctionnalités, et orientent mon projet professionnel vers le DevOps et l'administration système.
