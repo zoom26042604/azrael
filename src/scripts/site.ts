@@ -49,7 +49,7 @@ function announce(toast: HTMLElement, text: string, more: string) {
 }
 
 function hideCats() {
-  const cats = all<HTMLButtonElement>("[data-cat]");
+  const cats = all<HTMLButtonElement>("button[data-cat]");
   const toast = document.querySelector<HTMLElement>("[data-toast]");
   for (const cat of cats) {
     cat.addEventListener("click", () => {
