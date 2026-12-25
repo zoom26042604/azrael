@@ -492,3 +492,4 @@ figure { margin: 0; }
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
+@media (max-width: 24rem) { .next { grid-template-columns: minmax(0, 1fr); } }

@@ -31,7 +31,7 @@ schemes:
       - { from: a, to: c, step: 2 }
       - { from: a, to: d, step: 3 }
     after: 3
-  - title: { fr: "Les fichiers d’abord", en: "Files first" }
+  - title: { fr: "Si la page disparaît", en: "If the page goes away" }
     nodes:
       - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Mes fichiers", en: "My files" }
       - { id: b, figure: browser, tone: celadon, x: 1.3, y: 0, fr: "La page|qui les montre", en: "The page|that shows them" }
