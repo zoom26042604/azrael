@@ -26,7 +26,7 @@ schemes:
     nodes:
       - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Des photos|d’un chat qui marche", en: "Photos of|a walking cat" }
       - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "Un squelette,|des articulations", en: "A skeleton,|with joints" }
-      - { id: c, figure: signpost, tone: celadon, x: 2.2, y: 0, fr: "Des poses,|et le passage entre elles", en: "Poses, and the|way between them" }
+      - { id: c, figure: signpost, tone: celadon, x: 2.2, y: 0, fr: "Des poses,|puis le mouvement", en: "Poses,|then movement" }
       - { id: d, figure: terminal, tone: lamp, x: 3.3, y: 0, fr: "Un dessin|à chaque image", en: "One drawing|per frame" }
     links:
       - { from: a, to: b, step: 1 }

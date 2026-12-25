@@ -72,7 +72,7 @@ const fr = {
   winks: {
     burrow: { label: "Une petite porte ronde", text: "Six repas par jour, et surtout aucune aventure avant le thé." },
     snitch: { label: "Une petite balle dorée avec des ailes", text: "Cent cinquante points si vous l’attrapez. Ah, c’est fait." },
-    platform: { label: "Un panneau, voie 9 ¾", text: "Prenez de l’élan. Si ça fait mal, c’était le mur d’à côté." },
+    platform: { label: "Un panneau, PLATFORM 9¾", text: "Prenez de l’élan. Si ça fait mal, c’était le mur d’à côté." },
     eggs: { label: "Trois œufs à écailles dans un coffre", text: "Ne surtout pas laisser près d’un feu. Enfin, sauf si…" },
     helmet: { label: "Un casque à cornes et un petit gâteau glacé", text: "Laissez-moi deviner : quelqu’un vous a volé votre gâteau ?" },
     jar: { label: "Un bocal, et un dé qui montre 20", text: "Un vingt naturel. Gardez quand même le bocal loin de vos yeux." },
@@ -189,7 +189,7 @@ const en: Dictionary = {
   winks: {
     burrow: { label: "A small round door", text: "Six meals a day, and no adventure before tea." },
     snitch: { label: "A small golden ball with wings", text: "One hundred and fifty points if you catch it. Oh, you did." },
-    platform: { label: "A sign, platform 9 ¾", text: "Take a run-up. If it hurts, it was the next wall." },
+    platform: { label: "A sign, PLATFORM 9¾", text: "Take a run-up. If it hurts, it was the next wall." },
     eggs: { label: "Three scaled eggs in a chest", text: "Do not leave these near a fire. Well, unless…" },
     helmet: { label: "A horned helmet and a small iced cake", text: "Let me guess, someone stole your sweet roll?" },
     jar: { label: "A jar, and a die showing 20", text: "A natural twenty. Still, keep the jar away from your eyes." },
