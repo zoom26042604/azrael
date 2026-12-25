@@ -8,7 +8,7 @@ import Cave from "./Cave.astro";
 import Workshop from "./Workshop.astro";
 import Figure from "./Figure.astro";
 import Scheme from "./Scheme.astro";
-import Luigi from "./Luigi.astro";
+import Roamer from "./Roamer.astro";
 import Shots from "./Shots.astro";
 
 interface Props { lang: Lang; project: Project; soil: string; floor: string; above?: Project; below?: Project }
@@ -59,5 +59,5 @@ const repository = (url: string) => url.split("/").at(-1);
       </nav>
     </div>
   </main>
-  <Luigi />
+  <Roamer />
 </Base>

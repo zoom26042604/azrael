@@ -5,7 +5,7 @@ import { dictionary, routes } from "../lib/i18n";
 import { byYear, loadProjects } from "../lib/projects";
 import Bottom from "./Bottom.astro";
 import Lift from "./Lift.astro";
-import Luigi from "./Luigi.astro";
+import Roamer from "./Roamer.astro";
 import Me from "./Me.astro";
 import Stratum from "./Stratum.astro";
 import Surface from "./Surface.astro";
@@ -24,6 +24,6 @@ const years = byYear(await loadProjects(lang));
       <Bottom lang={lang} />
     </div>
   </main>
-  <Luigi />
-  <p class="toast" data-toast data-count={dictionary[lang].winkCount} role="status"></p>
+  <Roamer />
+  <p class="toast" data-toast data-count={dictionary[lang].winkCount} data-cat={dictionary[lang].catFound} data-cats={dictionary[lang].catDone} role="status"></p>
 </Base>

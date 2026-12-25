@@ -1,5 +1,5 @@
-import { releaseLuigi } from "./luigi";
-import { changeSeasons, letItFall } from "./season";
+import { releaseAzrael, wakeHiddenCats } from "./azrael";
+import { changeSeasons, followTheSky, letItFall } from "./season";
 import { watchPause } from "./still";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,17 +37,27 @@ function followFloors() {
   for (const floor of all("[data-floor]")) floors.observe(floor);
 }
 
+let toastTimer = 0;
+function announce(toast: HTMLElement, text: string, more: string) {
+  const count = document.createElement("span");
+  count.textContent = more;
+  toast.replaceChildren(text, ...(more ? [count] : []));
+  toast.classList.add("up");
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("up"), 6000);
+}
+
 function hideCats() {
   const cats = all<HTMLButtonElement>("[data-cat]");
-  const status = document.querySelector<HTMLElement>("[data-cat-status]");
+  const toast = document.querySelector<HTMLElement>("[data-toast]");
   for (const cat of cats) {
     cat.addEventListener("click", () => {
       if (cat.classList.contains("found")) return;
       cat.classList.add("found");
-      if (!status) return;
+      if (!toast) return;
       const found = cats.filter(({ classList }) => classList.contains("found")).length;
-      const text = found === cats.length ? status.dataset.done : status.dataset.found;
-      status.textContent = (text ?? "").replace("{n}", String(found)).replace("{total}", String(cats.length));
+      const text = (toast.dataset.cat ?? "").replace("{n}", String(found)).replace("{total}", String(cats.length));
+      announce(toast, found === cats.length ? toast.dataset.cats ?? "" : text, found === cats.length ? text : "");
     });
   }
 }
@@ -56,17 +66,11 @@ function findWinks() {
   const winks = all<HTMLButtonElement>("[data-wink]");
   const toast = document.querySelector<HTMLElement>("[data-toast]");
   if (!toast) return;
-  let timer = 0;
   for (const wink of winks) {
     wink.addEventListener("click", () => {
       wink.classList.add("seen");
       const found = winks.filter(({ classList }) => classList.contains("seen")).length;
-      const count = document.createElement("span");
-      count.textContent = (toast.dataset.count ?? "").replace("{n}", String(found)).replace("{total}", String(winks.length));
-      toast.replaceChildren(wink.dataset.wink ?? "", count);
-      toast.classList.add("up");
-      clearTimeout(timer);
-      timer = window.setTimeout(() => toast.classList.remove("up"), 6000);
+      announce(toast, wink.dataset.wink ?? "", (toast.dataset.count ?? "").replace("{n}", String(found)).replace("{total}", String(winks.length)));
     });
   }
 }
@@ -135,4 +139,6 @@ findWinks();
 watchPause();
 changeSeasons();
 letItFall();
-releaseLuigi();
+followTheSky();
+wakeHiddenCats();
+releaseAzrael();

@@ -1,6 +1,8 @@
 ---
 import type { Lang } from "../lib/i18n";
 import { dictionary, links } from "../lib/i18n";
+import { random } from "../lib/rough";
+import { moonPath } from "../lib/sky";
 import Controls from "./Controls.astro";
 import Wink from "./Wink.astro";
 
@@ -9,6 +11,8 @@ const { lang } = Astro.props;
 const t = dictionary[lang];
 const windows = (xs: number[], ys: number[], w = 16, h = 26) => xs.flatMap((x) => ys.map((y) => `M${x} ${y}h${w}v${h}h${-w}Z`)).join("");
 const stars = [[6, 12], [17, 5], [39, 8], [50, 17], [57, 7], [93, 16], [97, 34], [4, 40], [46, 34], [53, 46]];
+const next = random("night");
+const field = Array.from({ length: 90 }, () => ({ x: Number((next() * 100).toFixed(1)), y: Number((next() ** 1.4 * 62).toFixed(1)), r: Number((0.8 + next() ** 3 * 2).toFixed(1)) }));
 const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 ? 470 : 405 }));
 ---
 <section class="surface" id="surface" data-floor data-surface aria-label={t.surface}>
@@ -19,6 +23,14 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
       ))}
     </svg>
     <svg class="aurora" viewBox="0 0 1900 420" preserveAspectRatio="none"><path class="a1" d="M0 150C240 40 420 220 700 120S1180 10 1420 110S1760 190 1900 60V150C1740 270 1600 200 1400 190S960 130 700 210S260 170 0 250Z" /><path class="a2" d="M0 250C260 170 460 290 700 210S1120 130 1400 190S1740 270 1900 150V200C1720 330 1600 260 1400 246S980 200 720 268S260 250 0 306Z" /></svg>
+    <svg class="night-stars" width="100%" height="100%">{field.map(({ x, y, r }, i) => <circle class={`twinkle-${i % 5}`} cx={`${x}%`} cy={`${y}%`} r={r} />)}</svg>
+    <div class="moon">
+      <svg viewBox="-300 -300 600 600">
+        <defs><clipPath id="lit"><path data-moon="200" d={moonPath(180, 200)} /></clipPath></defs>
+        <circle class="moon-dark" r="200" />
+        <g clip-path="url(#lit)"><circle class="moon-lit" r="201" /><path class="seas" d="M-92 -118C-52 -150 -8 -128 -14 -92S-66 -50 -96 -60S-124 -92 -92 -118ZM22 -104C52 -118 82 -96 74 -70S34 -52 20 -68S4 -94 22 -104ZM86 -52C112 -56 132 -30 122 -4S86 14 74 -6S66 -48 86 -52ZM-138 -22C-104 -48 -58 -34 -48 0S-68 70 -104 74S-158 30 -156 2S-150 -12 -138 -22ZM-28 -22C-6 -34 14 -20 8 0S-22 14 -32 2S-40 -16 -28 -22Z" /><g class="craters"><circle cx="-18" cy="130" r="20" /><circle cx="62" cy="86" r="11" /><circle cx="-76" cy="112" r="9" /><circle cx="28" cy="44" r="7" /><circle cx="104" cy="58" r="8" /></g></g>
+      </svg>
+    </div>
     <div class="sun">
       <svg viewBox="-500 -500 1000 1000">
         <g class="rays">{rays.map(({ turn, reach }) => <path transform={`rotate(${turn})`} d={`M-17 -318L0 ${-reach}L17 -318Z`} />)}</g>
@@ -27,14 +39,11 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
     </div>
     <svg class="clouds" viewBox="0 0 1900 400" preserveAspectRatio="xMidYMin slice"><path class="c1" d="M1010 250Q1022 214 1062 222Q1080 184 1126 200Q1168 176 1190 214Q1236 208 1244 250Z" /><path class="c2" d="M1500 128Q1512 98 1546 106Q1566 70 1608 88Q1646 76 1660 108Q1696 104 1704 128Z" /><path class="c1" d="M250 372Q262 344 292 350Q312 320 350 336Q382 326 394 352Q420 350 426 372Z" /></svg>
   </div>
-  <Wink lang={lang} name="dragon" />
   <svg class="range far" viewBox="0 0 1900 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path class="stone" d="M0 330L130 268L250 316L400 250L560 318L700 262L850 300L1010 150L1160 262L1330 196L1470 268L1620 140L1760 240L1900 160V440H0Z" />
     <path class="glint" d="M130 268L250 316L204 350L171 309L156 313L140 290ZM400 250L560 318L499 352L454 308L435 314L413 281ZM700 262L850 300L793 334L751 295L733 298L712 279ZM1010 150L1160 262L1103 296L1061 246L1043 255L1022 202ZM1330 196L1160 262L1225 296L1272 253L1293 258L1316 226ZM1620 140L1470 268L1527 302L1569 250L1587 260L1608 199ZM1900 160L1760 240L1813 274L1852 229L1869 235L1889 197Z" />
     <path class="snowcap" d="M130 268L176 286L149 296L138 282L122 304L109 286L81 292ZM400 250L461 276L424 280L409 266L391 288L374 270L343 275ZM700 262L757 276L722 287L709 273L691 295L676 277L647 283ZM1010 150L1067 193L1034 211L1019 197L1001 219L984 201L949 207ZM1330 196L1383 223L1354 227L1339 213L1321 235L1304 217L1265 221ZM1620 140L1673 178L1642 193L1629 179L1611 201L1596 183L1563 189Z" />
   </svg>
-  <Wink lang={lang} name="watcher" />
-  <Wink lang={lang} name="school" />
   <svg class="range mid" viewBox="0 0 1900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path class="stone" d="M0 150L170 92L330 158L520 84L720 160L930 104L1130 170L1340 100L1540 164L1720 96L1900 150V300H0Z" />
     <path class="glint" d="M170 92L330 158L262 170L220 132ZM520 84L720 160L630 172L570 124ZM930 104L1130 170L1040 184L980 142ZM1340 100L1130 170L1230 184L1300 138ZM1720 96L1540 164L1640 176L1690 132Z" />
@@ -53,7 +62,8 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
   <Controls lang={lang} />
   <div class="ground">
     <Wink lang={lang} name="burrow" />
-    <span class="ledge" data-perch></span>
+    <Wink lang={lang} name="snitch" />
+    <span class="ledge" data-perch></span><span class="lane" data-perch></span>
     <svg class="town" aria-hidden="true" viewBox="0 0 900 380">
       <g class="ink"><path d="M8 382V214L72 158L136 214V382ZM150 382V196H300V382ZM318 382V238H386V206H374V178H386V160H398V136H410V114H422V92L436 20L450 92V114H462V136H474V160H486V178H498V206H486V238H560V382ZM576 382V230L640 176L704 230V382Z" /></g>
       <path class="brick" d="M18 380V220L72 172L126 220V380Z" /><path class="roof" d="M4 218L72 154L140 218L130 230L72 178L14 230Z" />
