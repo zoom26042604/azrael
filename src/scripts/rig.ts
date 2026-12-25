@@ -3,20 +3,17 @@ import { still } from "./still";
 
 export class Rig {
   private parts: [keyof Drawing, SVGPathElement][];
-  private tuck: SVGPathElement | null;
   private last = new Map<string, string>();
 
   constructor(svg: SVGSVGElement) {
     this.parts = [...svg.querySelectorAll<SVGPathElement>("[data-part]")].map((path) => [path.dataset.part as keyof Drawing, path]);
-    this.tuck = svg.querySelector("[data-tuck]");
   }
 
   paint(drawing: Drawing) {
     const fresh = new Set<string>();
-    for (const [name] of this.parts) if (this.last.get(name) !== String(drawing[name])) fresh.add(name);
-    for (const [name, path] of this.parts) if (fresh.has(name)) path.setAttribute("d", String(drawing[name]));
-    for (const name of fresh) this.last.set(name, String(drawing[name as keyof Drawing]));
-    this.tuck?.setAttribute("opacity", String(drawing.tuck));
+    for (const [name] of this.parts) if (this.last.get(name) !== drawing[name]) fresh.add(name);
+    for (const [name, path] of this.parts) if (fresh.has(name)) path.setAttribute("d", drawing[name]);
+    for (const name of fresh) this.last.set(name, drawing[name as keyof Drawing]);
   }
 }
 

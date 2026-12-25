@@ -2,7 +2,7 @@
 import type { Lang } from "../lib/i18n";
 import { dictionary, links } from "../lib/i18n";
 import { random } from "../lib/rough";
-import { bank, curtain, firs } from "../lib/scenery";
+import { bank, firs } from "../lib/scenery";
 import { moonPath } from "../lib/sky";
 import Controls from "./Controls.astro";
 import Wink from "./Wink.astro";
@@ -14,7 +14,6 @@ const windows = (xs: number[], ys: number[], w = 16, h = 26) => xs.flatMap((x) =
 const stars = [[6, 12], [17, 5], [39, 8], [50, 17], [57, 7], [93, 16], [97, 34], [4, 40], [46, 34], [53, 46]];
 const next = random("night");
 const field = Array.from({ length: 90 }, () => ({ x: Number((next() * 100).toFixed(1)), y: Number((next() ** 1.4 * 62).toFixed(1)), r: Number((0.8 + next() ** 3 * 2).toFixed(1)) }));
-const veils = [curtain("north", 292, 44, 210, 0.4), curtain("polar", 214, 34, 170, 2.6)];
 const wood = firs("wood", 1900, 58, 70, 132, 292);
 const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 ? 470 : 405 }));
 ---
@@ -25,7 +24,7 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
         <svg x={`${x}%`} y={`${y}%`} overflow="visible"><path class={`twinkle-${i % 4}`} transform={`scale(${0.6 + (i % 3) * 0.3}) rotate(${i * 17})`} d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" /></svg>
       ))}
     </svg>
-    <svg class="aurora" viewBox="0 0 1900 420" preserveAspectRatio="none">{veils.map(({ veil, rays: beams, hem }, i) => <g class={`veil-${i}`}><path class="veil" d={veil} /><path class="beams" d={beams} /><path class="hem" d={hem} /></g>)}</svg>
+    <canvas class="aurora" data-aurora></canvas>
     <svg class="night-stars" width="100%" height="100%">{field.map(({ x, y, r }, i) => <circle class={`twinkle-${i % 5}`} cx={`${x}%`} cy={`${y}%`} r={r} />)}</svg>
     <svg class="meteor" viewBox="0 0 200 60"><path d="M0 0L186 48A7 7 0 1 1 180 57Z" /></svg>
     <div class="moon">

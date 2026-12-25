@@ -1,5 +1,6 @@
 import { animate } from "./rig";
 import { still } from "./still";
+import { onPage, openRoom, texts, type Box } from "./world";
 
 export const snitch = { x: 0, y: 0, seen: false };
 
@@ -11,7 +12,7 @@ export function releaseSnitch() {
   const layer = document.querySelector<HTMLElement>("[data-flight]");
   const trail = layer?.querySelector<SVGPathElement>("path");
   if (!ball || !layer || !trail) return;
-  let free = false;
+  let loose = false;
   let clock = 0;
   let at: Point = { x: 0, y: 0 };
   let speed: Point = { x: 0, y: 0 };
@@ -25,23 +26,34 @@ export function releaseSnitch() {
   let alarm = 0;
   let past: (Point & { t: number })[] = [];
 
-  const view = () => ({ left: scrollX, top: scrollY, width: document.documentElement.clientWidth, height: innerHeight });
-  const inside = ({ x, y }: Point, margin = 0) => { const { left, top, width, height } = view(); return x > left - margin && x < left + width + margin && y > top - margin && y < top + height + margin; };
+  const page = () => ({ width: document.documentElement.clientWidth, height: document.documentElement.scrollHeight });
+  const inView = ({ x, y }: Point) => x > scrollX && x < scrollX + innerWidth && y > scrollY && y < scrollY + innerHeight;
+  let words: Box[] = [];
+  let rooms: (Box & { id: string })[] = [];
+  const learn = () => {
+    words = texts();
+    rooms = [...document.querySelectorAll<HTMLElement>(".room > .cave, .homelab > .cave, .opening .cave, .den")].map((frame) => ({ ...onPage(frame), id: frame.closest<HTMLElement>("[data-room]")?.dataset.room ?? openRoom() ?? "" })).filter(({ left, right }) => right - left > 100);
+  };
+  const free = ({ x, y }: Point) => !words.some((word) => word.left < x + 46 && word.right > x - 46 && word.top < y + 30 && word.bottom > y - 34);
+  let room = "";
   const goal = (): Point => {
-    const { left, top, width, height } = view();
-    const words = [...document.querySelectorAll<HTMLElement>("main :is(p, h1, h2, h3, dt, dd, label, input, textarea, .button, .bar a), .controls, .panel")].map((element) => element.getBoundingClientRect()).filter(({ bottom, top: high, width: wide }) => wide > 0 && bottom > 0 && high < innerHeight);
-    for (let i = 0; i < 24; i++) {
-      const x = width * between(0.06, 0.94);
-      const y = height * between(0.1, 0.86);
-      if (Math.hypot(left + x - at.x, top + y - at.y) < 220 && i < 16) continue;
-      if (!words.some((word) => word.left < x + 48 && word.right > x - 48 && word.top < y + 34 && word.bottom > y - 34)) return { x: left + x, y: top + y };
+    const { width, height } = page();
+    const reach = Math.random() < 0.12 ? 5200 : 1300;
+    const near = rooms.filter(({ top, id }) => Math.abs(top - at.y) < reach && (id !== room || id === ""));
+    if (near.length && Math.random() < 0.42) {
+      const frame = near[Math.floor(Math.random() * near.length)];
+      room = frame.id;
+      return { x: frame.left + (frame.right - frame.left) * between(0.24, 0.76), y: frame.top + (frame.bottom - frame.top) * between(0.3, 0.62) };
     }
-    return { x: left + width * 0.94, y: top + height * 0.9 };
+    room = "";
+    for (let i = 0; i < 30; i++) {
+      const spot = { x: width * between(0.05, 0.95), y: Math.min(height - 80, Math.max(70, at.y + between(-1, 1) * reach)) };
+      if (Math.hypot(spot.x - at.x, spot.y - at.y) < 240 && i < 16) continue;
+      if (free(spot)) return spot;
+    }
+    return { x: width * 0.95, y: at.y };
   };
-  const outside = (): Point => {
-    const { left, top, width, height } = view();
-    return Math.random() < 0.7 ? { x: left + (Math.random() < 0.5 ? -120 : width + 120), y: top + height * between(0.05, 0.8) } : { x: left + width * between(0.1, 0.9), y: top - 120 };
-  };
+  const outside = (): Point => ({ x: at.x < page().width / 2 ? -140 : page().width + 140, y: Math.max(60, at.y + between(-500, 500)) });
   const dash = (to: Point) => {
     const far = Math.hypot(to.x - at.x, to.y - at.y);
     const bend = () => between(-0.42, 0.42) * far;
@@ -55,37 +67,46 @@ export function releaseSnitch() {
   };
   const decide = () => {
     if (away) {
-      at = outside();
+      at = { x: Math.random() < 0.5 ? -140 : page().width + 140, y: Math.min(page().height - 200, Math.max(120, at.y + between(-900, 900))) };
       past = [];
       away = false;
       hops = Math.round(between(1, 3));
-      dash(goal());
-    } else if (hops > 0) { hops--; dash(goal()); }
-    else if (Math.random() < 0.16) { away = true; dash(outside()); }
-    else { hops = Math.random() < 0.55 ? Math.round(between(1, 3)) : 0; nerve = Math.min(3, nerve + 1); dash(goal()); }
+    } else if (hops > 0) hops--;
+    else if (Math.random() < 0.08) { away = true; room = ""; dash(outside()); return; }
+    else { hops = Math.random() < 0.6 ? Math.round(between(1, 4)) : 0; nerve = Math.min(3, nerve + 1); }
+    dash(goal());
   };
   const land = () => {
-    rest = away ? between(4, 11) : hops > 0 ? between(0.04, 0.22) : between(0.9, 3);
+    rest = away ? between(3, 9) : hops > 0 ? between(0.05, 0.24) : room ? between(1.8, 4.6) : between(0.8, 2.4);
     route = undefined;
   };
 
   const leaveHome = () => {
-    if (free || still()) return;
+    if (loose || still()) return;
+    learn();
+    const saved = JSON.parse(sessionStorage.getItem("snitch") ?? "null") as { path: string; room: string; x: number; y: number } | null;
     const { left, top, width, height } = ball.getBoundingClientRect();
     at = { x: left + scrollX + width / 2, y: top + scrollY + height * 0.68 };
+    const frame = saved?.room ? rooms.find(({ id }) => id === saved.room) : undefined;
+    if (frame) { at = { x: (frame.left + frame.right) / 2, y: frame.top + (frame.bottom - frame.top) * 0.42 }; room = frame.id; rest = 2.4; }
+    else if (saved?.path === location.pathname) at = { x: saved.x, y: saved.y };
+    else if (openRoom()) { away = true; rest = between(8, 22); at = { x: -140, y: innerHeight * 0.4 }; }
     layer.append(ball);
     ball.classList.add("free");
-    free = true;
+    loose = true;
   };
+  addEventListener("pagehide", () => { if (loose) sessionStorage.setItem("snitch", JSON.stringify({ path: location.pathname, room: route ? "" : room, ...at })); });
+  let settled = 0;
+  new ResizeObserver(() => { clearTimeout(settled); settled = window.setTimeout(learn, 200); }).observe(document.body);
 
   addEventListener("pointermove", ({ clientX, clientY, pointerType }) => {
-    if (pointerType !== "mouse" || route || held || caught || alarm || nerve <= 0 || !free) return;
+    if (pointerType !== "mouse" || route || held || caught || alarm || nerve <= 0 || !loose) return;
     if (Math.hypot(clientX + scrollX - at.x, clientY + scrollY - at.y) < 105) { alarm = clock + 0.17; nerve--; }
   }, { passive: true });
   ball.addEventListener("focus", () => { if (ball.matches(":focus-visible")) { held = true; route = undefined; } });
   ball.addEventListener("blur", () => { held = false; rest = 0.3; });
   ball.addEventListener("click", () => {
-    if (!free) return;
+    if (!loose) return;
     caught = clock + 1.7;
     route = undefined;
     alarm = 0;
@@ -96,7 +117,7 @@ export function releaseSnitch() {
 
   animate((step) => {
     clock += step;
-    if (!free) { if (clock > 2.2) leaveHome(); return; }
+    if (!loose) { if (clock > 2.2 || openRoom() || sessionStorage.getItem("snitch")) leaveHome(); return; }
     const before = at;
     if (caught) {
       if (clock > caught) { caught = 0; ball.classList.remove("caught"); nerve = 3; hops = 0; away = true; dash(outside()); }
@@ -112,7 +133,6 @@ export function releaseSnitch() {
         if (t === 1) land();
       } else {
         rest -= step;
-        if (!away && !inside(at, 60)) { away = true; rest = Math.min(rest, between(0.6, 2.4)); }
         if (rest <= 0) decide();
       }
     }
@@ -125,7 +145,7 @@ export function releaseSnitch() {
     const visible = !away || Boolean(route);
     ball.style.visibility = visible ? "visible" : "hidden";
     ball.style.transform = `translate(${(at.x + hoverX).toFixed(1)}px, ${(at.y + hoverY).toFixed(1)}px) translate(-50%, -68%) rotate(${turn.toFixed(1)}deg) scale(${(1 + fast * 0.35).toFixed(2)}, ${(1 - fast * 0.22).toFixed(2)})`;
-    Object.assign(snitch, { x: at.x, y: at.y, seen: visible && inside(at) });
+    Object.assign(snitch, { x: at.x, y: at.y, seen: visible && inView(at) });
 
     if (route) past.push({ ...at, t: clock });
     past = past.filter(({ t }) => clock - t < 0.13);

@@ -3,7 +3,6 @@ status: done
 team: duo
 figure: bamboo
 tone: celadon
-cat: loaf
 stack:
   - "Unity"
   - "C#"

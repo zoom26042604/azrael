@@ -22,7 +22,7 @@ const parts = middle > 0 ? [rooms.slice(0, middle), rooms.slice(middle)] : [room
       {dictionary[lang].years[year] && <p>{dictionary[lang].years[year]}</p>}
       {year === "2026" && <Niche lang={lang} name="eggs" />}
       {year === "2025" && <Niche lang={lang} name="helmet" />}
-      {year === "2024" && <Niche lang={lang} name="jar" />}
+      {year === "2024" && <Niche lang={lang} name="dice" />}
     </header>
     {parts.map((part, i) => (
       <div class:list={["rooms", i > 0 && "deeper"]}>

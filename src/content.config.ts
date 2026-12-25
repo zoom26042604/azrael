@@ -27,7 +27,6 @@ const projects = defineCollection({
     team: z.enum(["solo", "duo", "team"]),
     figure: z.enum(figureNames),
     tone,
-    cat: z.enum(["sit", "watch", "lie", "loaf", "sleep"]).optional(),
     company: z.string().optional(),
     stack: z.array(z.string()).min(1),
     code: z.array(z.url()).default([]),

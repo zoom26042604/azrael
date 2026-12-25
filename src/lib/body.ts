@@ -49,10 +49,14 @@ export class Body {
   rest: PoseName;
   glance: Glance;
   hurry = 74;
+  dark = 0;
+  tilt = 0;
   pose: Pose;
   private turn: Spring;
   private gaze: Spring;
   private phase = 0;
+  private flight?: { time: number; span: number; lean: (part: number) => number };
+  private lean = new Spring(0, 0.09);
   private aim?: number;
   private side: 0 | 180 = 0;
   private slant = 0;
@@ -86,6 +90,7 @@ export class Body {
     this.aim = undefined;
     this.side = heading;
     this.slant = 0;
+    this.flight = undefined;
     this.heading = heading;
     this.turn.jump(heading);
     this.gaze.jump(0);
@@ -142,6 +147,31 @@ export class Body {
     this.show("stand");
     await this.wait(0.25);
   }
+  async gather(side: 0 | 180, down: boolean) {
+    await this.settle("stand", 0.8);
+    if (side !== this.side) { this.face(side); await this.wait(0.55); }
+    this.slant = 0;
+    if (down) { this.show("peer"); await this.wait(between(0.5, 0.95)); }
+    this.show("gather");
+    await this.wait(0.42);
+    for (let i = 0; i < (down ? 0 : 3); i++) { this.show("gather", { pelvis: [i % 2 ? -36 : -30, -36] }); await this.wait(0.1); }
+    this.show("spring", { hindNear: [-62, 0, -26], hindFar: [-53, 0, -24], foreNear: [62, -26, -10], foreFar: [70, -32, -10] });
+    await this.wait(0.12);
+  }
+  async fly(span: number, lean: (part: number) => number) {
+    this.flight = { time: 0, span, lean };
+    this.show("spring");
+    await this.until(() => !this.flight);
+  }
+  async touch(x: number) {
+    this.x = x;
+    for (const paw of this.paws) Object.assign(paw, this.ground(this.wish(paw)[0], paw), { y: 0, swing: 1, loose: false, wait: 0.05 });
+    this.show("land");
+    await this.wait(0.17);
+    this.show("stand");
+    await this.wait(0.42);
+  }
+  get flown() { return this.flight ? Math.min(1, this.flight.time / this.flight.span) : 1; }
   stop() { this.aim = undefined; }
   get walking() { return this.aim !== undefined; }
 
@@ -162,6 +192,13 @@ export class Body {
 
   private move(step: number) {
     this.clock += step;
+    if (this.flight) {
+      this.flight.time += step;
+      const part = this.flown;
+      this.goal = part < 0.3 ? poses.spring : part < 0.6 ? poses.float : poses.reach;
+      this.tilt = this.lean.follow(this.flight.lean(part), step);
+      if (part >= 1) this.flight = undefined;
+    } else this.tilt = this.lean.follow(0, step);
     const { goal, clock } = this;
     const slant = this.side === 0 ? this.slant : 180 - this.slant;
     this.heading = this.turn.follow(slant, step);
@@ -187,10 +224,10 @@ export class Body {
       const behind = ((home.x - paw.x) * cos + (home.z - paw.z) * sin);
       const beat = (((this.phase + paw.beat) % 1) + 1) % 1;
       const start = (span: number, high: number) => { Object.assign(paw, { swing: 0, span, high, fromX: paw.x, fromZ: paw.z, fromY: paw.y, loose: false }); };
-      if (fy < -0.5) paw.loose = true;
+      if (fy < -0.5 || this.flight) paw.loose = true;
       else if (paw.loose) start(0.3, 0);
       if (paw.loose) {
-        const pull = 1 - Math.exp(-step * 11);
+        const pull = 1 - Math.exp(-step * (this.flight ? 20 : 11));
         paw.x += (home.x - paw.x) * pull; paw.z += (home.z - paw.z) * pull; paw.y += (fy - paw.y) * pull; paw.lean += (lean - paw.lean) * pull;
         continue;
       }
@@ -281,5 +318,5 @@ export class Body {
     };
   }
 
-  drawing(): Drawing { return draw(this.pose, this.heading); }
+  drawing(): Drawing { return draw(this.pose, this.heading, this.dark); }
 }

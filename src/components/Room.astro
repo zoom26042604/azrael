@@ -3,7 +3,6 @@ import type { Shape } from "../lib/arrange";
 import type { Lang } from "../lib/i18n";
 import { dictionary, projectPath } from "../lib/i18n";
 import type { Project } from "../lib/projects";
-import Cat from "./Cat.astro";
 import Cave from "./Cave.astro";
 import Figure from "./Figure.astro";
 import Workshop from "./Workshop.astro";
@@ -16,7 +15,6 @@ const t = dictionary[lang];
   <div class="cave">
     {data.company ? <Workshop seed={slug} wide={shape === "large"} company={data.company} /> : <Cave seed={slug} wide={shape === "large"} />}
     <Figure name={data.figure} />
-    {data.cat && <Cat pose={data.cat} label={t.catLabel} />}
   </div>
   <div class="sign">
     <h3><a href={projectPath(lang, slug)}>{story.data.title}</a></h3>

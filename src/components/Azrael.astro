@@ -4,16 +4,20 @@ import { draw, frame, poses, type PoseName } from "../lib/cat";
 interface Props { pose?: PoseName; roaming?: boolean }
 const { pose = "sit", roaming = false } = Astro.props;
 const drawing = draw(poses[pose]);
-const shapes = ["far", "body", "head", "strand"] as const;
-const marks = ["inner", "eyes", "pupils", "lids", "nose", "whiskers"] as const;
+const marks = ["inner", "muzzle", "liner", "eyes", "glow", "pupils", "shine", "lids", "nose", "mouth", "whiskers"] as const;
 ---
 <svg class="azrael" viewBox={roaming ? "-160 -200 320 210" : frame(drawing)} data-rig={pose} aria-hidden="true">
-  <g class="halo">{shapes.map((name) => <path data-part={name} d={drawing[name]} />)}</g>
+  <path class="rim-far" data-part="far" d={drawing.far} />
   <path class="fur-far" data-part="far" d={drawing.far} />
+  <path class="rim-near" data-part="body" d={drawing.body} />
   <path class="fur" data-part="body" d={drawing.body} />
+  <path class="fur-shade" data-part="shade" d={drawing.shade} />
+  <path class="fur-sheen" data-part="sheen" d={drawing.sheen} />
   <path class="fold" data-part="folds" d={drawing.folds} />
-  <path class="seam-line" data-part="head" d={drawing.head} opacity={drawing.tuck} data-tuck />
+  <path class="under" data-part="head" d={drawing.head} />
+  <path class="rim-near" data-part="head" d={drawing.head} />
   <path class="fur" data-part="head" d={drawing.head} />
-  <path class="fur strand" data-part="strand" d={drawing.strand} />
+  <path class="rim-near" data-part="strand" d={drawing.strand} />
+  <path class="fur-tail" data-part="strand" d={drawing.strand} />
   {marks.map((name) => <path class={`mark-${name}`} data-part={name} d={drawing[name]} />)}
 </svg>

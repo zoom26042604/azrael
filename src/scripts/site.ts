@@ -1,4 +1,5 @@
-import { releaseAzrael, wakeHiddenCats } from "./azrael";
+import { releaseAzrael, wakeLostCat } from "./azrael";
+import { lightAurora, riseSmoke } from "./sky";
 import { releaseSnitch } from "./snitch";
 import { changeSeasons, followTheSky, letItFall } from "./season";
 import { watchPause } from "./still";
@@ -48,21 +49,6 @@ function announce(toast: HTMLElement, text: string, more: string) {
   toastTimer = window.setTimeout(() => toast.classList.remove("up"), 6000);
 }
 
-function hideCats() {
-  const cats = all<HTMLButtonElement>("button[data-cat]");
-  const toast = document.querySelector<HTMLElement>("[data-toast]");
-  for (const cat of cats) {
-    cat.addEventListener("click", () => {
-      if (cat.classList.contains("found")) return;
-      cat.classList.add("found");
-      if (!toast) return;
-      const found = cats.filter(({ classList }) => classList.contains("found")).length;
-      const text = (toast.dataset.cat ?? "").replace("{n}", String(found)).replace("{total}", String(cats.length));
-      announce(toast, found === cats.length ? toast.dataset.cats ?? "" : text, found === cats.length ? text : "");
-    });
-  }
-}
-
 function findWinks() {
   const winks = all<HTMLButtonElement>("[data-wink]");
   const toast = document.querySelector<HTMLElement>("[data-toast]");
@@ -71,7 +57,7 @@ function findWinks() {
     wink.addEventListener("click", () => {
       wink.classList.add("seen");
       const found = winks.filter(({ classList }) => classList.contains("seen")).length;
-      announce(toast, wink.dataset.wink ?? "", (toast.dataset.count ?? "").replace("{n}", String(found)).replace("{total}", String(winks.length)));
+      announce(toast, wink.dataset.wink ?? "", (toast.dataset.count ?? "").replace("{n}", String(found)).replace("{total}", String(winks.length)).repeat(winks.length > 1 ? 1 : 0));
     });
   }
 }
@@ -134,13 +120,14 @@ function openRooms() {
 openRooms();
 lightRooms();
 followFloors();
-hideCats();
 postCard();
 findWinks();
 watchPause();
 changeSeasons();
 letItFall();
 followTheSky();
-wakeHiddenCats();
+wakeLostCat();
+lightAurora();
+riseSmoke();
 releaseSnitch();
-releaseAzrael();
+releaseAzrael((words) => { const toast = document.querySelector<HTMLElement>("[data-toast]"); if (toast && words) announce(toast, words, ""); });
