@@ -2,7 +2,9 @@ bedrock: true
 start: "2024-01"
 status: ongoing
 team: solo
+context: personal
 figure: rack
+scene: datacenter
 tone: ember
 stack:
   - "Linux"

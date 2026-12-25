@@ -1,7 +1,7 @@
 ---
 title: "GoskBot"
 summary: "Un bot Discord qui raconte des blagues et lance des sondages."
-role: "Seul, projet de cours."
+role: "J’ai tout développé : l’aiguilleur de commandes, les blagues et les sondages."
 ---
 
 ## Ce qu’il sait faire

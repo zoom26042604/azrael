@@ -1,7 +1,7 @@
 ---
 title: "Instant Valorant"
 summary: "A personal game library, in PHP and without a framework."
-role: "A team of two. I made 58 commits out of 71."
+role: "I built the foundation with Docker, the accounts and roles, the games, the library, the achievements and the admin area."
 ---
 
 ## The application

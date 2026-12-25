@@ -1,7 +1,9 @@
 start: "2025-10"
 status: done
 team: duo
+context: school
 figure: palm
+scene: beach
 tone: celadon
 stack:
   - "Python"

@@ -1,7 +1,9 @@
 start: "2026-12"
 status: ongoing
 team: solo
+context: personal
 figure: books
+scene: library
 tone: lamp
 stack:
   - "Python"

@@ -2,7 +2,9 @@ start: "2024-12"
 status: done
 featured: true
 team: team
+context: school
 figure: slot
+scene: curtain
 tone: lamp
 stack:
   - "HTML et CSS"

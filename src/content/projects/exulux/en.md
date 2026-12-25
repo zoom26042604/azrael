@@ -1,7 +1,7 @@
 ---
 title: "Exulux"
 summary: "A Windows application that helps you build your character in Path of Exile 2."
-role: "Personal project. Every commit is mine."
+role: "I built all of it: the app, the link with the Path of Building engine, the reading of screenshots, the installer and the updates."
 ---
 
 ## The problem

@@ -9,6 +9,7 @@ import Workshop from "./Workshop.astro";
 import Figure from "./Figure.astro";
 import Scheme from "./Scheme.astro";
 import Roamer from "./Roamer.astro";
+import Tags from "./Tags.astro";
 import Shots from "./Shots.astro";
 
 interface Props { lang: Lang; project: Project; soil: string; floor: string; above?: Project; below?: Project }
@@ -24,8 +25,8 @@ const repository = (url: string) => url.split("/").at(-1);
   <header class="bar"><a href={`${routes.home[lang]}#${floor}`}>{t.back}</a><a href={projectPath(other, slug)} hreflang={other} lang={other}>{t.otherLang}</a></header>
   <main id="main">
     <div class="opening">
-      <div class="title"><h1>{story.data.title}</h1><p class="lead">{story.data.lead ?? story.data.summary}</p><p class={`status ${data.status}`}><svg viewBox="0 0 30 34" aria-hidden="true"><path class="shade" d="M12 0H18V8L28 20H2L12 8Z" /><path class="bulb" d="M7 20H23Q22 32 15 32T7 20Z" /></svg>{t.status[data.status]}, {formatPeriod(lang, data.start, data.end, data.status === "ongoing")}</p></div>
-      <div class:list={["room", "large", "lit", `tone-${data.tone}`, data.company && "pro"]} data-open={slug}><div class="cave">{data.company ? <Workshop seed={slug} wide company={data.company} /> : <Cave seed={slug} wide />}<Figure name={data.figure} /></div></div>
+      <div class="title"><h1>{story.data.title}</h1><p class="lead">{story.data.lead ?? story.data.summary}</p><p class={`status ${data.status}`}><svg viewBox="0 0 30 34" aria-hidden="true"><path class="shade" d="M12 0H18V8L28 20H2L12 8Z" /><path class="bulb" d="M7 20H23Q22 32 15 32T7 20Z" /></svg>{t.status[data.status]}, {formatPeriod(lang, data.start, data.end, data.status === "ongoing")}</p><Tags lang={lang} data={data} quiet /></div>
+      <div class:list={["room", "large", "lit", `tone-${data.tone}`, data.company && "pro"]} data-open={slug}><div class="cave">{data.company ? <Workshop seed={slug} wide company={data.company} /> : <Cave seed={slug} scene={data.scene} wide />}<Figure name={data.figure} standing /></div></div>
     </div>
     <div class="deep">
       <svg class="cut" viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path class="cut-earth" transform="translate(0 20)" d={ridge(slug, 2400, 90, 74)} /></svg>

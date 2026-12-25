@@ -3,7 +3,9 @@ end: "2026-11"
 status: done
 featured: true
 team: duo
+context: school
 figure: tower
+scene: north
 tone: celadon
 stack:
   - "Windows Server 2025"

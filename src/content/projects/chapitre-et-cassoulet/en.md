@@ -1,7 +1,7 @@
 ---
 title: "Chapitre et Cassoulet"
 summary: "A library of novels and manga, named after Toulouse’s most famous dish."
-role: "Solo, course project."
+role: "I built all of it: the windows, the search, the filters and the reading of the book file."
 ---
 
 ## The library

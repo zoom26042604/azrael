@@ -2,7 +2,9 @@ start: "2026-10"
 end: "2026-12"
 status: done
 team: duo
+context: school
 figure: safe
+scene: vault
 tone: celadon
 stack:
   - "Synology DSM"

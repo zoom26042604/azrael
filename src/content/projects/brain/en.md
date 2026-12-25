@@ -1,7 +1,7 @@
 ---
 title: "Brain"
 summary: "My notes, linked together, and a page to wander through them."
-role: "Personal project."
+role: "I made all of it: the sky of notes, the search, the way notes are shown, and the tests."
 ---
 
 ## A sky of notes

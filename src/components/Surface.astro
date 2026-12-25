@@ -2,20 +2,24 @@
 import type { Lang } from "../lib/i18n";
 import { dictionary, links } from "../lib/i18n";
 import { random } from "../lib/rough";
-import { bank, firs } from "../lib/scenery";
+import { cloud, fir, massif, moonArt, sunArt, veil, veils, wood, type Peak } from "../lib/land";
+import { bank } from "../lib/scenery";
 import { moonPath } from "../lib/sky";
+import { town, townBox } from "../lib/town";
 import Controls from "./Controls.astro";
 import Wink from "./Wink.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = dictionary[lang];
-const windows = (xs: number[], ys: number[], w = 16, h = 26) => xs.flatMap((x) => ys.map((y) => `M${x} ${y}h${w}v${h}h${-w}Z`)).join("");
 const stars = [[6, 12], [17, 5], [39, 8], [50, 17], [57, 7], [93, 16], [97, 34], [4, 40], [46, 34], [53, 46]];
 const next = random("night");
 const field = Array.from({ length: 90 }, () => ({ x: Number((next() * 100).toFixed(1)), y: Number((next() ** 1.4 * 62).toFixed(1)), r: Number((0.8 + next() ** 3 * 2).toFixed(1)) }));
-const wood = firs("wood", 1900, 58, 70, 132, 292);
-const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 ? 470 : 405 }));
+const kinds = 5;
+const trees = wood("bois", 1900, [{ count: 62, low: 58, high: 92, foot: 276, name: "firs back" }, { count: 40, low: 92, high: 142, foot: 298, name: "firs" }], kinds);
+const far: Peak[] = [[190, 250, 230, 250], [470, 214, 260, 270], [1690, 232, 240, 260], [830, 196, 270, 240], [1330, 170, 280, 260], [1060, 108, 330, 330], [1580, 92, 330, 350]].map(([x, y, left, right]) => ({ x, y, left, right }));
+const near: Peak[] = [[180, 96, 260, 260], [600, 108, 280, 270], [960, 122, 260, 280], [1700, 104, 280, 260], [1350, 88, 300, 290]].map(([x, y, left, right]) => ({ x, y, left, right }));
+const names = [0, 1, 2, 3].flatMap((band) => [`a${band}`, `a${band} dim`]);
 ---
 <section class="surface" id="surface" data-floor data-surface aria-label={t.surface}>
   <div class="sky" aria-hidden="true">
@@ -24,34 +28,25 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
         <svg x={`${x}%`} y={`${y}%`} overflow="visible"><path class={`twinkle-${i % 4}`} transform={`scale(${0.6 + (i % 3) * 0.3}) rotate(${i * 17})`} d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" /></svg>
       ))}
     </svg>
-    <canvas class="aurora" data-aurora></canvas>
+    <svg class="aurora" data-aurora viewBox="0 0 1900 600" preserveAspectRatio="none">{veils.map((item, i) => <g class={`veil-${i}`}>{veil(item, 40).map((d, n) => <path class={names[n]} d={d} />)}</g>)}</svg>
     <svg class="night-stars" width="100%" height="100%">{field.map(({ x, y, r }, i) => <circle class={`twinkle-${i % 5}`} cx={`${x}%`} cy={`${y}%`} r={r} />)}</svg>
     <svg class="meteor" viewBox="0 0 200 60"><path d="M0 0L186 48A7 7 0 1 1 180 57Z" /></svg>
     <div class="moon">
       <svg viewBox="-300 -300 600 600">
         <defs><clipPath id="lit"><path data-moon="200" d={moonPath(180, 200)} /></clipPath></defs>
-        <circle class="moon-dark" r="200" />
-        <g clip-path="url(#lit)"><circle class="moon-lit" r="201" /><path class="seas" d="M-92 -118C-52 -150 -8 -128 -14 -92S-66 -50 -96 -60S-124 -92 -92 -118ZM22 -104C52 -118 82 -96 74 -70S34 -52 20 -68S4 -94 22 -104ZM86 -52C112 -56 132 -30 122 -4S86 14 74 -6S66 -48 86 -52ZM-138 -22C-104 -48 -58 -34 -48 0S-68 70 -104 74S-158 30 -156 2S-150 -12 -138 -22ZM-28 -22C-6 -34 14 -20 8 0S-22 14 -32 2S-40 -16 -28 -22Z" /><g class="craters"><circle cx="-18" cy="130" r="20" /><circle cx="62" cy="86" r="11" /><circle cx="-76" cy="112" r="9" /><circle cx="28" cy="44" r="7" /><circle cx="104" cy="58" r="8" /></g></g>
+        <circle class="glow-ring" r="286" /><circle class="glow-ring" r="244" /><circle class="moon-dark" r="200" />
+        <g clip-path="url(#lit)"><circle class="moon-lit" r="201" /><g set:html={moonArt()} /></g>
       </svg>
     </div>
     <div class="sun">
-      <svg viewBox="-500 -500 1000 1000">
-        <g class="rays">{rays.map(({ turn, reach }) => <path transform={`rotate(${turn})`} d={`M-17 -318L0 ${-reach}L17 -318Z`} />)}</g>
-        <circle class="halo-2" r="336" /><circle class="halo-1" r="286" /><circle class="disc" r="238" /><path class="shine" d="M-150 -118A190 190 0 0 1 28 -188A206 206 0 0 0 -150 -118Z" />
-      </svg>
+      <svg viewBox="-500 -500 1000 1000" set:html={sunArt()} />
     </div>
-    <svg class="clouds" viewBox="0 0 1900 400" preserveAspectRatio="xMidYMin slice"><path class="c1" d="M1010 250Q1022 214 1062 222Q1080 184 1126 200Q1168 176 1190 214Q1236 208 1244 250Z" /><path class="c2" d="M1500 128Q1512 98 1546 106Q1566 70 1608 88Q1646 76 1660 108Q1696 104 1704 128Z" /><path class="c1" d="M250 372Q262 344 292 350Q312 320 350 336Q382 326 394 352Q420 350 426 372Z" /></svg>
+    <svg class="clouds" viewBox="0 0 1900 400" preserveAspectRatio="xMidYMin slice"><g class="drift-1" set:html={cloud("nuage-1", 1130, 250, 270) + cloud("nuage-3", 330, 372, 210)} /><g class="drift-2" set:html={cloud("nuage-2", 1600, 132, 230) + cloud("nuage-4", 820, 92, 170)} /></svg>
+    <svg class="birds" viewBox="0 0 200 90"><path d="M10 40Q22 26 32 38Q42 24 56 34Q42 32 33 46Q24 34 10 40ZM78 20Q88 9 96 18Q104 7 116 15Q104 14 97 25Q89 16 78 20ZM104 62Q115 50 124 60Q133 48 146 57Q133 56 125 68Q116 57 104 62ZM156 36Q164 27 171 34Q178 25 188 31Q178 31 172 40Q165 32 156 36Z" /></svg>
   </div>
-  <svg class="range far" viewBox="0 0 1900 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path class="stone" d="M0 330L130 268L250 316L400 250L560 318L700 262L850 300L1010 150L1160 262L1330 196L1470 268L1620 140L1760 240L1900 160V440H0Z" />
-    <path class="glint" d="M130 268L250 316L204 350L171 309L156 313L140 290ZM400 250L560 318L499 352L454 308L435 314L413 281ZM700 262L850 300L793 334L751 295L733 298L712 279ZM1010 150L1160 262L1103 296L1061 246L1043 255L1022 202ZM1330 196L1160 262L1225 296L1272 253L1293 258L1316 226ZM1620 140L1470 268L1527 302L1569 250L1587 260L1608 199ZM1900 160L1760 240L1813 274L1852 229L1869 235L1889 197Z" />
-    <path class="snowcap" d="M130 268L176 286L149 296L138 282L122 304L109 286L81 292ZM400 250L461 276L424 280L409 266L391 288L374 270L343 275ZM700 262L757 276L722 287L709 273L691 295L676 277L647 283ZM1010 150L1067 193L1034 211L1019 197L1001 219L984 201L949 207ZM1330 196L1383 223L1354 227L1339 213L1321 235L1304 217L1265 221ZM1620 140L1673 178L1642 193L1629 179L1611 201L1596 183L1563 189Z" />
-  </svg>
-  <svg class="range mid" viewBox="0 0 1900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path class="stone" d="M0 150L170 92L330 158L520 84L720 160L930 104L1130 170L1340 100L1540 164L1720 96L1900 150V300H0Z" />
-    <path class="glint" d="M170 92L330 158L262 170L220 132ZM520 84L720 160L630 172L570 124ZM930 104L1130 170L1040 184L980 142ZM1340 100L1130 170L1230 184L1300 138ZM1720 96L1540 164L1640 176L1690 132Z" />
-    <path class="firs" d={wood.trees} /><path class="snow on-firs" d={wood.snow} />
-  </svg>
+  <svg width="0" height="0" class="filters" aria-hidden="true"><defs>{Array.from({ length: kinds }, (_, i) => <symbol id={`fir-${i}`} overflow="visible" set:html={fir(`sapin-${i}`)} />)}</defs></svg>
+  <svg class="range far" viewBox="0 0 1900 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g set:html={massif("loin", 440, far)} /><path class="haze" d="M0 356Q240 326 480 350T960 342T1440 352T1900 336V440H0Z" /></svg>
+  <svg class="range mid" viewBox="0 0 1900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g set:html={massif("pres", 300, near)} /><path class="haze" d="M0 232Q300 206 620 228T1240 220T1900 232V300H0Z" /><g set:html={trees} /></svg>
   <canvas class="weather" data-weather aria-hidden="true"></canvas>
   <div class="hello">
     <h1><span>Nathan</span> <span>Ferre</span></h1>
@@ -66,26 +61,7 @@ const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 
   <div class="ground">
     <Wink lang={lang} name="burrow" />
     <Wink lang={lang} name="snitch" />
-    <svg class="town" aria-hidden="true" viewBox="0 0 900 380">
-      <g class="ink"><path d="M8 382V214L72 158L136 214V382ZM150 382V196H300V382ZM318 382V238H386V206H374V178H386V160H398V136H410V114H422V92L436 20L450 92V114H462V136H474V160H486V178H498V206H486V238H560V382ZM576 382V230L640 176L704 230V382Z" /></g>
-      <path class="brick" d="M18 380V220L72 172L126 220V380Z" /><path class="roof" d="M4 218L72 154L140 218L130 230L72 178L14 230Z" />
-      <path class="brick-2" d="M158 380V206H292V380Z" /><path class="roof" d="M146 188H304V208H146Z" />
-      <path class="brick" d="M328 380V248H552V380Z" /><path class="roof" d="M318 234H562V252H318Z" />
-      <path class="brick-2" d="M384 246V186H488V246Z" /><path class="brick" d="M396 186V144H476V186Z" /><path class="brick-2" d="M408 144V104H464V144Z" /><path class="roof" d="M420 104L436 26L452 104Z" />
-      <path class="stonework" d="M380 182H492V190H380ZM392 140H480V148H392ZM404 100H468V108H404Z" />
-      <path class="ink" d="M398 246V214a10 10 0 0 1 20 0V246ZM426 246V214a10 10 0 0 1 20 0V246ZM454 246V214a10 10 0 0 1 20 0V246ZM408 186V166a8 8 0 0 1 16 0V186ZM448 186V166a8 8 0 0 1 16 0V186ZM428 144V126a8 8 0 0 1 16 0V144Z" />
-      <path class="ink" d="M412 380V320a28 28 0 0 1 56 0V380Z" /><path class="lit" d="M356 288h22v36h-22zM502 288h22v36h-22z" />
-      <path class="brick-2" d="M586 380V236L640 190L694 236V380Z" /><path class="roof" d="M572 234L640 172L708 234L698 246L640 196L582 246Z" />
-      <path class="lit" d={windows([42, 84], [240, 292]) + windows([178, 217, 256], [228, 278]) + windows([606, 658], [256])} />
-      <path class="stonework" d="M38 268H62V273H38ZM80 268H104V273H80ZM174 256H198V261H174ZM213 256H237V261H213ZM252 256H276V261H252Z" />
-      <path class="ink" d="M206 380V332H240V380ZM626 380V318H656V380Z" />
-      <path class="ink" d="M752 380L758 232H768L774 380Z" /><path class="leaves" d="M690 218Q700 176 742 182Q764 150 800 178Q838 180 836 218Q800 238 764 230Q722 240 690 218Z" />
-      <g class="lamp"><path class="pool" d="M532 380L557 300H575L600 380Z" /><path class="ink" d="M563 380V304H569V380ZM558 374H574V380H558ZM553 282H579L575 306H557ZM550 283L566 270L582 283Z" /><path class="glass" d="M558 286H574L571.5 302H560.5Z" /></g><g class="lamp"><path class="pool" d="M824 380L849 300H867L892 380Z" /><path class="ink" d="M855 380V304H861V380ZM850 374H866V380H850ZM845 282H871L867 306H849ZM842 283L858 270L874 283Z" /><path class="glass" d="M850 286H866L863.5 302H852.5Z" /></g>
-      <path class="ink" d="M806 372H846V378H806ZM810 356H842V361H810ZM812 378H817V382H812ZM835 378H840V382H835Z" />
-      <g class="snow"><path d="M2 220L72 150L142 220L130 226Q116 214 104 210Q92 188 72 176Q54 186 44 206Q28 212 14 228ZM144 190V180Q170 170 200 178T262 176T306 184V192Q290 202 276 194T238 196T196 194T160 198ZM316 236V228Q344 220 376 228H380V238Q350 246 316 236ZM492 228Q530 218 564 230V238Q530 246 492 238ZM570 236L640 166L710 236L698 244Q684 230 672 226Q658 206 640 194Q622 206 612 224Q596 230 582 246ZM430 58L436 24L443 58Q436 66 430 58ZM690 214Q700 170 742 178Q764 146 800 174Q838 176 836 206Q820 198 806 206T770 200T726 208T690 214Z"/></g>
-      <g class="garland"><path d="M146 210Q186 236 226 212T304 210M318 254Q360 280 400 256M474 256Q520 282 562 254"/><path class="g1" d="M168 220h9v11h-9zM246 220h9v11h-9zM336 264h9v11h-9zM494 266h9v11h-9z"/><path class="g2" d="M196 222h9v11h-9zM276 220h9v11h-9zM364 268h9v11h-9zM528 270h9v11h-9z"/></g>
-      <g class="bloom"><circle cx="724" cy="196" r="7"/><circle cx="756" cy="184" r="8"/><circle cx="790" cy="190" r="7"/><circle cx="812" cy="208" r="8"/><circle cx="770" cy="212" r="7"/><circle cx="738" cy="216" r="6"/></g>
-    </svg>
+    <svg class="town" aria-hidden="true" viewBox={townBox} set:html={town} />
     <div class="tower">
       <svg viewBox="0 0 200 380" aria-hidden="true">
         <path class="frame-back" d="M100 60L176 380M100 60L24 380" />

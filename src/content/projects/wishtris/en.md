@@ -1,7 +1,7 @@
 ---
 title: "Wishtris"
 summary: "A falling-block game in a JavaFX window."
-role: "Solo, course project."
+role: "I built all of it: the board, the pieces, the game loop, the score and the display."
 ---
 
 ## The game

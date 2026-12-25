@@ -1,7 +1,7 @@
 ---
 title: "2048"
 summary: "The sliding tiles game, with an online leaderboard."
-role: "Personal project. Every commit is mine."
+role: "I built all of it: the rules, the display, the saved game and the ranking."
 ---
 
 ## The game

@@ -1,7 +1,9 @@
 start: "2025-10"
 status: stopped
 team: duo
+context: school
 figure: ash
+scene: roots
 tone: celadon
 stack:
   - "Next.js"

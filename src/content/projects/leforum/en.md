@@ -1,14 +1,14 @@
 ---
 title: "LeForum"
 summary: "A complete forum in Go, written without a framework."
-role: "A team of three. I made 145 commits out of 202."
+role: "I built the sign-up and sign-in, with Google and GitHub, the server side of the topics, the admin area and the dark theme."
 ---
 
 ## A real forum
 
 Topics, replies, categories, votes and notifications. You create an account with an address, or come in with Google or GitHub. There is a light and a dark theme, and the site remembers the choice.
 
-There were three of us, for about a month. I am the biggest contributor, with 145 commits out of 202.
+There were three of us, for about a month. I wrote the largest part of it.
 
 ## No framework, on purpose
 

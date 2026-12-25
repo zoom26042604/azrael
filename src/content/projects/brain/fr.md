@@ -1,7 +1,7 @@
 ---
 title: "Brain"
 summary: "Mes notes reliées entre elles, et une page pour s’y promener."
-role: "Projet personnel."
+role: "J’ai tout fait seul : le ciel de notes, la recherche, l’affichage des notes et les tests."
 ---
 
 ## Un ciel de notes

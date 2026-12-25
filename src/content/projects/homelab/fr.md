@@ -1,7 +1,7 @@
 ---
 title: "Homelab"
 summary: "Le serveur qui fait tourner cette page, mes autres sites et mes outils."
-role: "Projet personnel. Tout est de moi, de l’installation à l’entretien."
+role: "J’ai tout fait, de l’installation à l’entretien : le serveur, les déploiements, les mesures et les sauvegardes."
 ---
 
 ## Une seule source de vérité

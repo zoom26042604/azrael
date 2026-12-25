@@ -2,7 +2,9 @@ start: "2025-09"
 status: ongoing
 featured: true
 team: team
+context: school
 figure: castle
+scene: stars
 tone: ember
 stack:
   - "Angular"

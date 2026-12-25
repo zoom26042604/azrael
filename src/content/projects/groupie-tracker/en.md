@@ -1,7 +1,7 @@
 ---
 title: "Groupie Tracker"
 summary: "A site to look up an artist, connected to an external data source."
-role: "A team of two. I made 45 commits out of 54."
+role: "I built the search with its suggestions, the filters, and much of the layout and navigation."
 ---
 
 ## The site

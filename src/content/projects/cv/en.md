@@ -1,7 +1,7 @@
 ---
 title: "My CV"
 summary: "A CV written like code: one text, two versions."
-role: "Personal project."
+role: "I made all of it: the layout of the CV, its two versions, the PDF check and the site."
 ---
 
 ## One mistake, fixed twice

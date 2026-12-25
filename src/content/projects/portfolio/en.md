@@ -1,7 +1,7 @@
 ---
 title: "This portfolio"
 summary: "The page you are reading right now."
-role: "Personal project."
+role: "I came up with the site and everything it tells, and I host it on my own server."
 ---
 
 ## The idea

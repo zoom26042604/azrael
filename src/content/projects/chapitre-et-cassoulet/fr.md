@@ -1,7 +1,7 @@
 ---
 title: "Chapitre et Cassoulet"
 summary: "Une bibliothèque de romans et de mangas, avec un nom bien de chez nous."
-role: "Seul, projet de cours."
+role: "J’ai tout développé : les fenêtres, la recherche, les filtres et la lecture du fichier de livres."
 ---
 
 ## La bibliothèque

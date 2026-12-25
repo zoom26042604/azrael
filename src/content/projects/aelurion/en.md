@@ -1,14 +1,14 @@
 ---
 title: "Aelurion"
 summary: "A demanding action game on Roblox, where the server always has the last word."
-role: "Personal project."
+role: "I made all of it: the world, the combat, the enemies, and the server that checks every action."
 ---
 
 ## The game
 
 Aelurion is a demanding action game on Roblox. You explore a hostile world, face difficult enemies and die often. The story, the nine gods and the nine peoples are made up for the game.
 
-With more than three hundred commits, it is my biggest personal project.
+It is my biggest personal project.
 
 ## Never trusting the player
 

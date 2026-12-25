@@ -1,7 +1,7 @@
 ---
 title: "Capgeminimum"
 summary: "Un baby-foot connecté qui compte les buts, avec son cluster sur Raspberry Pi."
-role: "En équipe, pendant un hackathon Ynov. J’étais à l’infrastructure."
+role: "J’étais à l’infrastructure : l’installation automatique du Raspberry Pi avec Ansible, le cluster Kubernetes et les trois paquets Helm."
 ---
 
 ## Un baby-foot qui compte

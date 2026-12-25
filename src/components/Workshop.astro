@@ -1,7 +1,7 @@
 ---
 interface Props { seed: string; wide?: boolean; company: string }
 const { seed, wide = false, company } = Astro.props;
-const width = wide ? 620 : 400;
+const width = wide ? 500 : 400;
 const planks = Array.from({ length: Math.ceil(width / 38) }, (_, i) => i * 38 + 19);
 const view = wide ? 40 : 24;
 ---

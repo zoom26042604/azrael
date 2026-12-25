@@ -2,7 +2,9 @@ start: "2025-12"
 status: ongoing
 featured: true
 team: solo
+context: personal
 figure: signpost
+scene: mine
 tone: ember
 stack:
   - "Astro"

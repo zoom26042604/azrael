@@ -1,7 +1,7 @@
 ---
 title: "Asteria"
 summary: "A platform for playing tabletop role-playing games online, built by a student team."
-role: "Team project (YDAYS). I handle the infrastructure, and made 47 commits out of 105 on the site."
+role: "I handle the infrastructure: architecture, hosting choice, budget. On the site, I built the navigation bar, the home page, the sign-in, account and tables pages, and their mobile version."
 ---
 
 ## The project

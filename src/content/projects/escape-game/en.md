@@ -1,7 +1,7 @@
 ---
 title: "Escape game"
 summary: "Get into a house, then into a computer, one riddle at a time."
-role: "A team of two. I mostly worked on the interface, with 43 commits out of 86."
+role: "I built the interface: the house seen at an angle, the computer desktop and its windows, the server room, the hints, the sign-in and ranking pages."
 ---
 
 ## The game

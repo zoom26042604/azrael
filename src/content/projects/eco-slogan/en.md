@@ -1,7 +1,7 @@
 ---
 title: "Eco-slogan"
 summary: "A small game about the impact of what we eat."
-role: "Solo, with an interface generator. I made 12 commits out of 23."
+role: "I chose and described the foods, then reworked by hand the interface the tool had generated."
 ---
 
 ## The game

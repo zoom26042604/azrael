@@ -2,7 +2,9 @@ start: "2026-03"
 status: done
 featured: true
 team: duo
+context: school
 figure: cocktail
+scene: bar
 tone: lamp
 stack:
   - "Flutter"

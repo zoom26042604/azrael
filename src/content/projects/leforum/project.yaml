@@ -3,7 +3,9 @@ end: "2025-06"
 status: done
 featured: true
 team: team
+context: school
 figure: bubbles
+scene: agora
 tone: celadon
 stack:
   - "Go"

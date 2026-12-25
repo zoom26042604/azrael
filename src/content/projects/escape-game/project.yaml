@@ -1,7 +1,9 @@
 start: "2025-04"
 status: done
 team: duo
+context: school
 figure: lock
+scene: cellar
 tone: lamp
 stack:
   - "JavaScript"

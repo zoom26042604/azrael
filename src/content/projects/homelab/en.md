@@ -1,7 +1,7 @@
 ---
 title: "Homelab"
 summary: "The server that runs this page, my other sites and my tools."
-role: "Personal project. All of it is mine, from setup to upkeep."
+role: "I did all of it, from installation to upkeep: the server, the deployments, the metrics and the backups."
 ---
 
 ## A single source of truth

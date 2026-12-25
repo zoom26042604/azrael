@@ -1,7 +1,7 @@
 ---
 title: "Éco-slogan"
 summary: "Un petit jeu sur l’impact de ce qu’on mange."
-role: "Seul, avec un générateur d’interface. J’ai fait 12 commits sur 23."
+role: "J’ai choisi et décrit les aliments, puis repris à la main l’interface que l’outil avait générée."
 ---
 
 ## Le jeu

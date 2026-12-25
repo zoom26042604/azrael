@@ -1,7 +1,7 @@
 ---
 title: "RedPandaFlow"
 summary: "Des tableaux de tâches partagés, qui bougent en direct chez tout le monde."
-role: "À deux. J’ai fait 94 commits sur 156 côté serveur, 86 sur 103 côté interface et 17 sur 20 pour l’infrastructure."
+role: "J’ai développé la connexion, les espaces de travail et leurs invitations, la recherche, les notifications et la mise à jour en direct, côté serveur et côté écran. J’ai aussi fait l’essentiel de l’infrastructure."
 ---
 
 ## Le projet

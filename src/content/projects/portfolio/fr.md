@@ -1,7 +1,7 @@
 ---
 title: "Ce portfolio"
 summary: "La page que vous êtes en train de lire."
-role: "Projet personnel."
+role: "J’ai imaginé le site et tout ce qu’il raconte, et je l’héberge sur mon propre serveur."
 ---
 
 ## L’idée
