@@ -25,9 +25,11 @@ describe("projects", () => {
     expect(text).not.toMatch(/tailscale|wireguard|traefik|\bredis\b|uptime kuma|réseau privé|private network|hostNetwork|\bv?\d+\.\d+\.\d+\b|\bssh\b/i);
   });
 
-  it("hides Azrael in exactly four rooms", () => {
-    const cats = projects.filter((slug) => /^cat:/m.test(readFileSync(join(root, slug, "project.yaml"), "utf8")));
-    expect(cats).toHaveLength(4);
+  it("keeps one single cat on a page", () => {
+    expect(projects.filter((slug) => /^cat:/m.test(readFileSync(join(root, slug, "project.yaml"), "utf8")))).toHaveLength(0);
+    const parts = ["HomePage", "ProjectPage", "Room", "Bottom", "Surface", "Me"].map((name) => readFileSync(join(root, `../../components/${name}.astro`), "utf8")).join("\n");
+    expect(parts).not.toMatch(/<Cat|<Azrael/);
+    expect(parts.match(/<Roamer/g)).toHaveLength(2);
   });
 });
 

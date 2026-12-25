@@ -2,25 +2,18 @@ import { random } from "./rough";
 
 const round = (value: number) => Math.round(value * 10) / 10;
 
-export function curtain(seed: string, base: number, swing: number, tall: number, turn: number) {
-  const next = random(seed);
-  const fold = (x: number) => base + Math.sin(x / 210 + turn) * swing + Math.sin(x / 83 + turn * 2.3) * swing * 0.32;
-  const height = (x: number) => tall * (0.6 + 0.3 * Math.sin(x / 250 + turn * 1.7) + 0.1 * Math.sin(x / 71 + turn));
-  const steps = Array.from({ length: 90 }, (_, i) => -160 + i * 26);
-  const path = (edge: (x: number) => number, xs: number[]) => xs.map((x) => `${x} ${round(edge(x))}`).join("L");
-  const back = [...steps].reverse();
-  const rays: string[] = [];
-  for (let x = -150; x < 2080; x += 40 + next() * 92) {
-    const wide = 14 + next() * 40;
-    const reach = height(x) * (0.26 + next() ** 2 * 0.62);
-    const lean = 10 + next() * 10;
-    rays.push(`M${round(x)} ${round(fold(x))}L${round(x + wide)} ${round(fold(x + wide))}L${round(x + wide * 0.8 + lean)} ${round(fold(x + wide) - reach * 0.93)}Q${round(x + wide * 0.45 + lean)} ${round(fold(x) - reach - 9)} ${round(x + wide * 0.18 + lean)} ${round(fold(x) - reach * 0.95)}Z`);
+export function plume(x: number, y: number, time: number, tall = 92): string {
+  const left: string[] = [];
+  const right: string[] = [];
+  for (let i = 0; i <= 16; i++) {
+    const h = i / 16;
+    const drift = Math.sin(h * 7.4 - time * 1.9) * (2 + h * 13) + Math.sin(h * 3.1 - time * 0.8) * h * 9 + h * h * 12;
+    const wide = 2.6 + Math.sin(Math.PI * Math.min(1, h * 0.86 + 0.1)) * 6.2 * (1 - h * 0.25);
+    const half = h > 0.8 ? wide * Math.max(0.04, (1 - h) / 0.2) : wide;
+    left.push(`${round(x + drift - half)} ${round(y - h * tall)}`);
+    right.unshift(`${round(x + drift + half)} ${round(y - h * tall)}`);
   }
-  return {
-    veil: `M${path(fold, steps)}L${path((x) => fold(x) - height(x) * 0.62, back)}Z`,
-    rays: rays.join(""),
-    hem: `M${path(fold, steps)}L${path((x) => fold(x) - 8 - 5 * Math.sin(x / 60), back)}Z`,
-  };
+  return `M${left.join("L")}L${right.join("L")}Z`;
 }
 
 export function bank(seed: string, width: number, height: number, step: number, rough: number) {

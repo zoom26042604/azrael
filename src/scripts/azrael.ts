@@ -3,8 +3,7 @@ import { poses, type PoseName } from "../lib/cat";
 import { animate, Rig } from "./rig";
 import { snitch } from "./snitch";
 import { still } from "./still";
-
-interface Place { id: string; box: { left: number; top: number; width: number; height: number }; floor: number; size: number; from: number; to: number; doors: (0 | 180)[]; friend?: number }
+import { openRoom, route, survey, type Hop, type Ledge } from "./world";
 
 const between = (low: number, high: number) => low + Math.random() * (high - low);
 const pick = <T>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)];
@@ -18,124 +17,100 @@ function draw<T>(list: readonly (readonly [T, number])[]): T {
   return list[0][0];
 }
 
-export function wakeHiddenCats() {
-  const cats = [...document.querySelectorAll<HTMLElement>(".cat")].flatMap((cat) => {
-    const svg = cat.querySelector<SVGSVGElement>("[data-rig]");
-    if (!svg) return [];
-    const home = svg.dataset.rig as PoseName;
-    return [{ cat, rig: new Rig(svg), body: new Body(home), seen: false, home }];
-  });
-  if (cats.length === 0) return;
-  const watcher = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) for (const cat of cats) if (cat.cat === target) cat.seen = isIntersecting;
-  });
-  for (const { cat, body, home } of cats) {
-    watcher.observe(cat);
-    cat.addEventListener("click", async () => {
-      body.interrupt(petted);
-      try {
-        body.show(home, { eyes: 1, yaw: 74, pitch: 2, ears: 0, tuck: 0, head: [poses[home].head[0] + 2, poses[home].head[1] - 9] });
-        await body.wait(2.8);
-        body.show(home, { eyes: 0.05, yaw: 70 });
-        await body.wait(0.7);
-        body.show(home);
-      } catch (reason) { if (reason !== petted) throw reason; }
-    });
-  }
-  animate((step) => { for (const { rig, body, seen } of cats) if (seen) { body.tick(step); rig.paint(body.drawing()); } }, () => cats.some(({ seen }) => seen));
+export function wakeLostCat() {
+  const svg = document.querySelector<SVGSVGElement>(".cat [data-rig]");
+  if (!svg) return;
+  const [rig, body] = [new Rig(svg), new Body(svg.dataset.rig as PoseName)];
+  animate((step) => { body.tick(step); rig.paint(body.drawing()); });
 }
 
-function survey(): Place[] {
-  const page = (element: Element) => {
-    const { left, top, width, height } = element.getBoundingClientRect();
-    return { left: left + scrollX, top: top + scrollY, width, height };
-  };
-  const whole = document.documentElement.clientWidth;
-  const small = innerWidth < 900;
-  const places: Place[] = [];
-  const add = (id: string, box: Place["box"], floor: number, size: number, rest: Partial<Place> = {}) => {
-    const wide = box.width / size;
-    places.push({ id, box, floor, size, from: Math.min(80, wide * 0.3), to: Math.max(wide - 80, wide * 0.7), doors: [0, 180], ...rest });
-  };
-  const turf = document.querySelector(".turf");
-  if (turf) {
-    const { top, height } = page(turf);
-    const floor = top + Math.min(20, height * 0.5);
-    add("ground", { left: 0, top: floor - 240, width: whole, height: 260 }, 240, small ? 0.5 : 0.68, { from: small ? 60 : 420, to: whole / (small ? 0.5 : 0.68) - 90 });
-  }
-  const den = document.querySelector(".den");
-  if (den) {
-    const box = page(den);
-    const size = (box.width / 600) * 1.08;
-    add("den", { left: box.left + box.width * 0.03, top: box.top + box.height * 0.04, width: box.width * 0.94, height: box.height * 0.92 }, box.height * 0.669, size, { from: (box.width * 0.79) / size, to: (box.width * 0.82) / size, doors: [180], friend: (box.width * 0.47) / size });
-  }
-  const train = document.querySelector<HTMLElement>(".train");
-  if (train && getComputedStyle(train, "::before").display !== "none") {
-    const { top } = page(train);
-    const shaft = document.querySelector(".shaft")?.getBoundingClientRect().right ?? 0;
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    add("rails", { left: shaft, top: top + 0.5 * rem, width: whole - shaft, height: 11.6 * rem }, 11 * rem, 0.5);
-  }
-  for (const cave of document.querySelectorAll<HTMLElement>(".room > .cave, .homelab > .cave, .opening .cave")) {
-    if (cave.querySelector(".cat")) continue;
-    const box = page(cave);
-    if (box.width < 100) continue;
-    const id = cave.closest<HTMLElement>("[data-room]")?.dataset.room ?? "cave";
-    const [x, y] = [box.width * 0.036, box.height * 0.05];
-    add(id, { left: box.left + x, top: box.top + y, width: box.width - 2 * x, height: box.height - 2 * y }, box.height * 0.88, Math.min(0.66, box.height * 0.0021));
-  }
-  return places;
-}
+interface Memory { id: string; room: string; part: number; rest: PoseName; sleep: number; at: number }
+interface Air { fromX: number; fromY: number; toX: number; toY: number; fromSize: number; toSize: number; rise: number; span: number; apex: number }
 
-export function releaseAzrael() {
+const gravity = 1750;
+
+export function releaseAzrael(announce: (text: string) => void) {
   const cat = document.querySelector<HTMLElement>("[data-roamer]");
   const svg = cat?.querySelector<SVGSVGElement>("[data-rig]");
-  const stage = cat?.parentElement;
-  if (!cat || !svg || !stage) return;
-  let places = survey();
-  if (places.length === 0) return;
+  if (!cat || !svg) return;
+  let ledges = survey();
+  if (ledges.length === 0) return;
 
   const rig = new Rig(svg);
   const body = new Body("stand");
-  const need = { sleep: between(0.1, 0.5), wash: between(0.2, 0.6), roam: 0.3 };
+  const need = { sleep: between(0.1, 0.5), wash: between(0.2, 0.6) };
   const pointer = { x: 0, y: 0, at: -9 };
-  let here: Place | undefined;
+  let roads = new Map<number, Hop[]>();
+  let here = ledges[0];
+  let origin = here.left;
+  let size = here.size;
+  let air: Air | undefined;
+  let away = true;
   let stareUntil = 0;
   let wasSeen = false;
+  let downward = true;
+  let told = false;
 
-  const seen = (place: Place, margin = 0) => {
-    const { left, top, width } = place.box;
-    const y = top + place.floor;
-    return y > scrollY - margin && y - 90 * place.size < scrollY + innerHeight + margin && left + width > scrollX;
-  };
-  const settleIn = (place: Place) => {
-    here = place;
-    const { box, size } = place;
-    Object.assign(stage.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
-    svg.style.width = `${320 * size}px`;
+  const at = () => {
+    if (!air) return { x: origin + body.x * size, y: here.y, size };
+    const time = body.flown * air.span;
+    return { x: air.fromX + (air.toX - air.fromX) * body.flown, y: air.apex + (gravity * (time - air.rise) ** 2) / 2, size: air.fromSize + (air.toSize - air.fromSize) * body.flown };
   };
   const show = () => {
-    if (!here) return;
-    cat.style.transform = `translate(${(body.x * here.size).toFixed(2)}px, ${here.floor.toFixed(1)}px)`;
-    rig.paint(body.drawing());
+    const spot = at();
+    const middle = 46 * spot.size;
+    svg.style.width = `${(320 * spot.size).toFixed(1)}px`;
+    cat.style.transform = `translate(${spot.x.toFixed(2)}px, ${(spot.y - middle).toFixed(2)}px) rotate(${(body.tilt * (body.facing === 0 ? 1 : -1)).toFixed(2)}deg) translate(0, ${middle.toFixed(2)}px)`;
     cat.hidden = false;
+    if (!visible()) return;
+    body.dark = night() ? 1 : 0.15;
+    rig.paint(body.drawing());
   };
+  const visible = () => {
+    const { x, y } = at();
+    return y > scrollY - 60 && y - 160 < scrollY + innerHeight && x > scrollX - 160 && x < scrollX + innerWidth + 160;
+  };
+  const stand = (ledge: Ledge, x: number) => { here = ledge; size = ledge.size; origin = ledge.left; return (x - ledge.left) / size; };
+  const range = () => ({ from: 0, to: (here.right - here.left) / size });
+
+  const leap = async (x: number, ledge: Ledge) => {
+    const start = at();
+    const far = Math.abs(x - start.x);
+    const apex = Math.min(start.y, ledge.y) - (16 + far * 0.1);
+    const rise = Math.sqrt((2 * (start.y - apex)) / gravity);
+    const span = rise + Math.sqrt((2 * (ledge.y - apex)) / gravity);
+    air = { fromX: start.x, fromY: start.y, toX: x, toY: ledge.y, fromSize: start.size, toSize: ledge.size, rise, span, apex };
+    const across = Math.max(far / span, 60);
+    await body.fly(span, (part) => Math.max(-50, Math.min(52, (Math.atan2(gravity * (part * span - rise), across) * 180) / Math.PI * 0.75)) * (part > 0.82 ? 0.4 + (1 - part) * 3.3 : 1));
+    const spot = stand(ledge, x);
+    air = undefined;
+    await body.touch(spot);
+  };
+  const hop = async ({ to, x, land }: Hop) => {
+    const target = ledges[to];
+    if (Math.abs(x - at().x) > 12 * size) {
+      const jog = Math.abs(x - at().x) > 340;
+      await body.walk((x - origin) / size, pick(["stroll", "stroll", "proud"]), jog ? between(92, 112) : between(62, 82));
+    }
+    if (Math.random() < 0.3) await body.wait(between(0.3, 1.3));
+    await body.gather(land > at().x ? 0 : 180, target.y > here.y + 60);
+    await leap(land, target);
+  };
+
   const glance = () => {
-    if (!here || body.walking) return undefined;
-    const { box, size, floor } = here;
-    const local = (x: number, y: number) => ({ x: (x - box.left) / size, y: (y - box.top - floor) / size });
+    if (body.walking || air) return undefined;
+    const local = (x: number, y: number) => ({ x: (x - origin) / size, y: (y - here.y) / size });
     if (snitch.seen) {
       const spot = local(snitch.x, snitch.y);
-      if (Math.hypot(spot.x - body.x, spot.y) < 760) return spot;
+      if (Math.hypot(spot.x - body.x, spot.y) < 700) return spot;
     }
     if (body.clock - pointer.at < 1.8) {
       const spot = local(pointer.x + scrollX, pointer.y + scrollY);
-      if (Math.hypot(spot.x - body.x, spot.y) < 520) return spot;
+      if (Math.hypot(spot.x - body.x, spot.y) < 480) return spot;
     }
     return body.clock < stareUntil ? { x: body.x, y: -110 } : undefined;
   };
 
-  const spot = (place: Place) => between(place.from, place.to);
   const forward = () => body.face(body.facing, 0);
   const swat = async () => {
     await body.settle("sit");
@@ -159,16 +134,17 @@ export function releaseAzrael() {
     await body.settle("stand", 1.1);
     body.show("bow");
     await body.wait(1.7);
-    body.show("reach");
+    body.show("extend");
     await body.wait(1.2);
     body.show("stand");
     await body.wait(0.6);
   };
   const actions = {
-    async wander(place: Place) {
+    async wander() {
+      const { from, to } = range();
       const manner = pick(["stroll", "stroll", "proud"] as const);
       const pace = between(58, 84);
-      const target = spot(place);
+      const target = between(from, to);
       if (Math.abs(target - body.x) > 260 && Math.random() < 0.6) {
         await body.walk(body.x + (target - body.x) * between(0.35, 0.65), manner, pace);
         await body.wait(between(0.9, 2.4));
@@ -176,12 +152,13 @@ export function releaseAzrael() {
       await body.walk(target, manner, pace);
       await body.wait(between(0.4, 1.4));
     },
-    async sniff(place: Place) {
+    async sniff() {
+      const { from, to } = range();
       await body.settle("stand");
       body.show("sniff");
       await body.wait(between(0.9, 1.6));
       const ahead = body.x + (body.facing === 0 ? 1 : -1) * between(30, 90);
-      if (ahead > place.from && ahead < place.to) { await body.walk(ahead, "sniff", 30); body.show("sniff"); await body.wait(between(0.6, 1.2)); }
+      if (ahead > from && ahead < to) { await body.walk(ahead, "sniff", 30); body.show("sniff"); await body.wait(between(0.6, 1.2)); }
       body.show("stand", { pitch: 6 });
       await body.wait(1);
     },
@@ -238,49 +215,59 @@ export function releaseAzrael() {
     swat,
   };
 
-  const chooseAction = (place: Place) => {
-    const settled = body.rest === "stand" ? 1 : 0;
+  const chooseAction = () => {
+    const standing = body.rest === "stand" ? 1 : 0;
     const playful = snitch.seen && glance() ? 1.6 : 0;
-    const snow = place.id === "ground" && ["winter", "autumn"].includes(document.documentElement.dataset.season ?? "") ? 0.5 : 0;
-    const roomy = place.to - place.from > 60 ? 1 : 0;
+    const snow = here.kind === "ground" && ["winter", "autumn"].includes(document.documentElement.dataset.season ?? "") ? 0.4 : 0;
+    const { to } = range();
+    const roomy = to > 70 ? 1 : 0;
+    const cosy = here.kind === "floor" || here.kind === "wall" ? 1.6 : 1;
     return draw([
-      [actions.wander, roomy * (1.6 + need.roam)],
-      [actions.sniff, roomy * 0.7 * settled],
+      [actions.wander, roomy * 1.4],
+      [actions.sniff, roomy * 0.8 * standing],
       [actions.sit, 1.5],
-      [actions.wash, 0.2 + need.wash * 2.2],
+      [actions.wash, 0.2 + need.wash * 2],
       [actions.scratch, 0.35],
-      [actions.rest, 0.5 + need.sleep * 1.4],
-      [actions.sleep, Math.max(0, need.sleep - 0.45) * (night() ? 7 : 4.5)],
+      [actions.rest, (0.4 + need.sleep * 1.3) * cosy],
+      [actions.sleep, Math.max(0, need.sleep - 0.45) * (night() ? 6 : 4) * cosy],
       [actions.stretch, 0.2],
       [actions.swat, playful + snow],
     ]);
   };
-  const choosePlace = () => {
-    const others = places.filter(({ id }) => id !== here?.id);
-    if (others.length === 0) return places[0];
-    return draw(others.map((place) => [place, seen(place, -40) ? 9 : seen(place, 700) ? 2 : 0.35] as const));
+  const appeal = { ground: 1.6, top: 0.5, floor: 3, wall: 7, rails: 2.2, year: 1.6 } as const;
+  const chooseGoal = () => {
+    const y = here.y;
+    const whole = document.documentElement.scrollHeight;
+    if (y > whole - 1500) downward = false;
+    if (y < 1200) downward = true;
+    const others = ledges.map((ledge, i) => [i, ledge] as const).filter(([, ledge]) => ledge !== here);
+    return draw(others.map(([i, ledge]) => [i, appeal[ledge.kind] * Math.exp(-Math.abs(ledge.y - y) / 900) * ((ledge.y > y) === downward ? 1.7 : 0.7) * (ledge.room && ledge.room === here.room ? 0.25 : 1)] as const));
   };
-
-  const arrive = async (place: Place) => {
-    settleIn(place);
-    const wide = place.box.width / place.size;
-    const door = pick(place.doors);
-    body.place(door === 0 ? -130 : wide + 130, door, "stand");
-    show();
-    const target = spot(place);
-    await body.walk(target, pick(["stroll", "proud"]), between(64, 86));
-    if (place.friend !== undefined) {
+  const travel = async () => {
+    const path = route(ledges, ledges.indexOf(here), chooseGoal(), roads);
+    for (const step of path) {
+      const next = ledges[step.to];
+      if (step.from !== ledges.indexOf(here) || !next) return;
+      await hop(step);
+      if (Math.random() < 0.22) await body.wait(between(0.6, 2.2));
+      need.sleep = Math.min(1, need.sleep + 0.02);
+    }
+    if (here.friend !== undefined) {
+      if (body.facing !== 180) { body.face(180); await body.wait(0.6); }
       await body.settle("sit");
-      body.show("sit", { yaw: 4, pitch: 10 });
-      await body.wait(2.6);
+      body.show("sit", { yaw: 4, pitch: 8 });
+      await body.wait(3);
     }
   };
-  const leave = async (place: Place) => {
-    const wide = place.box.width / place.size;
-    const door = place.doors.length === 1 ? place.doors[0] : body.x < wide / 2 ? 0 : 180;
-    await body.walk(door === 0 ? -140 : wide + 140, "stroll", between(76, 98));
-    cat.hidden = true;
+  const stay = async () => {
+    const times = Math.round(here.kind === "top" || here.kind === "year" ? between(0, 2) : between(2, 5));
+    for (let i = 0; i < times; i++) {
+      await chooseAction()();
+      need.sleep = Math.min(1, need.sleep + between(0.03, 0.08));
+      need.wash = Math.min(1, need.wash + between(0.03, 0.09));
+    }
   };
+
   const beingPetted = async () => {
     body.stop();
     if (body.rest === "sleep" || body.rest === "flop") {
@@ -305,75 +292,89 @@ export function releaseAzrael() {
     forward();
   };
 
-  const visit = async (left: number) => {
-    for (let i = 0; i < left && here; i++) {
-      await chooseAction(here)(here);
-      need.sleep = Math.min(1, need.sleep + between(0.03, 0.09));
-      need.wash = Math.min(1, need.wash + between(0.03, 0.1));
-      need.roam = Math.min(1.5, need.roam + 0.15);
-      if (!seen(here) && Math.random() < 0.8) return;
-    }
+  const arrive = async () => {
+    const width = document.documentElement.clientWidth;
+    const gaps = ledges.flatMap((ledge) => ledge.y > innerHeight * 1.4 ? [] : [{ ledge, side: 0 as const, gap: ledge.left }, { ledge, side: 180 as const, gap: width - ledge.right }]);
+    const { ledge, side } = (gaps.length ? gaps : [{ ledge: ledges[0], side: 0 as const, gap: 0 }]).reduce((best, item) => (item.gap < best.gap ? item : best));
+    const edge = side === 0 ? -110 : width + 110;
+    here = { ...ledge, left: edge, right: edge, y: ledge.y + 10 };
+    origin = edge;
+    size = ledge.size;
+    body.place(0, side, "stand");
+    away = false;
+    body.show("gather");
+    await leap(side === 0 ? ledge.left + 20 : ledge.right - 20, ledge);
   };
-  const live = async (settled: boolean) => {
-    let already = settled;
+  const live = async () => {
+    if (away) { await body.wait(between(12, 26)); await arrive(); }
     for (;;) {
       try {
-        if (!already) await arrive(choosePlace());
-        already = false;
-        await visit(Math.round(between(3, 7)));
-        if (here && places.length > 1) await leave(here);
-        need.roam = 0;
-        await body.wait(between(1.2, 5));
+        await stay();
+        await travel();
       } catch (reason) {
-        if (reason === petted) { already = true; try { await beingPetted(); } catch (again) { if (again !== petted && again !== moved) throw again; } }
+        if (reason === petted) { try { await beingPetted(); } catch (again) { if (again !== petted && again !== moved) throw again; } }
         else if (reason !== moved) throw reason;
       }
     }
   };
 
   const begin = () => {
-    const saved = JSON.parse(sessionStorage.getItem("azrael") ?? "null") as { page: string; id: string; part: number; rest: PoseName; sleep: number; at: number } | null;
-    const back = saved?.page === location.pathname && Date.now() - saved.at < 90_000 ? places.find(({ id }) => id === saved.id) : undefined;
-    const place = back ?? places.find((item) => seen(item, -40));
-    if (!place) return false;
-    settleIn(place);
-    const x = back && saved ? place.from + (place.to - place.from) * saved.part : place.from + (place.to - place.from) * (place.id === "ground" ? 0.4 : 0.6);
-    if (back && saved) need.sleep = saved.sleep;
-    body.place(x, place.doors.length === 1 ? place.doors[0] : pick([0, 180]), back && saved ? saved.rest : "sit");
+    const saved = JSON.parse(sessionStorage.getItem("azrael") ?? "null") as Memory | null;
+    const fresh = saved && Date.now() - saved.at < 1_800_000 ? saved : undefined;
+    const known = fresh && (ledges.find(({ id }) => id === fresh.id) ?? ledges.find(({ room, kind }) => room !== "" && room === fresh.room && kind === "floor"));
+    if (openRoom() && !known) return;
+    const ledge = known ?? ledges[0];
+    const wide = (ledge.right - ledge.left) / ledge.size;
+    const x = known && fresh ? wide * fresh.part : wide * 0.46;
+    if (known && fresh) need.sleep = fresh.sleep;
+    stand(ledge, ledge.left);
+    body.place(x, ledge.friend === undefined ? pick([0, 180]) : 180, known && fresh ? fresh.rest : "sit");
+    away = false;
     show();
-    return true;
   };
   addEventListener("pagehide", () => {
-    if (!here || cat.hidden) return;
-    const part = Math.min(1, Math.max(0, (body.x - here.from) / Math.max(1, here.to - here.from)));
-    sessionStorage.setItem("azrael", JSON.stringify({ page: location.pathname, id: here.id, part, rest: body.walking ? "stand" : body.rest, sleep: need.sleep, at: Date.now() }));
+    if (away) return;
+    const { to } = range();
+    const memory: Memory = { id: here.id, room: here.room, part: air ? 0.5 : Math.min(1, Math.max(0, body.x / Math.max(1, to))), rest: body.walking || air ? "stand" : body.rest, sleep: need.sleep, at: Date.now() };
+    sessionStorage.setItem("azrael", JSON.stringify(memory));
   });
 
-  cat.addEventListener("click", () => { if (!still()) body.interrupt(petted); });
+  cat.addEventListener("click", () => {
+    if (still() || air) return;
+    body.interrupt(petted);
+    if (!told) { told = true; announce(cat.dataset.words ?? ""); }
+  });
   addEventListener("pointermove", ({ clientX, clientY, pointerType }) => { if (pointerType === "mouse") Object.assign(pointer, { x: clientX, y: clientY, at: body.clock }); }, { passive: true });
+  let resized = 0;
   new ResizeObserver(() => {
-    places = survey();
-    if (!here) return;
-    const same = places.find(({ id }) => id === here?.id);
-    const old = here;
-    if (!same) { cat.hidden = true; here = undefined; body.interrupt(moved); return; }
-    if (cat.hidden) return;
-    const changed = Math.abs(same.size - old.size) > 0.001 || Math.abs(same.box.width - old.box.width) > 1;
-    settleIn(same);
-    if (changed && !body.walking) body.place(Math.min(same.to, Math.max(same.from, (body.x / old.box.width) * old.size * (same.box.width / same.size))), body.facing, body.rest);
-    show();
+    clearTimeout(resized);
+    resized = window.setTimeout(() => {
+      ledges = survey();
+      roads = new Map();
+      if (away || ledges.length === 0) return;
+      const same = ledges.find(({ id }) => id === here.id) ?? ledges.find(({ room }) => room !== "" && room === here.room) ?? ledges[0];
+      const changed = Math.abs(same.left - here.left) + Math.abs(same.right - here.right) + Math.abs(same.y - here.y) > 2;
+      const { to } = range();
+      const part = Math.min(1, Math.max(0, body.x / Math.max(1, to)));
+      if (!changed && !air) { here = same; return; }
+      const { rest } = body;
+      air = undefined;
+      stand(same, same.left);
+      body.stop();
+      body.place(range().to * part, body.facing, rest);
+      body.interrupt(moved);
+      show();
+    }, 160);
   }).observe(document.body);
 
-  const settled = begin();
+  begin();
   animate((step) => {
-    if (here) {
-      const visible = !cat.hidden && seen(here, 80);
-      if (visible && !wasSeen) stareUntil = body.clock + between(1, 2);
-      wasSeen = visible;
-      body.glance = visible ? glance() : undefined;
-      body.tick(visible ? step : step * 4);
-      if (visible && !cat.hidden) show();
-    } else body.tick(step);
+    const seen = !away && visible();
+    if (seen && !wasSeen) stareUntil = body.clock + between(1, 2);
+    wasSeen = seen;
+    body.glance = seen ? glance() : undefined;
+    body.tick(seen || away ? step : step * 4);
+    if (!away) show();
   });
-  void live(settled);
+  void live();
 }

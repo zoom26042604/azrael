@@ -2,9 +2,7 @@
 import type { PoseName } from "../lib/cat";
 import Azrael from "./Azrael.astro";
 
-interface Props { pose: PoseName; label?: string }
-const { pose, label } = Astro.props;
-const Tag = label ? "button" : "span";
-const attributes = label ? { type: "button" as const, "data-cat": true, "aria-label": label } : { "aria-hidden": "true" as const };
+interface Props { pose: PoseName }
+const { pose } = Astro.props;
 ---
-<Tag class:list={["cat", pose]} {...attributes}><Azrael pose={pose} /></Tag>
+<span class={`cat ${pose}`} aria-hidden="true"><Azrael pose={pose} /></span>
