@@ -1,7 +1,7 @@
 ---
 import type { Lang } from "../lib/i18n";
 import { dictionary } from "../lib/i18n";
-import head from "../assets/drawings/nathan-head.svg?url";
+import head from "../assets/drawings/nathan.svg?url";
 
 interface Props { lang: Lang; years: string[] }
 const { lang, years } = Astro.props;
@@ -19,7 +19,7 @@ const floors = [
     <svg viewBox="0 0 120 170">
       <path class="cage-back" d="M8 26H112V158H8Z" />
       <path class="glow" d="M44 30H76L108 158H12Z" />
-      <image href={head} x="11" y="57" width="98" height="101" />
+      <image href={head} x="12" y="38" width="96" height="120" />
       <path class="cage" d="M8 26V158M112 26V158M8 126H112M34 126V158M60 126V158M86 126V158" />
       <path class="cage-roof" d="M2 28L20 12H100L118 28Z" />
       <path class="cage-floor" d="M2 156H118V168H2Z" />

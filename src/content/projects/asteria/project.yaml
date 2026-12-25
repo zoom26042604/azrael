@@ -14,16 +14,14 @@ stack:
 code:
   - https://github.com/AsteriaJDR/asteria-front
   - https://github.com/AsteriaJDR/asteria-infra
-path:
-  - figure: dice
-    fr: "Joueurs"
-    en: "Players"
-  - figure: angular
-    fr: "Site Angular"
-    en: "Angular site"
-  - figure: coffee
-    fr: "API Spring Boot"
-    en: "Spring Boot API"
-  - figure: disks
-    fr: "PostgreSQL"
-    en: "PostgreSQL"
+schemes:
+  - title: { fr: "Du joueur à la base de données", en: "From the player to the database" }
+    nodes:
+      - { id: a, figure: dice, tone: ember, x: 0, y: 0, fr: "Joueurs", en: "Players" }
+      - { id: b, figure: angular, tone: ember, x: 1, y: 0, fr: "Site Angular", en: "Angular site" }
+      - { id: c, figure: coffee, tone: lamp, x: 2, y: 0, fr: "API Spring Boot", en: "Spring Boot API" }
+      - { id: d, figure: disks, tone: celadon, x: 3, y: 0, fr: "PostgreSQL", en: "PostgreSQL" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }

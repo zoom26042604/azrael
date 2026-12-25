@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { dictionary } from "../src/lib/i18n";
 import { cave, ridge } from "../src/lib/rough";
+import { layout } from "../src/lib/scheme";
 
 const root = join(import.meta.dirname, "../src/content/projects");
 const projects = readdirSync(root);
@@ -34,5 +35,22 @@ describe("drawings", () => {
 
   it("closes every ridge on both sides", () => {
     expect(ridge("b2", 2400, 90, 74)).toMatch(/^M0\.0 90\.0L.*L2400\.0 90\.0Z$/);
+  });
+});
+
+describe("diagrams", () => {
+  const nodes = [{ id: "a", figure: "rack", tone: "lamp", x: 0, y: 0, fr: "Un|deux", en: "One" }, { id: "b", figure: "rack", tone: "lamp", x: 1, y: 1, fr: "Trois", en: "Three" }] as const;
+  const link = { from: "a", to: "b", step: 1, planned: false };
+
+  it("turns the drawing for narrow screens", () => {
+    const wide = layout({ nodes: [nodes[0], { ...nodes[1], y: 0 }], links: [link], zones: [] }, "fr", false);
+    const tall = layout({ nodes: [nodes[0], { ...nodes[1], y: 0 }], links: [link], zones: [] }, "fr", true);
+    expect(wide.width).toBeGreaterThan(wide.height);
+    expect(tall.height).toBeGreaterThan(tall.width);
+    expect(wide.nodes[0].lines).toEqual(["Un", "deux"]);
+  });
+
+  it("refuses an arrow to nowhere", () => {
+    expect(() => layout({ nodes: [...nodes], links: [{ ...link, to: "z" }], zones: [] }, "fr", false)).toThrow("z");
   });
 });

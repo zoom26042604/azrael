@@ -10,3 +10,14 @@ stack:
   - "iSCSI"
   - "Veeam"
   - "Windows Server Backup"
+schemes:
+  - title: { fr: "Une sauvegarde ne vaut que si on l’a restaurée", en: "A backup only counts once it has been restored" }
+    nodes:
+      - { id: a, figure: disks, tone: celadon, x: 0, y: 0, fr: "NAS Synology,|en RAID", en: "Synology NAS,|in RAID" }
+      - { id: b, figure: rack, tone: ember, x: 1.1, y: 0, fr: "Serveur Windows", en: "Windows server" }
+      - { id: c, figure: safe, tone: lamp, x: 2.2, y: 0, fr: "Sauvegarde", en: "Backup" }
+      - { id: d, figure: clipboard, tone: celadon, x: 3.3, y: 0, fr: "Restauration|vérifiée", en: "Verified|restore" }
+    links:
+      - { from: a, to: b, step: 1, fr: "iSCSI", en: "iSCSI" }
+      - { from: b, to: c, step: 2, fr: "Veeam", en: "Veeam" }
+      - { from: c, to: d, step: 3 }

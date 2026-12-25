@@ -1,0 +1,19 @@
+---
+import { Image } from "astro:assets";
+import type { Lang } from "../lib/i18n";
+import type { Project } from "../lib/projects";
+
+interface Props { lang: Lang; shots: NonNullable<Project["data"]["shots"]>; site?: string }
+const { lang, shots, site } = Astro.props;
+---
+<div class="shots">
+  {shots.map((shot) => {
+    const Tag = site ? "a" : "div";
+    return (
+      <figure class={shot.src.width / shot.src.height < 1.2 ? "square" : undefined}>
+        <Tag class="screen" {...(site && { href: site })}><Image src={shot.src} alt={shot[lang]} widths={[480, 900, 1280]} sizes="(max-width: 56rem) 92vw, 60vw" /></Tag>
+        <figcaption>{shot[lang]}</figcaption>
+      </figure>
+    );
+  })}
+</div>

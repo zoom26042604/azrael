@@ -19,7 +19,7 @@ npm run dev
 
 ### Ajouter un projet
 
-Créer un dossier dans `src/content/projects` avec `project.yaml` pour les faits, `fr.md` et `en.md` pour les textes. La salle se creuse seule à la bonne profondeur, et la construction s'arrête si une langue ou un dessin manque. Les dessins sont dans `src/lib/figures.ts`.
+Créer un dossier dans `src/content/projects` avec `project.yaml` pour les faits, `fr.md` et `en.md` pour les textes. La salle se creuse seule à la bonne profondeur, et la construction s'arrête si une langue ou un dessin manque. Les dessins sont dans `src/lib/figures.ts`. Un schéma animé se décrit aussi dans `project.yaml` : des étapes, des flèches, et le dessin se place tout seul.
 
 ### Pourquoi Astro et plus Next.js
 

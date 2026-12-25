@@ -11,16 +11,14 @@ stack:
   - "GitHub Actions"
 code:
   - https://github.com/zoom26042604/exulux
-path:
-  - figure: clipboard
-    fr: "Objet copié du jeu"
-    en: "Item copied from the game"
-  - figure: snake
-    fr: "Exulux, en Python"
-    en: "Exulux, in Python"
-  - figure: gears
-    fr: "Moteur Lua de Path of Building"
-    en: "Path of Building’s Lua engine"
-  - figure: monitor
-    fr: "Réponse à l’écran"
-    en: "Answer on screen"
+schemes:
+  - title: { fr: "D’un objet trouvé à une réponse", en: "From an item to an answer" }
+    nodes:
+      - { id: a, figure: clipboard, tone: lamp, x: 0, y: 0, fr: "Objet copié|du jeu", en: "Item copied|from the game" }
+      - { id: b, figure: snake, tone: celadon, x: 1, y: 0, fr: "Exulux,|en Python", en: "Exulux,|in Python" }
+      - { id: c, figure: gears, tone: ember, x: 2, y: 0, fr: "Moteur de|Path of Building", en: "Path of Building’s|engine" }
+      - { id: d, figure: monitor, tone: celadon, x: 3, y: 0, fr: "Réponse|à l’écran", en: "Answer|on screen" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }

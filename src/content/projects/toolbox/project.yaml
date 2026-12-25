@@ -8,3 +8,12 @@ stack:
   - "Python"
   - "systemd"
   - "Arch Linux"
+schemes:
+  - title: { fr: "Avant de déplacer un fichier", en: "Before moving a file" }
+    nodes:
+      - { id: a, figure: clipboard, tone: celadon, x: 0, y: 0, fr: "La commande montre|ce qu’elle ferait", en: "The command shows|what it would do" }
+      - { id: b, figure: terminal, tone: ember, x: 1, y: 0, fr: "Elle agit si|on le demande", en: "It acts|when asked" }
+      - { id: c, figure: safe, tone: lamp, x: 2, y: 0, fr: "On peut|annuler", en: "It can be|undone" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }

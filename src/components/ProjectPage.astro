@@ -1,5 +1,4 @@
 ---
-import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import type { Lang } from "../lib/i18n";
 import { dictionary, formatPeriod, projectPath, routes } from "../lib/i18n";
@@ -8,12 +7,17 @@ import { ridge } from "../lib/rough";
 import Cave from "./Cave.astro";
 import Workshop from "./Workshop.astro";
 import Figure from "./Figure.astro";
+import Scheme from "./Scheme.astro";
+import Shots from "./Shots.astro";
 
 interface Props { lang: Lang; project: Project; soil: string; floor: string; above?: Project; below?: Project }
 const { lang, project: { slug, data, story }, soil, floor, above, below } = Astro.props;
 const t = dictionary[lang];
 const other: Lang = lang === "fr" ? "en" : "fr";
-const { Content } = await render(story);
+const parts = (story.rendered?.html ?? "").split(/(?=<h2)/).filter((part) => part.trim());
+const [first, ...rest] = data.schemes ?? [];
+const others = parts.length > 1 ? rest : [];
+const after = parts.length > 1 ? rest.slice(parts.length) : rest;
 const repository = (url: string) => url.split("/").at(-1);
 ---
 <Base lang={lang} title={story.data.title} description={story.data.summary} paths={{ fr: projectPath("fr", slug), en: projectPath("en", slug) }} body={`project ${data.company ? "office" : soil}${story.data.lead ? " long" : ""}`}>
@@ -25,26 +29,28 @@ const repository = (url: string) => url.split("/").at(-1);
     </div>
     <div class="deep">
       <svg class="cut" viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path class="cut-earth" transform="translate(0 20)" d={ridge(slug, 2400, 90, 74)} /></svg>
-      {data.path && (
-        <section class="path" aria-label={t.howItRuns}>
-          <ol>{data.path.map((step, i) => <li class={i % 2 ? "tone-celadon" : "tone-ember"}><Figure name={step.figure} /><span>{step[lang]}</span></li>)}</ol>
-        </section>
-      )}
-      <div class="columns">
-        <div class="prose"><Content /></div>
-        <aside class="facts">
-          <dl>
-          {data.company && <div><dt>{t.company}</dt><dd>{data.company}</dd></div>}
-          <div><dt>{t.myPart}</dt><dd>{story.data.role}</dd></div>
-          <div><dt>{t.madeWith}</dt><dd><ul class="kit">{data.stack.map((tool) => <li>{tool}</li>)}</ul></dd></div>
-          </dl>
-          <div class="out">
-            {data.site && <a class="button" href={data.site}>{t.visit}</a>}
-            {data.code.length === 1 && <a class:list={[data.site ? "plain" : "button"]} href={data.code[0]}>{t.code}</a>}
-            {data.code.length > 1 && <Fragment><p>{t.code}</p><ul>{data.code.map((url) => <li><a href={url}>{repository(url)}</a></li>)}</ul></Fragment>}
-            {data.code.length === 0 && <p>{t.privateCode}</p>}
+      <div class="dig">
+        {first && <Scheme lang={lang} scheme={first} seed={slug} />}
+        {data.shots && <Shots lang={lang} shots={data.shots} site={data.site} />}
+        <div class="columns">
+          <aside class="facts">
+            <dl>
+              {data.company && <div><dt>{t.company}</dt><dd>{data.company}</dd></div>}
+              <div><dt>{t.myPart}</dt><dd>{story.data.role}</dd></div>
+              <div><dt>{t.madeWith}</dt><dd><ul class="kit">{data.stack.map((tool) => <li>{tool}</li>)}</ul></dd></div>
+            </dl>
+            <div class="out">
+              {data.site && <a class="button" href={data.site}>{t.visit}</a>}
+              {data.code.length === 1 && <a class:list={[data.site ? "plain" : "button"]} href={data.code[0]}>{t.code}</a>}
+              {data.code.length > 1 && <Fragment><p>{t.code}</p><ul>{data.code.map((url) => <li><a href={url}>{repository(url)}</a></li>)}</ul></Fragment>}
+              {data.code.length === 0 && <p>{t.privateCode}</p>}
+            </div>
+          </aside>
+          <div class="story">
+            {parts.map((part, i) => <Fragment><section class="prose" set:html={part} />{others[i] && <Scheme lang={lang} scheme={others[i]} seed={`${slug}-${i}`} />}</Fragment>)}
           </div>
-        </aside>
+        </div>
+        {after.map((scheme, i) => <Scheme lang={lang} scheme={scheme} seed={`${slug}-end-${i}`} />)}
       </div>
       <nav class="next">
         {above && <a class="go-up" href={projectPath(lang, above.slug)}><span>{t.above}</span><b>{above.story.data.title}</b></a>}

@@ -16,16 +16,18 @@ code:
   - https://github.com/Capgeminimum/capgeminimum-infra
   - https://github.com/Capgeminimum/capgeminimum-backend
   - https://github.com/Capgeminimum/capgeminimum-frontend
-path:
-  - figure: foosball
-    fr: "Capteurs dans les buts"
-    en: "Sensors in the goals"
-  - figure: chip
-    fr: "Arduino"
-    en: "Arduino"
-  - figure: helm
-    fr: "K3s sur Raspberry Pi"
-    en: "K3s on a Raspberry Pi"
-  - figure: cup
-    fr: "Classement"
-    en: "Leaderboard"
+schemes:
+  - title: { fr: "Du but marqué au classement", en: "From the goal to the leaderboard" }
+    nodes:
+      - { id: a, figure: foosball, tone: celadon, x: 0, y: 0, fr: "Capteurs|dans les buts", en: "Sensors|in the goals" }
+      - { id: b, figure: chip, tone: lamp, x: 1, y: 0, fr: "Arduino", en: "Arduino" }
+      - { id: c, figure: helm, tone: ember, x: 2, y: 0, fr: "K3s sur|Raspberry Pi 5", en: "K3s on a|Raspberry Pi 5" }
+      - { id: d, figure: monitor, tone: celadon, x: 3, y: 0, fr: "Le score", en: "The score" }
+      - { id: e, figure: cup, tone: lamp, x: 3, y: 1, fr: "Tournois|et classement", en: "Tournaments|and leaderboard" }
+      - { id: f, figure: terminal, tone: ember, x: 1, y: 1, fr: "Ansible installe|le cluster", en: "Ansible installs|the cluster" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+      - { from: c, to: e, step: 3, bend: down }
+      - { from: f, to: c, step: 4, bend: right }

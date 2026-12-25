@@ -7,3 +7,6 @@ tone: lamp
 stack:
   - "HTML et CSS"
   - "JavaScript"
+shots:
+  - { src: ./accueil.png, fr: "La page d’accueil", en: "The home page" }
+  - { src: ./contact.png, fr: "Le formulaire de contact", en: "The contact form" }
