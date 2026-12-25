@@ -1,0 +1,38 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { dictionary } from "../src/lib/i18n";
+import { cave, ridge } from "../src/lib/rough";
+
+const root = join(import.meta.dirname, "../src/content/projects");
+const projects = readdirSync(root);
+
+describe("projects", () => {
+  it.each(projects)("%s has its facts and both languages", (slug) => {
+    for (const file of ["project.yaml", "fr.md", "en.md"]) expect(existsSync(join(root, slug, file))).toBe(true);
+  });
+
+  it.each(projects)("%s shows no address, port or secret", (slug) => {
+    const text = ["project.yaml", "fr.md", "en.md"].map((file) => readFileSync(join(root, slug, file), "utf8")).join("\n");
+    expect(text).not.toMatch(/\b\d{1,3}(\.\d{1,3}){3}\b/);
+    expect(text).not.toMatch(/(password|mot de passe|token)\s*[:=]/i);
+  });
+
+  it("hides exactly the number of cats the text announces", () => {
+    const cats = projects.filter((slug) => /^cat:/m.test(readFileSync(join(root, slug, "project.yaml"), "utf8")));
+    expect(cats).toHaveLength(4);
+    expect(dictionary.fr.catHint).toContain("quatre");
+    expect(dictionary.en.catHint).toContain("four");
+  });
+});
+
+describe("drawings", () => {
+  it("draws the same room for the same name", () => {
+    expect(cave("homelab", 400, 300, 13)).toBe(cave("homelab", 400, 300, 13));
+    expect(cave("homelab", 400, 300, 13)).not.toBe(cave("exulux", 400, 300, 13));
+  });
+
+  it("closes every ridge on both sides", () => {
+    expect(ridge("b2", 2400, 90, 74)).toMatch(/^M0\.0 90\.0L.*L2400\.0 90\.0Z$/);
+  });
+});

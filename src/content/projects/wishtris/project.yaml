@@ -1,0 +1,11 @@
+layer: b2
+start: "2026-05"
+team: solo
+figure: bricks
+tone: ember
+stack:
+  - "Java"
+  - "JavaFX"
+  - "Maven"
+code:
+  - https://github.com/zoom26042604/Wishtris

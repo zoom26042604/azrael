@@ -1,0 +1,29 @@
+layer: b3
+start: "2026-10"
+end: "2026-11"
+featured: true
+team: duo
+figure: tower
+tone: celadon
+stack:
+  - "Windows Server 2025"
+  - "Active Directory"
+  - "pfSense"
+  - "WSUS"
+  - "Debian"
+  - "LVM"
+  - "VMware"
+  - "PowerShell"
+path:
+  - figure: router
+    fr: "Internet"
+    en: "Internet"
+  - figure: wall
+    fr: "pfSense, 6 réseaux séparés"
+    en: "pfSense, 6 separate networks"
+  - figure: key
+    fr: "Active Directory"
+    en: "Active Directory"
+  - figure: folders
+    fr: "Fichiers partagés"
+    en: "Shared files"

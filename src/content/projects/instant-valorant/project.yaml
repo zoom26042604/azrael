@@ -1,0 +1,13 @@
+layer: b2
+start: "2026-03"
+featured: true
+team: duo
+figure: pad
+tone: ember
+stack:
+  - "PHP 8.2"
+  - "PostgreSQL"
+  - "nginx"
+  - "Docker"
+code:
+  - https://github.com/zoom26042604/instant-valorant

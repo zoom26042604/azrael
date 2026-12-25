@@ -1,0 +1,30 @@
+layer: b2
+start: "2025-09"
+ongoing: true
+featured: true
+team: team
+figure: castle
+tone: ember
+stack:
+  - "Angular"
+  - "TypeScript"
+  - "nginx"
+  - "Docker"
+  - "Spring Boot"
+  - "PostgreSQL"
+code:
+  - https://github.com/AsteriaJDR/asteria-front
+  - https://github.com/AsteriaJDR/asteria-infra
+path:
+  - figure: dice
+    fr: "Joueurs"
+    en: "Players"
+  - figure: angular
+    fr: "Site Angular"
+    en: "Angular site"
+  - figure: coffee
+    fr: "API Spring Boot"
+    en: "Spring Boot API"
+  - figure: disks
+    fr: "PostgreSQL"
+    en: "PostgreSQL"

@@ -1,0 +1,11 @@
+layer: b3
+start: "2026-12"
+ongoing: true
+team: solo
+figure: lighthouse
+tone: celadon
+cat: sit
+stack:
+  - "Godot 4"
+  - "GDScript"
+  - "Blender"

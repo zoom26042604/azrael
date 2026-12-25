@@ -1,0 +1,11 @@
+layer: b2
+start: "2026-01"
+team: solo
+figure: clipboard
+tone: ivory
+stack:
+  - "Typst"
+  - "Next.js"
+code:
+  - https://github.com/zoom26042604/cv
+site: https://cv.nathan-ferre.fr

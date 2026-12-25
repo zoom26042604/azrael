@@ -1,0 +1,10 @@
+layer: b3
+start: "2026-12"
+team: solo
+figure: toolbox
+tone: lamp
+stack:
+  - "Bash"
+  - "Python"
+  - "systemd"
+  - "Arch Linux"

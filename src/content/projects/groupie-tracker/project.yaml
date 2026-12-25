@@ -1,0 +1,9 @@
+layer: b1
+start: "2025-02"
+featured: true
+team: duo
+figure: vinyl
+tone: ember
+stack:
+  - "Go"
+  - "HTML et CSS"

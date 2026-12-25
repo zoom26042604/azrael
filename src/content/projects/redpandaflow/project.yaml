@@ -1,0 +1,32 @@
+layer: b2
+start: "2026-04"
+featured: true
+team: duo
+figure: panda
+tone: ember
+stack:
+  - ".NET 10"
+  - "ASP.NET Core"
+  - "SignalR"
+  - "PostgreSQL"
+  - "React 19"
+  - "TypeScript"
+  - "Docker"
+  - "GitHub Actions"
+code:
+  - https://github.com/RedPandaFlow/redpandaflow-backend
+  - https://github.com/RedPandaFlow/redpandaflow-frontend
+  - https://github.com/RedPandaFlow/redpandaflow-infra
+path:
+  - figure: browser
+    fr: "Site React"
+    en: "React site"
+  - figure: bolt
+    fr: "Temps réel, SignalR"
+    en: "Real time, SignalR"
+  - figure: sharp
+    fr: "API .NET"
+    en: ".NET API"
+  - figure: disks
+    fr: "PostgreSQL"
+    en: "PostgreSQL"

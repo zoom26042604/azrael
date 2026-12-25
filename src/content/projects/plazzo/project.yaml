@@ -1,0 +1,29 @@
+layer: b2
+start: "2026-03"
+end: "2026-06"
+featured: true
+team: duo
+figure: city
+tone: lamp
+stack:
+  - "pfSense"
+  - "IPsec"
+  - "Windows Server"
+  - "Active Directory"
+  - "ASP.NET Core"
+  - "React"
+  - "PostgreSQL"
+  - "Python"
+path:
+  - figure: house
+    fr: "Agence"
+    en: "Branch office"
+  - figure: tunnel
+    fr: "Tunnel chiffré"
+    en: "Encrypted tunnel"
+  - figure: wall
+    fr: "Pare-feu du siège"
+    en: "Head office firewall"
+  - figure: city
+    fr: "Siège de Toulouse"
+    en: "Toulouse head office"

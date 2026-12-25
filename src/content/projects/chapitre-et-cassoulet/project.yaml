@@ -1,0 +1,9 @@
+layer: b1
+start: "2025-03"
+team: solo
+figure: book
+tone: ember
+stack:
+  - "Java"
+code:
+  - https://github.com/zoom26042604/Chapitre-et-Cassoulet

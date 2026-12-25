@@ -1,0 +1,12 @@
+layer: b3
+start: "2026-12"
+team: solo
+figure: books
+tone: lamp
+cat: sleep
+stack:
+  - "Python"
+  - "JavaScript"
+  - "WebGL"
+  - "Obsidian"
+  - "K3s"
