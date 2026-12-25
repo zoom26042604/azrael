@@ -11,5 +11,27 @@ stack:
 code:
   - https://github.com/zoom26042604/game-2048
 site: https://2048.zoom2604.dev
+schemes:
+  - title: { fr: "Une seule règle pour quatre directions", en: "One rule for four directions" }
+    nodes:
+      - { id: a, figure: tiles2048, tone: lamp, x: 0, y: 0, fr: "Vers le haut", en: "Upwards" }
+      - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "On tourne|le plateau", en: "The board|is turned" }
+      - { id: c, figure: signpost, tone: celadon, x: 2.2, y: 0, fr: "On pousse|à gauche", en: "Tiles go|left" }
+      - { id: d, figure: tiles2048, tone: ember, x: 3.3, y: 0, fr: "On le remet|droit", en: "It is turned|back" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Du score au classement", en: "From the score to the leaderboard" }
+    nodes:
+      - { id: a, figure: phone, tone: ember, x: 0, y: 0, fr: "Une partie|finie", en: "A finished|game" }
+      - { id: b, figure: disks, tone: lamp, x: 1.2, y: 0, fr: "Le score|est gardé", en: "The score|is kept" }
+      - { id: c, figure: cup, tone: celadon, x: 2.4, y: 0, fr: "Le meilleur|de chacun", en: "Everyone’s|best" }
+      - { id: d, figure: monitor, tone: ember, x: 3.6, y: 0, fr: "Le classement|se met à jour", en: "The leaderboard|refreshes" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 3
 shots:
   - { src: ./partie.png, fr: "Une partie en cours", en: "A game in progress" }

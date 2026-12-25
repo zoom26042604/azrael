@@ -6,16 +6,22 @@ role: "Personal project."
 
 ## The idea
 
-The first version dates from December 2025. This one started from scratch a year later, around one idea: you see the surface, but what lies beneath is what interests me. The further down you go, the further back in time, until you reach the server that runs the page.
+The first version dates from December 2025. This one started from scratch a year later, around one idea: people see the surface, but what is underneath interests me. The further down you go, the further back in time, down to the server that runs the page.
 
-## Drawings written as code
+The project is called Azrael, like my cat. He is the black cat walking around here.
 
-There are hardly any images. Rooms, icons, diagrams and the landscape are drawn in SVG, with the same colours and the same scissor-cut edge. The season follows the date, and you can change it at the top of the page.
+## A cat that walks like a cat
 
-Luigi really wanders: he looks for a free ledge, checks that he is not hiding any text, then jumps. There are also ten nods to find.
+A first version drawn by hand moved badly. This one has a skeleton: hips, chest, head, four jointed legs and a tail. The walk is set from photographs by Eadweard Muybridge, who broke down a cat’s movement in 1887. The rest, the leap, the washing or the nap, goes from one pose to another.
+
+Before jumping, he looks for a free ledge and checks that he hides no text.
+
+## The real sky
+
+The sun rises and sets here as it does in Toulouse. At night, the moon shows its phase of the day. Everything is computed in the page, without asking an outside service. I checked it against eclipse dates, when the phase is known in advance. The season follows the calendar, and both can be changed at the top of the page.
 
 ## Light by choice
 
-Pages are prepared in advance and served as they are. There is no database and no audience tracking. Only the postcard needs a small separate service, which sends me the message and keeps nothing.
+There is almost no image: rooms, icons, diagrams and landscape are drawn in code. Pages are prepared in advance, with no database and no audience tracking. Only the postcard needs a small service, which sends me the message and keeps nothing.
 
-Each project is a folder of three small files. To add one, I write those files, and the room digs itself at the right depth.
+Each project is three small files. I write them, and the room is dug at the right depth.

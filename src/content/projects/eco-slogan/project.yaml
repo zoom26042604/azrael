@@ -6,5 +6,16 @@ tone: celadon
 stack:
   - "React"
   - "TypeScript"
+schemes:
+  - title: { fr: "Une minute de tri", en: "One minute of sorting" }
+    nodes:
+      - { id: a, figure: leaf, tone: celadon, x: 0, y: 0, fr: "Un aliment|apparaît", en: "A food|appears" }
+      - { id: b, figure: signpost, tone: lamp, x: 1.1, y: 0, fr: "Sauver|ou jeter ?", en: "Save it|or bin it?" }
+      - { id: c, figure: clipboard, tone: ember, x: 2.2, y: 0, fr: "La réponse,|et pourquoi", en: "The answer,|and why" }
+      - { id: d, figure: chart, tone: celadon, x: 3.3, y: 0, fr: "Un fait|sur le gaspillage", en: "A fact|about waste" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
 shots:
   - { src: ./accueil.png, fr: "L’écran de départ", en: "The start screen" }

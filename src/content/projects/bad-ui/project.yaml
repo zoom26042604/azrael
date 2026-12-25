@@ -7,6 +7,15 @@ tone: lamp
 stack:
   - "HTML et CSS"
   - "JavaScript"
+schemes:
+  - title: { fr: "Attraper un bouton", en: "Catching a button" }
+    nodes:
+      - { id: a, figure: signpost, tone: lamp, x: 0, y: 0, fr: "On vise|le bouton", en: "You aim at|the button" }
+      - { id: b, figure: bolt, tone: ember, x: 1.1, y: 0, fr: "Il s’enfuit", en: "It runs away" }
+      - { id: c, figure: bricks, tone: celadon, x: 2.2, y: 0, fr: "Cinquante faux|prennent sa place", en: "Fifty fakes|take its place" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
 shots:
   - { src: ./accueil.png, fr: "La page d’accueil", en: "The home page" }
   - { src: ./contact.png, fr: "Le formulaire de contact", en: "The contact form" }

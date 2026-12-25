@@ -4,6 +4,16 @@ summary: "My oldest school project: a game in C++."
 role: "I made 51 commits out of 78."
 ---
 
-A character, enemies, pictures on screen, and a lot of things learned at once.
+## The game
 
-I had copied the entire graphics library into the repository, more than a thousand files. Today I would declare a dependency.
+My oldest school project: a game in C++, with a real window and pictures. You choose a warrior, a mage or a paladin. In the village, you rest at the inn and buy a weapon, a shield or a potion. Then you go down the mine.
+
+The number of enemies was meant to follow the Fibonacci sequence. In fact, one misplaced line doubles it each time: one, two, four, eight. So the game is harder than planned. The mage dodges one blow in five.
+
+## One screen at a time
+
+Menu, village, shop, fight, pause: each screen is a state of the game, with its pictures and keys. Only one is active, and it says which comes next. Without that, everything ends up in one huge chain of conditions.
+
+## The mistake not to repeat
+
+I had copied the whole graphics library into the repository, more than a thousand files. The project gets heavy and our own code disappears in it. Today I would declare a dependency.

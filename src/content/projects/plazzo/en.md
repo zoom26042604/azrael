@@ -1,19 +1,25 @@
 ---
 title: "Plazzo"
 summary: "A fictional estate agency: the network of its thirteen sites, and its web application."
-role: "A team of two, final project of the second year."
+role: "As a pair, end-of-Bachelor 2 project. I was mostly on infrastructure, my partner on the code."
 ---
 
 ## Thirteen sites, one network
 
-The head office is in Toulouse, with twelve branches attached to it. A branch has about five workstations, the head office around thirty. Each branch is designed with an encrypted tunnel to the head office, so people work as if they shared a building. In the lab, we built the head office and one branch, and checked that the tunnel holds.
+Plazzo is an estate agency invented for the project. Head office is in Toulouse, with about thirty workstations, and twelve branches of five are attached to it. Each is planned with an encrypted tunnel to head office, to work as if everyone were in the same building.
+
+In the mock-up, we built head office and one branch, each with its pfSense firewall, and checked that the tunnel holds. The eleven others are set up the same way with their own addresses: the plan is written.
 
 ## Who may see what
 
-There are five departments, and a table says what each can read, change or never see. That table was written before touching any server. Rights follow a simple rule: give the minimum, and add more when the need is real.
+There are five departments, and a table says for each what it can read, change or not see. It was written before touching any server: arguing over a table costs less than redoing a share. Anything not allowed is refused.
 
-The web server, visible from outside, is isolated from the internal network. The database stays inside.
+The public site is isolated in a zone of its own. The database stays inside, and a single path is open between the two.
+
+## Planning for failure
+
+The plan sets two numbers: lose one day of work at most, and be back in under four hours. Everything else follows, the nightly copy, the full copy on Sunday, the copy outside the building. What I show here is the plan, not a backup in service.
 
 ## And the application
 
-The same project includes the agency’s own tool: an API for properties, offers and mandates, a site with a map, and data analysis in Python. Doing both sides helps you understand what developers ask of a network, and the other way round.
+My partner wrote the agency’s tool: an API for homes, offers and mandates, a site with a map, and Python analysis of prices and most viewed listings. Having both sides in one project helps you see what developers ask of the network, and the other way round.

@@ -4,8 +4,12 @@ summary: "Remember who is who in a novel, without spoiling what comes next."
 role: "A team of two. I made 28 commits out of 34."
 ---
 
-You pick up a long novel after three months and no longer know who is who. Searching online means spoiling the ending. The idea: you give the last chapter you read, and the application only shows the characters and events you have already met.
+## The idea
 
-I set up the accounts, and a Docker environment that is the same for everyone. Forms are checked twice with the same rule, in the browser and then on the server.
+You pick up a big novel after three months and no longer know who is who. Searching online means having the ending spoiled. The idea: you give the last chapter you read, and the application only shows characters and events you have already met.
 
-The project stopped before it was finished.
+## What exists
+
+The project stopped before it was finished, and that filter stayed an idea. What exists is the base: accounts, roles, a profile, an administration area and pages closed to those not allowed. I also set up a Docker environment identical for everyone.
+
+Forms are checked twice with the same rule, written once. In the browser, to help the person. On the server, because what comes from the browser cannot be trusted.

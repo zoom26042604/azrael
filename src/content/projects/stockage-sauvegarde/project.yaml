@@ -11,13 +11,46 @@ stack:
   - "Veeam"
   - "Windows Server Backup"
 schemes:
+  - title: { fr: "Deux disques peuvent tomber", en: "Two disks can fail" }
+    nodes:
+      - { id: a, figure: folders, tone: lamp, x: 0, y: 0.5, fr: "Les données", en: "The data" }
+      - { id: b, figure: disks, tone: celadon, x: 1.3, y: 0.5, fr: "Réparties sur|le NAS, en RAID 6", en: "Spread over|the NAS, in RAID 6" }
+      - { id: c, figure: disks, tone: ember, x: 2.6, y: 0, fr: "Deux disques|en panne", en: "Two disks|fail" }
+      - { id: d, figure: folders, tone: celadon, x: 2.6, y: 1, fr: "Les données|restent là", en: "The data|is still there" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: b, to: d, step: 3 }
+  - title: { fr: "Un disque qui voyage par le réseau", en: "A disk that travels over the network" }
+    nodes:
+      - { id: a, figure: disks, tone: celadon, x: 0, y: 0, fr: "Le NAS|prête un disque", en: "The NAS|lends a disk" }
+      - { id: b, figure: lock, tone: lamp, x: 1.2, y: 0, fr: "Avec un secret|partagé", en: "With a shared|secret" }
+      - { id: c, figure: rack, tone: ember, x: 2.4, y: 0, fr: "Windows croit|l’avoir chez lui", en: "Windows thinks|it is its own" }
+      - { id: d, figure: safe, tone: lamp, x: 3.6, y: 0, fr: "Les sauvegardes|vont dessus", en: "Backups|go there" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 2
   - title: { fr: "Une sauvegarde ne vaut que si on l’a restaurée", en: "A backup only counts once it has been restored" }
     nodes:
-      - { id: a, figure: disks, tone: celadon, x: 0, y: 0, fr: "NAS Synology,|en RAID", en: "Synology NAS,|in RAID" }
-      - { id: b, figure: rack, tone: ember, x: 1.1, y: 0, fr: "Serveur Windows", en: "Windows server" }
-      - { id: c, figure: safe, tone: lamp, x: 2.2, y: 0, fr: "Sauvegarde", en: "Backup" }
-      - { id: d, figure: clipboard, tone: celadon, x: 3.3, y: 0, fr: "Restauration|vérifiée", en: "Verified|restore" }
+      - { id: a, figure: rack, tone: ember, x: 0, y: 0, fr: "Serveur|en service", en: "Server|running" }
+      - { id: b, figure: safe, tone: lamp, x: 1.1, y: 0, fr: "Sauvegardé|en 20 minutes", en: "Backed up|in 20 minutes" }
+      - { id: c, figure: bolt, tone: ember, x: 2.2, y: 0, fr: "Machine neuve,|vide", en: "New machine,|empty" }
+      - { id: d, figure: clipboard, tone: celadon, x: 3.3, y: 0, fr: "Remis en route|en 5 minutes", en: "Running again|in 5 minutes" }
     links:
-      - { from: a, to: b, step: 1, fr: "iSCSI", en: "iSCSI" }
-      - { from: b, to: c, step: 2, fr: "Veeam", en: "Veeam" }
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
+    after: 3
+  - title: { fr: "Ranger par seaux", en: "Storing in buckets" }
+    nodes:
+      - { id: a, figure: phone, tone: ember, x: 0, y: 0, fr: "Un client", en: "A client" }
+      - { id: b, figure: key, tone: lamp, x: 1.1, y: 0, fr: "Une clé|et un secret", en: "A key|and a secret" }
+      - { id: c, figure: castle, tone: celadon, x: 2.2, y: 0, fr: "SeaweedFS,|dans Docker", en: "SeaweedFS,|in Docker" }
+      - { id: d, figure: folders, tone: lamp, x: 3.3, y: 0, fr: "Des fichiers|dans un seau", en: "Files|in a bucket" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 4

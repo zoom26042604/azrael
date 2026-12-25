@@ -6,12 +6,22 @@ role: "Personal project. Every commit is mine."
 
 ## The problem
 
-In Path of Exile 2, a character has hundreds of settings, and an item found on the ground can change everything. Exulux keeps your characters, tells you what to take next and compares the item you just found with the one you wear.
+In Path of Exile 2, a character has hundreds of settings, and an item found on the ground can change everything. You still have to know it. Exulux keeps my characters, says what to take next during the campaign, and compares the item I just found with the one I wear. You copy it from the game, or give a screenshot the app can read.
 
-## Not rewriting what exists
+## Not rewriting what already exists
 
-The game’s formulas are very complex, and an open reference already exists: Path of Building. Instead of rewriting everything in Python, I run its real engine inside the application. The numbers on screen are therefore its own.
+The game’s formulas are very complex, and a free reference already exists: Path of Building, written in Lua. Rewriting it all in Python would have given numbers that were almost right, so wrong. I run its real engine inside the app instead, without its interface. The damage and resistance on screen are its own.
 
-## Built to last
+The screen is a web page, served by the program itself and shown in a Windows window. That server only listens to the computer it runs on.
 
-The data of each game season is kept apart from the code: a game update changes data files, not the logic. The application has an installer and updates itself. A new version is only published if the automatic checks pass, with a fingerprint to verify the downloaded file.
+## Keeping up with a moving game
+
+Each season of the game has its own folder: dates, rewards, item names. When a patch comes out, I change those files, not the logic. A command then recomputes reference characters and says what is broken, what changed and what is intact.
+
+The game log can also be read, to follow level and area. It is off by default, and chat lines are ignored. Nothing leaves the PC.
+
+## Shipping for real
+
+Exulux is made to be installed by people other than me. The installer does not need administrator rights. An update only downloads the files that changed, and each one is compared with a fingerprint. If the new version does not start, the previous one comes back by itself.
+
+The installer went from 140 to 39 MB by shipping pictures already made, and the first start is faster.

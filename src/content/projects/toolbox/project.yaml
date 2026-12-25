@@ -11,9 +11,33 @@ stack:
 schemes:
   - title: { fr: "Avant de déplacer un fichier", en: "Before moving a file" }
     nodes:
-      - { id: a, figure: clipboard, tone: celadon, x: 0, y: 0, fr: "La commande montre|ce qu’elle ferait", en: "The command shows|what it would do" }
-      - { id: b, figure: terminal, tone: ember, x: 1, y: 0, fr: "Elle agit si|on le demande", en: "It acts|when asked" }
-      - { id: c, figure: safe, tone: lamp, x: 2, y: 0, fr: "On peut|annuler", en: "It can be|undone" }
+      - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Un plan,|ligne par ligne", en: "A plan,|line by line" }
+      - { id: b, figure: clipboard, tone: celadon, x: 1.1, y: 0, fr: "La commande montre|ce qu’elle ferait", en: "The command shows|what it would do" }
+      - { id: c, figure: terminal, tone: ember, x: 2.2, y: 0, fr: "Elle agit si|on le demande", en: "It acts|when asked" }
+      - { id: d, figure: safe, tone: lamp, x: 3.3, y: 0, fr: "On peut|annuler", en: "It can be|undone" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Le travail pas encore envoyé", en: "Work not sent yet" }
+    nodes:
+      - { id: a, figure: folders, tone: lamp, x: 0, y: 0, fr: "Tous mes|dépôts", en: "All my|repositories" }
+      - { id: b, figure: robot, tone: celadon, x: 1.2, y: 0, fr: "Ce qui n’existe|que sur ce PC", en: "What only exists|on this PC" }
+      - { id: c, figure: safe, tone: ember, x: 2.4, y: 0, fr: "Un paquet dans|un dépôt privé", en: "A bundle in a|private repository" }
+      - { id: d, figure: folders, tone: celadon, x: 1.2, y: 1, fr: "Les dépôts|ne bougent pas", en: "The repositories|are untouched" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: a, to: d, step: 3, bend: down }
+    after: 3
+  - title: { fr: "Chaque dimanche soir", en: "Every Sunday evening" }
+    nodes:
+      - { id: a, figure: leaf, tone: lamp, x: 0, y: 0, fr: "L’horloge|du système", en: "The system’s|clock" }
+      - { id: b, figure: clipboard, tone: celadon, x: 1.1, y: 0, fr: "Inventaire|des dépôts", en: "List of|repositories" }
+      - { id: c, figure: safe, tone: ember, x: 2.2, y: 0, fr: "Sauvegarde", en: "Backup" }
+      - { id: d, figure: folders, tone: lamp, x: 3.3, y: 0, fr: "Téléchargements|rangés", en: "Downloads|tidied" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 4

@@ -15,7 +15,7 @@ const seconds = (step: number) => step * 1.5;
   {views.map(([name, { width, height, zones, links, nodes, steps }]) => {
     const total = seconds(steps) + 1;
     return (
-      <svg class={name} viewBox={`0 0 ${width} ${height}`} width={Math.round(width * 1.12)} height={Math.round(height * 1.12)} role={name === "across" ? "img" : undefined} aria-hidden={name === "down" ? "true" : undefined} aria-label={name === "across" ? nodes.map(({ lines }) => lines.join(" ")).join(", ") : undefined}>
+      <svg class:list={[name, width < 300 && "slim"]} viewBox={`0 0 ${width} ${height}`} width={Math.round(width * 1.12)} height={Math.round(height * 1.12)} role={name === "across" ? "img" : undefined} aria-hidden={name === "down" ? "true" : undefined} aria-label={name === "across" ? nodes.map(({ lines }) => lines.join(" ")).join(", ") : undefined}>
         <path class="rim" d={cave(`${seed}-rim-${name}`, width, height, 5)} />
         <path class="wall" d={cave(`${seed}-${name}`, width, height, 14)} />
         {zones.map(({ x, y, w, h, label }) => <g class="zone"><path d={`M${x} ${y + 3}L${x + w - 4} ${y}L${x + w} ${y + h - 4}L${x + 5} ${y + h}Z`} /><text x={x + 18} y={y + 31}>{label}</text></g>)}

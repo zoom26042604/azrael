@@ -4,6 +4,20 @@ summary: "The commands I wrote to look after my Linux PC."
 role: "Personal project."
 ---
 
-Creating a project in the right place, checking the state of all my repositories, saving work that has not been sent yet, tidying downloads: after repeating these so often, I turned them into commands. Some of them run on their own every Sunday evening.
+## Gestures repeated too often
 
-Moving files with a script is scary, and it should be. So these commands first show what they would do. You have to ask them to act, and a move can be undone.
+Creating a project in the right place with the right files, seeing where all my repositories stand, saving work not sent yet, tidying downloads: after repeating these gestures, I turned them into commands. They are written in Bash and Python, and kept in a repository with their install script.
+
+## Moving without fear
+
+A script that moves files is scary, and rightly so. So I write a plan, one line per move. The command shows what it would do and stops there. You have to ask it to act. It refuses if the destination already exists or if a program is working in the folder. Every action goes into a log, which can be played backwards.
+
+Deleting does not really exist either: the file goes to a dated bin.
+
+## What only exists on this PC
+
+Code not sent yet, a change in progress, an attempt put aside: if the disk fails, it is lost. One command goes through my repositories, finds only what exists nowhere else, and saves it in a private repository. Working files are never changed, and secrets are left out.
+
+## Without thinking about it
+
+Every Sunday evening, the system runs the inventory, the backup and the tidying by itself. A backup that depends on my memory would end up not being done.

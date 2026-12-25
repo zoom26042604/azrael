@@ -1,6 +1,6 @@
 start: "2026-03"
 status: done
-team: solo
+team: team
 figure: chart
 tone: lamp
 stack:
@@ -10,17 +10,26 @@ stack:
 code:
   - https://github.com/zoom26042604/PokeTeammates
 schemes:
-  - title: { fr: "Six carnets à la suite", en: "Six notebooks in a row" }
+  - title: { fr: "Des données à l’équipe", en: "From data to a team" }
     nodes:
-      - { id: a, figure: clipboard, tone: celadon, x: 0, y: 0, fr: "Nettoyage", en: "Cleaning" }
-      - { id: b, figure: chart, tone: lamp, x: 1, y: 0, fr: "Statistiques", en: "Statistics" }
-      - { id: c, figure: leaf, tone: celadon, x: 2, y: 0, fr: "Types", en: "Types" }
-      - { id: d, figure: sword, tone: ember, x: 3, y: 0, fr: "Combats", en: "Fights" }
-      - { id: e, figure: bolt, tone: lamp, x: 4, y: 0, fr: "Efficacité", en: "Efficiency" }
-      - { id: f, figure: cup, tone: ember, x: 5, y: 0, fr: "L’équipe", en: "The team" }
+      - { id: a, figure: folders, tone: lamp, x: 0, y: 0, fr: "Mille Pokémon,|en vrac", en: "A thousand Pokémon,|in bulk" }
+      - { id: b, figure: gears, tone: ember, x: 1, y: 0, fr: "Nettoyer", en: "Clean" }
+      - { id: c, figure: chart, tone: celadon, x: 2, y: 0, fr: "Comparer|types et forces", en: "Compare types|and strengths" }
+      - { id: d, figure: clipboard, tone: lamp, x: 3, y: 0, fr: "Donner|une note", en: "Give|a score" }
+      - { id: e, figure: cup, tone: ember, x: 4, y: 0, fr: "Une équipe|de six", en: "A team|of six" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
       - { from: d, to: e, step: 4 }
-      - { from: e, to: f, step: 5 }
+  - title: { fr: "Choisir le suivant", en: "Choosing the next one" }
+    nodes:
+      - { id: a, figure: badge, tone: lamp, x: 0, y: 0, fr: "L’équipe|actuelle", en: "The current|team" }
+      - { id: b, figure: shield, tone: ember, x: 1.1, y: 0, fr: "Où est-elle|faible ?", en: "Where is it|weak?" }
+      - { id: c, figure: chart, tone: celadon, x: 2.2, y: 0, fr: "Qui comble|le trou ?", en: "Who fills|the gap?" }
+      - { id: d, figure: cup, tone: lamp, x: 3.3, y: 0, fr: "On l’ajoute", en: "They join" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 3

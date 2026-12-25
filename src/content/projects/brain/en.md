@@ -4,8 +4,22 @@ summary: "My notes, linked together, and a page to wander through them."
 role: "Personal project."
 ---
 
-I write my courses, decisions and procedures in plain text files, linked to one another. This page shows them as a sky: one star per note, one thread per link. You can see at once which subjects touch, and which ones I have left aside.
+## A sky of notes
 
-You can ask it a question. It does not write anything: it copies the passage that answers best, with its source, and says so when it does not know. I would rather have a page that stays silent than one that makes things up.
+I write my lessons, decisions and procedures in plain text files, linked together. After a few months, a list of files shows nothing any more. This page displays them as a sky: one star per note, one thread per link. You see at once which subjects touch, and which ones I left aside.
 
-The files can be read without it. If the page disappears one day, I still have all my notes.
+The scene is drawn directly by the graphics card, with no library. When a device cannot do it, a wall of posters takes its place.
+
+## An answer, or nothing
+
+You can ask it a question. There is no artificial intelligence behind it: the page looks for the passage of my notes that answers best and copies it out, with its source. When it does not find one, it says so. I prefer a page that stays quiet to a page that makes things up. A question starting with "and" or "otherwise" completes the previous one, as in a conversation.
+
+## Putting a note on stage
+
+Notes stay plain text. The page recognises their shape: a table becomes end credits or a row of posters, a checklist brings forward what is left to do, a diagram written in a few lines becomes a drawing. A "Test me" part asks its questions one by one.
+
+## Files first
+
+So I write without thinking about display, and nothing in my files depends on this page. If it goes away one day, I still have all my notes.
+
+Automatic tests check it, from search to rendering. One of them even compares two copies of the search engine, so that they never drift apart.

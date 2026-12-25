@@ -12,7 +12,7 @@ stack:
 code:
   - https://github.com/zoom26042604/azrael
 schemes:
-  - title: { fr: "Comment Luigi choisit où sauter", en: "How Luigi picks where to jump" }
+  - title: { fr: "Comment Azrael choisit où sauter", en: "How Azrael picks where to jump" }
     nodes:
       - { id: a, figure: signpost, tone: lamp, x: 0, y: 0, fr: "Vous descendez|la page", en: "You scroll|down the page" }
       - { id: b, figure: monitor, tone: celadon, x: 1.1, y: 0, fr: "Il cherche|un rebord", en: "He looks for|a ledge" }
@@ -22,3 +22,38 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
+  - title: { fr: "D’une photo de 1887 à un chat", en: "From an 1887 photo to a cat" }
+    nodes:
+      - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Des photos|d’un chat qui marche", en: "Photos of|a walking cat" }
+      - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "Un squelette,|des articulations", en: "A skeleton,|with joints" }
+      - { id: c, figure: signpost, tone: celadon, x: 2.2, y: 0, fr: "Des poses,|et le passage entre elles", en: "Poses, and the|way between them" }
+      - { id: d, figure: terminal, tone: lamp, x: 3.3, y: 0, fr: "Un dessin|à chaque image", en: "One drawing|per frame" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+    after: 2
+  - title: { fr: "Le ciel d’ici", en: "The sky from here" }
+    nodes:
+      - { id: a, figure: clipboard, tone: lamp, x: 0, y: 0, fr: "La date|et l’heure", en: "The date|and time" }
+      - { id: b, figure: gears, tone: ember, x: 1.2, y: 0, fr: "Un calcul,|sans service extérieur", en: "A calculation,|no outside service" }
+      - { id: c, figure: lighthouse, tone: lamp, x: 2.4, y: 0, fr: "Le jour,|un soleil", en: "By day,|a sun" }
+      - { id: d, figure: bubbles, tone: celadon, x: 2.4, y: 1, fr: "La nuit, la lune|du moment", en: "By night, the|current moon" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: b, to: d, step: 3 }
+    after: 3
+  - title: { fr: "Un projet, trois petits fichiers", en: "One project, three small files" }
+    nodes:
+      - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Les faits", en: "The facts" }
+      - { id: b, figure: sheet, tone: ember, x: 0, y: 1, fr: "Le texte|en français", en: "The French|text" }
+      - { id: c, figure: sheet, tone: celadon, x: 0, y: 2, fr: "Le texte|en anglais", en: "The English|text" }
+      - { id: d, figure: gears, tone: lamp, x: 1.3, y: 1, fr: "La fabrique", en: "The build" }
+      - { id: e, figure: browser, tone: celadon, x: 2.6, y: 1, fr: "Une salle se creuse,|à la bonne année", en: "A room is dug,|at the right year" }
+    links:
+      - { from: a, to: d, step: 1 }
+      - { from: b, to: d, step: 1 }
+      - { from: c, to: d, step: 1 }
+      - { from: d, to: e, step: 2 }
+    after: 4

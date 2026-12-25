@@ -5,3 +5,24 @@ figure: palm
 tone: celadon
 stack:
   - "Python"
+schemes:
+  - title: { fr: "Une journée sur l’île", en: "One day on the island" }
+    nodes:
+      - { id: a, figure: clipboard, tone: lamp, x: 0, y: 0, fr: "On choisit|une action", en: "You choose|an action" }
+      - { id: b, figure: chart, tone: ember, x: 1.1, y: 0, fr: "Les jauges|bougent", en: "The gauges|move" }
+      - { id: c, figure: dice, tone: celadon, x: 2.2, y: 0, fr: "Un événement,|peut-être", en: "An event,|perhaps" }
+      - { id: d, figure: palm, tone: lamp, x: 3.3, y: 0, fr: "Un jour|de plus", en: "One more|day" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Chaque geste a un prix", en: "Every gesture has a price" }
+    nodes:
+      - { id: a, figure: palm, tone: celadon, x: 0, y: 0, fr: "Pêcher", en: "Fishing" }
+      - { id: b, figure: leaf, tone: ember, x: 1.3, y: 0, fr: "Moins faim,|plus fatigué", en: "Less hungry,|more tired" }
+      - { id: c, figure: bubbles, tone: lamp, x: 0, y: 1, fr: "Dormir", en: "Sleeping" }
+      - { id: d, figure: leaf, tone: celadon, x: 1.3, y: 1, fr: "Reposé, mais|faim et soif", en: "Rested, but|hungry and thirsty" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: c, to: d, step: 2 }
+    after: 2

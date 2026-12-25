@@ -4,8 +4,20 @@ summary: "A mobile app to find a cocktail and play while you wait."
 role: "A team of two. I made 56 commits out of 75."
 ---
 
-You look for a recipe, keep your favourites and pick one of four mini-games. The cocktails come from a public online database.
+## The app
 
-Each feature is split in three: where the data comes from, what the application does with it, what you see. A network failure therefore reaches the screen as a clear message, never as a raw error.
+You look for a recipe by name, ingredient or category, open its page and keep favourites. When inspiration is missing, the app picks one at random. Recipes come from a public online database, TheCocktailDB.
 
-The Android application is built automatically, in several lighter versions depending on the type of phone. The keys it needs are added during the build and are not in the code.
+You can create an account with an address or with Google, then link the two.
+
+## Four games while you wait
+
+The first shows a cocktail and asks its name. Another does the same with spirits. The third asks you to drag the right ingredients into the glass. The last one works your memory, with a name that says the rest: "Is Your Memory Wasted". All four use the same recipes as the search.
+
+## Three floors per feature
+
+Every feature is split in three: where the data comes from, what the app does with it, what you see. The screen does not know whether a recipe comes from the Internet or the phone. A network failure is translated on the way, and becomes a clear message instead of a raw error. Favourites are kept on the device.
+
+## Shipping without my PC
+
+When a new version is tagged, a robot builds the Android app and publishes it, with a lighter file for each type of phone. The Firebase keys and the signature are added at that moment. They are never in the code.

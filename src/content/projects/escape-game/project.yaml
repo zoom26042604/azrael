@@ -6,3 +6,27 @@ tone: lamp
 stack:
   - "JavaScript"
   - "Express"
+schemes:
+  - title: { fr: "Cinq portes, dix minutes", en: "Five doors, ten minutes" }
+    nodes:
+      - { id: a, figure: house, tone: ember, x: 0, y: 0, fr: "Entrer dans|la maison", en: "Get into|the house" }
+      - { id: b, figure: lock, tone: lamp, x: 1, y: 0, fr: "Ouvrir le PC", en: "Unlock the PC" }
+      - { id: c, figure: monitor, tone: celadon, x: 2, y: 0, fr: "Fouiller|l’ordinateur", en: "Search the|computer" }
+      - { id: d, figure: rack, tone: ember, x: 3, y: 0, fr: "Atteindre|le serveur", en: "Reach the|server" }
+      - { id: e, figure: signpost, tone: lamp, x: 4, y: 0, fr: "Ressortir", en: "Get out" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+      - { from: d, to: e, step: 4 }
+  - title: { fr: "Une pièce, un dessinateur", en: "One room, one artist" }
+    nodes:
+      - { id: a, figure: gears, tone: lamp, x: 0, y: 1, fr: "Le jeu", en: "The game" }
+      - { id: b, figure: house, tone: ember, x: 1.3, y: 0, fr: "Le dehors", en: "Outside" }
+      - { id: c, figure: castle, tone: celadon, x: 1.3, y: 1, fr: "Une pièce", en: "A room" }
+      - { id: d, figure: monitor, tone: lamp, x: 1.3, y: 2, fr: "Le faux|bureau", en: "The fake|desktop" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: a, to: c, step: 2 }
+      - { from: a, to: d, step: 3 }
+    after: 2

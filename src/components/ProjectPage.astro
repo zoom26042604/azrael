@@ -17,8 +17,7 @@ const t = dictionary[lang];
 const other: Lang = lang === "fr" ? "en" : "fr";
 const parts = (story.rendered?.html ?? "").split(/(?=<h2)/).filter((part) => part.trim());
 const [first, ...rest] = data.schemes ?? [];
-const others = parts.length > 1 ? rest : [];
-const after = parts.length > 1 ? rest.slice(parts.length) : rest;
+const settled = rest.map((scheme, i) => ({ scheme, part: Math.min(scheme.after ?? i + 1, parts.length) - 1 }));
 const repository = (url: string) => url.split("/").at(-1);
 ---
 <Base lang={lang} title={story.data.title} description={story.data.summary} paths={{ fr: projectPath("fr", slug), en: projectPath("en", slug) }} body={`project ${data.company ? "office" : soil}${story.data.lead ? " long" : ""}`}>
@@ -48,10 +47,9 @@ const repository = (url: string) => url.split("/").at(-1);
             </div>
           </aside>
           <div class="story">
-            {parts.map((part, i) => <Fragment><section class="prose" set:html={part} />{others[i] && <Scheme lang={lang} scheme={others[i]} seed={`${slug}-${i}`} />}</Fragment>)}
+            {parts.map((part, i) => <Fragment><section class="prose" set:html={part} />{settled.map(({ scheme, part: place }, n) => place === i && <Scheme lang={lang} scheme={scheme} seed={`${slug}-${n}`} />)}</Fragment>)}
           </div>
         </div>
-        {after.map((scheme, i) => <Scheme lang={lang} scheme={scheme} seed={`${slug}-end-${i}`} />)}
       </div>
       <nav class="next">
         {above && <a class="go-up" href={projectPath(lang, above.slug)}><span>{t.above}</span><b>{above.story.data.title}</b></a>}

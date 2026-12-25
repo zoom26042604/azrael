@@ -12,11 +12,13 @@ code:
 schemes:
   - title: { fr: "Une commande, une classe", en: "One command, one class" }
     nodes:
-      - { id: a, figure: bubbles, tone: celadon, x: 0, y: 0.5, fr: "Un message", en: "A message" }
-      - { id: b, figure: robot, tone: ember, x: 1.2, y: 0.5, fr: "L’aiguilleur", en: "The dispatcher" }
-      - { id: c, figure: dice, tone: lamp, x: 2.6, y: 0, fr: "Blague", en: "Joke" }
-      - { id: d, figure: chart, tone: celadon, x: 2.6, y: 1, fr: "Sondage", en: "Poll" }
+      - { id: a, figure: bubbles, tone: ember, x: 0, y: 1, fr: "Un message|commence par « ! »", en: "A message|starts with \"!\"" }
+      - { id: b, figure: signpost, tone: lamp, x: 1.2, y: 1, fr: "L’aiguilleur|cherche le nom", en: "The dispatcher|looks up the name" }
+      - { id: c, figure: clipboard, tone: celadon, x: 2.5, y: 0, fr: "Un sondage", en: "A poll" }
+      - { id: d, figure: robot, tone: ember, x: 2.5, y: 1, fr: "Une blague", en: "A joke" }
+      - { id: e, figure: bolt, tone: lamp, x: 2.5, y: 2, fr: "Un test|de présence", en: "A presence|check" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: b, to: d, step: 2 }
+      - { from: b, to: e, step: 2 }

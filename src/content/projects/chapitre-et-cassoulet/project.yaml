@@ -7,3 +7,14 @@ stack:
   - "Java"
 code:
   - https://github.com/zoom26042604/Chapitre-et-Cassoulet
+schemes:
+  - title: { fr: "Du fichier à la page", en: "From the file to the page" }
+    nodes:
+      - { id: a, figure: folders, tone: lamp, x: 0, y: 0, fr: "Un fichier|de livres", en: "A file|of books" }
+      - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "Lu caractère|par caractère", en: "Read character|by character" }
+      - { id: c, figure: books, tone: celadon, x: 2.2, y: 0, fr: "La bibliothèque", en: "The library" }
+      - { id: d, figure: book, tone: lamp, x: 3.3, y: 0, fr: "Un chapitre", en: "A chapter" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }

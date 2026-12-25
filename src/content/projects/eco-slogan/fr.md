@@ -4,4 +4,12 @@ summary: "Un petit jeu sur l’impact de ce qu’on mange."
 role: "Seul, avec un générateur d’interface. J’ai fait 12 commits sur 23."
 ---
 
-Une partie de l’interface a été générée avec Lovable, puis reprise à la main.
+## Le jeu
+
+Une pomme tachée, une banane trop mûre, du pain rassis : on sauve ou on jette ? On a soixante secondes pour trier le plus d’aliments possible. Après chaque choix, le jeu dit ce qu’on pouvait en faire, une compote ou du pain perdu. Beaucoup de ce qu’on jette était encore bon, et c’est tout le sujet.
+
+## Ce qui est de moi, ce qui ne l’est pas
+
+Une partie de l’interface a été générée avec Lovable, un outil qui fabrique des écrans à partir d’une description. Je l’ai ensuite reprise à la main. Les aliments et les faits sont rangés dans des listes à part : on en ajoute sans toucher au jeu.
+
+L’outil fait gagner du temps au début. Après, il faut quand même lire et comprendre ce qu’il a écrit pour pouvoir le changer.

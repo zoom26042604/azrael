@@ -12,6 +12,7 @@ const scheme = z.strictObject({
   title: z.strictObject(text),
   nodes: z.array(z.strictObject({ id: z.string(), figure: z.enum(figureNames), tone, x: z.number(), y: z.number(), ...text })).min(2),
   links: z.array(z.strictObject({ from: z.string(), to: z.string(), step: z.number().int().min(1), planned: z.boolean().default(false), bend: z.enum(["down", "right"]).optional(), fr: z.string().optional(), en: z.string().optional() })),
+  after: z.number().int().min(1).optional(),
   zones: z.array(z.strictObject({ x: span, y: span, ...text })).default([]),
 });
 
