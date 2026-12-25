@@ -8,10 +8,10 @@ const month = z.string().regex(/^20\d\d-(0[1-9]|1[0-2])$/);
 const projects = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "*/project.yaml", generateId: ({ entry }) => entry.split("/")[0] }),
   schema: z.strictObject({
-    layer: z.enum(["b3", "b2", "b1", "base"]),
+    bedrock: z.boolean().default(false),
     start: month,
     end: month.optional(),
-    ongoing: z.boolean().default(false),
+    status: z.enum(["ongoing", "done", "stopped"]),
     featured: z.boolean().default(false),
     team: z.enum(["solo", "duo", "team"]),
     figure: z.enum(figureNames),
@@ -26,7 +26,7 @@ const projects = defineCollection({
 
 const stories = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "*/{fr,en}.md", generateId: ({ entry }) => entry.replace(".md", "") }),
-  schema: z.strictObject({ title: z.string(), summary: z.string().max(130), role: z.string() }),
+  schema: z.strictObject({ title: z.string(), summary: z.string().max(130), lead: z.string().optional(), role: z.string() }),
 });
 
 export const collections = { projects, stories };

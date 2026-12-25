@@ -1,12 +1,12 @@
 ### Azrael
 
-Mon portfolio, en ligne sur [nathan-ferre.fr](https://nathan-ferre.fr). J'étudie l'infrastructure, alors le site est une coupe de terrain : on descend en ascenseur, une couche par année d'école, une salle par projet, jusqu'au serveur qui fait tourner la page.
+Mon portfolio, en ligne sur [nathan-ferre.fr](https://nathan-ferre.fr). J'étudie l'infrastructure, alors le site est une coupe de terrain : on descend en ascenseur, une couche par année, une salle par projet, jusqu'au serveur qui fait tourner la page.
 
 ![La surface, puis la première couche de projets](docs/apercu.webp)
 
 ### Le lancer
 
-Il faut Node 22.12 ou plus récent.
+Il faut Node 22.23 ou plus récent.
 
 ```bash
 git clone https://github.com/zoom26042604/azrael.git

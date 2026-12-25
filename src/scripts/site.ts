@@ -48,6 +48,21 @@ function hideCats() {
   }
 }
 
+function postCard() {
+  const card = document.querySelector<HTMLFormElement>("[data-card]");
+  card?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fields = new FormData(card);
+    const text = [card.dataset.hello, "", String(fields.get("message")).trim(), "", String(fields.get("name")).trim()].join("\r\n");
+    location.href = `mailto:${card.dataset.mail}?subject=${encodeURIComponent(card.dataset.subject ?? "")}&body=${encodeURIComponent(text)}`;
+  });
+  const copy = document.querySelector<HTMLButtonElement>("[data-copy]");
+  copy?.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(copy.dataset.copy ?? "");
+    copy.textContent = copy.dataset.done ?? "";
+  });
+}
+
 function openRooms() {
   addEventListener("pageswap", ({ viewTransition, activation }) => {
     const slug = activation?.entry.url && new URL(activation.entry.url).pathname.match(/\/(?:projets|projects)\/([^/]+)\/$/)?.[1];
@@ -62,3 +77,4 @@ openRooms();
 lightRooms();
 followFloors();
 hideCats();
+postCard();

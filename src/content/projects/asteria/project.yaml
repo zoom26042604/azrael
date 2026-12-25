@@ -1,6 +1,5 @@
-layer: b2
 start: "2025-09"
-ongoing: true
+status: ongoing
 featured: true
 team: team
 figure: castle

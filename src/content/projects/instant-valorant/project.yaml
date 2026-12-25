@@ -1,6 +1,5 @@
-layer: b2
 start: "2026-03"
-featured: true
+status: done
 team: duo
 figure: pad
 tone: ember

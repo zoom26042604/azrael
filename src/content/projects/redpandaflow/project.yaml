@@ -1,5 +1,6 @@
-layer: b2
 start: "2026-04"
+end: "2026-06"
+status: done
 featured: true
 team: duo
 figure: panda

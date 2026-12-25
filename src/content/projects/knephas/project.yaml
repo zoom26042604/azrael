@@ -1,6 +1,5 @@
-layer: b3
 start: "2026-12"
-ongoing: true
+status: ongoing
 team: solo
 figure: lighthouse
 tone: celadon
