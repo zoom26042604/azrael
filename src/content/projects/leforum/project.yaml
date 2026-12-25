@@ -5,7 +5,7 @@ featured: true
 team: team
 figure: bubbles
 tone: celadon
-cat: stretch
+cat: peek
 stack:
   - "Go"
   - "MySQL"

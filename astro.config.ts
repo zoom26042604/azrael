@@ -1,10 +1,13 @@
 import { defineConfig, fontProviders } from "astro/config";
 
+const post = { "/api/carte": "http://127.0.0.1:3001" };
+
 export default defineConfig({
   site: "https://nathan-ferre.fr",
   trailingSlash: "always",
   build: { inlineStylesheets: "never" },
   markdown: { syntaxHighlight: false, smartypants: false },
+  vite: { server: { proxy: post }, preview: { proxy: post } },
   devToolbar: { enabled: false },
   fonts: [
     {

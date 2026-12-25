@@ -1,0 +1,25 @@
+---
+interface Props { seed: string; wide?: boolean; company: string }
+const { seed, wide = false, company } = Astro.props;
+const width = wide ? 620 : 400;
+const planks = Array.from({ length: Math.ceil(width / 38) }, (_, i) => i * 38 + 19);
+const view = wide ? 40 : 24;
+---
+<svg class="walls workshop" viewBox={`0 0 ${width} 300`} preserveAspectRatio="none" aria-hidden="true">
+  <defs><clipPath id={`in-${seed}`}><path d={`M14 16H${width - 14}V286H14Z`} /></clipPath></defs>
+  <path class="frame" d={`M2 6L${width - 3} 3L${width - 1} 297L4 299Z`} />
+  <g clip-path={`url(#in-${seed})`}>
+    <path class="plaster" d={`M0 0H${width}V300H0Z`} />
+    <path class="panelling" d={`M0 176H${width}V300H0Z`} />
+    <path class="groove" d={planks.map((x) => `M${x} 184V258`).join("")} />
+    <path class="rail" d={`M0 170H${width}V181H0Z`} />
+    <path class="tiles" d={`M0 256H${width}V300H0Z`} />
+    <path class="tile" d={planks.map((x, i) => (i % 2 ? "" : `M${x - 19} 256H${x + 19}L${x + 13} 300H${x - 31}Z`)).join("")} />
+    <g transform={`translate(${view} 44)`}>
+      <path class="sash" d="M0 0H108V104H0Z" /><path class="day" d="M8 8H100V96H8Z" />
+      <circle class="sun" cx="72" cy="62" r="20" /><path class="hill" d="M8 74L34 54L58 76L82 62L100 72V96H8Z" />
+      <path class="bars" d="M54 8V96M8 50H100" />
+    </g>
+  </g>
+</svg>
+<span class="plate" aria-hidden="true">{company}</span>

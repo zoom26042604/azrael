@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-`npm test` vérifie les fiches des projets et les dessins, `npm run check` les types.
+`npm run post` lance à côté un faux service d'envoi pour essayer la carte postale. `npm test` vérifie les fiches des projets, les dessins et l'envoi, `npm run check` les types.
 
 ### Ajouter un projet
 
@@ -23,6 +23,6 @@ Créer un dossier dans `src/content/projects` avec `project.yaml` pour les faits
 
 ### Pourquoi Astro et plus Next.js
 
-La première version était en Next.js, avec un serveur Node, un formulaire et une clé d'envoi de mails. Les pages ne changent pourtant que quand je les modifie. Elles sont maintenant préparées à la construction et servies par nginx, sans serveur d'application, et le contact passe par une simple adresse mail.
+La première version était en Next.js, avec un serveur Node, un formulaire et une clé d'envoi de mails. Les pages ne changent pourtant que quand je les modifie. Elles sont maintenant préparées à la construction et servies par nginx. Seule la carte postale a besoin d'un serveur : un petit service à part, dans `post`, qui m'envoie le message par mail et ne garde rien.
 
 Les polices Protest Strike et Familjen Grotesk sont sous licence OFL, jointe dans `src/assets/fonts`.

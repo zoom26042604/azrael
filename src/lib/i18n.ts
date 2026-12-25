@@ -63,6 +63,9 @@ const fr = {
     ["Code", "Bash, PowerShell, Python, Go, Java, JavaScript, TypeScript, PHP"],
   ],
   meFloor: "Moi",
+  portrait: "Nathan, les bras croisés, devant un muret où Luigi est assis",
+  internship: (company: string) => `Stage chez ${company}`,
+  company: "Entreprise",
   aboutTitle: "Salut !",
   about: [
     "Je m’appelle Nathan FERRE. J’aime créer des projets intéressants quand j’ai du temps libre et apprendre de nouvelles choses pas forcément qu’en informatique.",
@@ -88,8 +91,15 @@ const fr = {
   cardPlaceholder: "Écrivez ici…",
   cardName: "Votre nom",
   cardSend: "Poster la carte",
-  cardHelp: "Votre messagerie s’ouvre avec la carte déjà écrite. Rien ne passe par ce site.",
-  cardSubject: "Une carte depuis votre portfolio",
+  cardMail: "Votre adresse mail",
+  cardHelp: "Votre adresse me sert seulement à vous répondre.",
+  cardSending: "La carte part…",
+  cardSent: "Carte postée, merci !",
+  cardSentMore: "Je vous réponds à",
+  cardAgain: "En écrire une autre",
+  cardFailed: "La carte n’est pas partie. Votre texte est toujours là : réessayez, ou écrivez-moi directement à l’adresse ci-dessus.",
+  cardTooMany: "Trois cartes d’affilée, c’est le maximum. Réessayez dans dix minutes.",
+  cardRefused: "Il manque quelque chose : vérifiez l’adresse mail et le message.",
   copy: "Copier l’adresse",
   copied: "Adresse copiée",
   shelf: "Sur l’étagère",
@@ -115,7 +125,7 @@ const fr = {
   lostText: "La page demandée n’existe pas, ou plus.",
 };
 
-type Widen<T> = T extends string ? string : T extends readonly (infer Item)[] ? Widen<Item>[] : T extends object ? { [Key in keyof T]: Widen<T[Key]> } : T;
+type Widen<T> = T extends (...input: never[]) => unknown ? T : T extends string ? string : T extends readonly (infer Item)[] ? Widen<Item>[] : T extends object ? { [Key in keyof T]: Widen<T[Key]> } : T;
 type Step = { figure: FigureName | null; tone: string; when: string; what: string; where: string };
 type Dictionary = Omit<Widen<typeof fr>, "journey"> & { journey: Step[] };
 
@@ -156,6 +166,9 @@ const en: Dictionary = {
     ["Code", "Bash, PowerShell, Python, Go, Java, JavaScript, TypeScript, PHP"],
   ],
   meFloor: "Me",
+  portrait: "Nathan, arms crossed, in front of a low wall where Luigi is sitting",
+  internship: (company: string) => `Internship at ${company}`,
+  company: "Company",
   aboutTitle: "Hey!",
   about: [
     "My name is Nathan FERRE. I love creating interesting projects when I have free time and learning new things not necessarily only in computer science.",
@@ -181,8 +194,15 @@ const en: Dictionary = {
   cardPlaceholder: "Write here…",
   cardName: "Your name",
   cardSend: "Post the card",
-  cardHelp: "Your mail app opens with the card already written. Nothing goes through this site.",
-  cardSubject: "A postcard from your portfolio",
+  cardMail: "Your email address",
+  cardHelp: "I only use your address to reply.",
+  cardSending: "Posting the card…",
+  cardSent: "Card posted, thank you!",
+  cardSentMore: "I will reply to",
+  cardAgain: "Write another one",
+  cardFailed: "The card did not leave. Your text is still here: try again, or write to me directly at the address above.",
+  cardTooMany: "Three cards in a row is the limit. Try again in ten minutes.",
+  cardRefused: "Something is missing: check the email address and the message.",
   copy: "Copy the address",
   copied: "Address copied",
   shelf: "On the shelf",
