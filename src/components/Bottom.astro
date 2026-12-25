@@ -1,0 +1,63 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary, links, projectPath, routes } from "../lib/i18n";
+import { cave } from "../lib/rough";
+import Cat from "./Cat.astro";
+import Cave from "./Cave.astro";
+import Figure from "./Figure.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const racks = [0, 1, 2, 3, 4, 5, 6, 7];
+const units = [0, 1, 2, 3, 4, 5];
+---
+<article class="homelab" data-room="homelab">
+  <div class="cave">
+    <svg class="walls" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+      <path class="rim" d={cave("homelab-rim", 1200, 420, 5)} /><path class="wall" d={cave("homelab", 1200, 420, 13)} />
+      <path class="floor" d="M14 362L300 358L620 363L900 359L1186 362V406H14Z" />
+    </svg>
+    <svg class="racks" viewBox="0 0 970 300" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+      <path class="cable" d="M20 -120V12H956V-120" />
+      {racks.map((rack) => (
+        <g transform={`translate(${rack * 122 + 6} ${rack % 3 === 1 ? 34 : 52})`}>
+          <path class="cable" d="M50 -56V4" />
+          <path class="edge-box" d="M-4 -4H104V256H-4Z" />
+          <path class="side" d="M84 0H100V252H84Z" /><path class="front" d="M0 0H84V252H0Z" />
+          {units.map((unit) => <Fragment>
+            <path class="slot" d={`M8 ${10 + unit * 40}h68v30h-68Z`} />
+            <path class:list={["led", `blink-${(rack * 5 + unit * 3) % 7}`]} d={`M14 ${20 + unit * 40}h8v8h-8Z`} />
+            <path class:list={["led", "two", `blink-${(rack * 3 + unit * 5) % 6}`]} d={`M27 ${20 + unit * 40}h8v8h-8Z`} />
+            <path class="vent" d={`M46 ${19 + unit * 40}h24M46 ${25 + unit * 40}h24M46 ${31 + unit * 40}h24`} />
+          </Fragment>)}
+        </g>
+      ))}
+    </svg>
+  </div>
+  <div class="sign"><h3><a href={projectPath(lang, "homelab")}>Homelab</a></h3><p>{t.homelabLead} <span class="more">{t.homelabLink}</span></p></div>
+</article>
+<div class="cellar">
+  <section class="tools"><h3>{t.toolsTitle}</h3>
+    <dl>{t.tools.map(([name, list]) => <div><dt>{name}</dt><dd>{list}</dd></div>)}</dl>
+  </section>
+  <section class="me room tone-lamp" data-room="me">
+    <div class="cave"><Cave seed="me" wide /><Figure name="racket" /><Cat pose="sleep" /></div>
+    <h3>{t.aboutTitle}</h3>
+    {t.about.map((line) => <p>{line}</p>)}
+    <p class="hint" data-cat-status data-found={t.catFound} data-done={t.catDone} role="status">{t.catHint}</p>
+  </section>
+</div>
+<section class="contact" id="contact" data-floor aria-labelledby="contact-name">
+  <h2 id="contact-name">{t.contactTitle}</h2>
+  <p>{t.contact}</p>
+  <p class="actions"><a class="button" href={`mailto:${links.mail}`}>{t.mail}</a><span class="address">{links.mail}</span></p>
+  <ul>
+    <li><a href={links.cv}>{t.cvStage}</a></li>
+    <li><a href={links.cvAlternance}>{t.cvAlternance}</a></li>
+    <li><a href={links.linkedin}>LinkedIn</a></li>
+    <li><a href={links.github}>GitHub</a></li>
+    <li><a href={routes.list[lang]}>{t.listLink}</a></li>
+  </ul>
+  <a class="up" href="#surface">{t.goUp}</a>
+</section>

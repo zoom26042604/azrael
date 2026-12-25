@@ -1,0 +1,22 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary, projectPath } from "../lib/i18n";
+import type { Project } from "../lib/projects";
+import Cat from "./Cat.astro";
+import Cave from "./Cave.astro";
+import Figure from "./Figure.astro";
+
+interface Props { lang: Lang; project: Project; side?: "left" | "right" }
+const { lang, project: { slug, data, story }, side } = Astro.props;
+---
+<article class:list={["room", `tone-${data.tone}`, data.featured && "large", side]} data-room={slug}>
+  <div class="cave">
+    <Cave seed={slug} wide={data.featured} />
+    <Figure name={data.figure} />
+    {data.cat && <Cat pose={data.cat} label={dictionary[lang].catLabel} />}
+  </div>
+  <div class="sign">
+    <h3><a href={projectPath(lang, slug)}>{story.data.title}</a></h3>
+    <p>{story.data.summary}</p>
+  </div>
+</article>
