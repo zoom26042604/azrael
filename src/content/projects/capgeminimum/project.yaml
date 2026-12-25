@@ -1,0 +1,31 @@
+layer: b2
+start: "2026-03"
+featured: true
+team: team
+figure: foosball
+tone: celadon
+stack:
+  - "Raspberry Pi 5"
+  - "K3s"
+  - "Ansible"
+  - "Helm"
+  - "Arduino"
+  - "Express"
+  - "PostgreSQL"
+code:
+  - https://github.com/Capgeminimum/capgeminimum-infra
+  - https://github.com/Capgeminimum/capgeminimum-backend
+  - https://github.com/Capgeminimum/capgeminimum-frontend
+path:
+  - figure: foosball
+    fr: "Capteurs dans les buts"
+    en: "Sensors in the goals"
+  - figure: chip
+    fr: "Arduino"
+    en: "Arduino"
+  - figure: helm
+    fr: "K3s sur Raspberry Pi"
+    en: "K3s on a Raspberry Pi"
+  - figure: cup
+    fr: "Classement"
+    en: "Leaderboard"

@@ -1,0 +1,8 @@
+layer: b1
+start: "2024-12"
+team: team
+figure: slot
+tone: lamp
+stack:
+  - "HTML et CSS"
+  - "JavaScript"

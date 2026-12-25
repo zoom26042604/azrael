@@ -1,0 +1,26 @@
+layer: b3
+start: "2026-12"
+featured: true
+team: solo
+figure: potion
+tone: ember
+stack:
+  - "Python"
+  - "Lua"
+  - "HTML et CSS"
+  - "GitHub Actions"
+code:
+  - https://github.com/zoom26042604/exulux
+path:
+  - figure: clipboard
+    fr: "Objet copié du jeu"
+    en: "Item copied from the game"
+  - figure: snake
+    fr: "Exulux, en Python"
+    en: "Exulux, in Python"
+  - figure: gears
+    fr: "Moteur Lua de Path of Building"
+    en: "Path of Building’s Lua engine"
+  - figure: monitor
+    fr: "Réponse à l’écran"
+    en: "Answer on screen"

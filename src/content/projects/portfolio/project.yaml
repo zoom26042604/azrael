@@ -1,0 +1,14 @@
+layer: b2
+start: "2025-12"
+ongoing: true
+team: solo
+figure: signpost
+tone: ember
+stack:
+  - "Astro"
+  - "TypeScript"
+  - "SVG"
+  - "nginx"
+  - "K3s"
+code:
+  - https://github.com/zoom26042604/azrael

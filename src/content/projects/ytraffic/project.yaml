@@ -1,0 +1,14 @@
+layer: b2
+start: "2026-05"
+team: team
+figure: metro
+tone: lamp
+stack:
+  - "React"
+  - "TypeScript"
+  - "Recharts"
+  - "Python"
+  - "pandas"
+code:
+  - https://github.com/Goosen5/Ytraffic
+  - https://github.com/zoom26042604/ytraffic-front

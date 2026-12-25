@@ -1,0 +1,10 @@
+layer: b1
+start: "2024-11"
+featured: true
+team: team
+figure: houses
+tone: ember
+stack:
+  - "C++"
+  - "SFML"
+  - "CMake"

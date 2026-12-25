@@ -1,0 +1,27 @@
+layer: b1
+start: "2025-05"
+end: "2025-06"
+featured: true
+team: team
+figure: bubbles
+tone: celadon
+cat: stretch
+stack:
+  - "Go"
+  - "MySQL"
+  - "OAuth"
+code:
+  - https://github.com/AlexandreRiv/LeForum
+path:
+  - figure: browser
+    fr: "Navigateur"
+    en: "Browser"
+  - figure: gopher
+    fr: "Serveur en Go"
+    en: "Go server"
+  - figure: key
+    fr: "Google ou GitHub"
+    en: "Google or GitHub"
+  - figure: disks
+    fr: "MySQL"
+    en: "MySQL"

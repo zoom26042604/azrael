@@ -1,0 +1,27 @@
+layer: b2
+start: "2026-06"
+end: "2026-08"
+featured: true
+team: team
+figure: shop
+tone: ember
+stack:
+  - "Java 21"
+  - "Spring Boot"
+  - "Spring Security"
+  - "PostgreSQL"
+  - "Next.js"
+  - "TypeScript"
+path:
+  - figure: phone
+    fr: "Cliente"
+    en: "Customer"
+  - figure: browser
+    fr: "Site Next.js"
+    en: "Next.js site"
+  - figure: coffee
+    fr: "API Spring Boot"
+    en: "Spring Boot API"
+  - figure: disks
+    fr: "Base de données"
+    en: "Database"

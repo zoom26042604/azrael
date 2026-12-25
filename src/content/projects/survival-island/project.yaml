@@ -1,0 +1,7 @@
+layer: b2
+start: "2025-10"
+team: duo
+figure: palm
+tone: celadon
+stack:
+  - "Python"

@@ -1,0 +1,11 @@
+layer: b2
+start: "2026-05"
+team: solo
+figure: robot
+tone: ember
+stack:
+  - "Java"
+  - "JDA"
+  - "Maven"
+code:
+  - https://github.com/zoom26042604/GoskBot

@@ -1,0 +1,11 @@
+layer: b2
+start: "2026-03"
+team: solo
+figure: chart
+tone: lamp
+stack:
+  - "Python"
+  - "pandas"
+  - "Jupyter"
+code:
+  - https://github.com/zoom26042604/PokeTeammates

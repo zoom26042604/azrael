@@ -1,0 +1,9 @@
+layer: b2
+start: "2026-06"
+team: duo
+figure: bamboo
+tone: celadon
+cat: upside
+stack:
+  - "Unity"
+  - "C#"

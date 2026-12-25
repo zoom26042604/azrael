@@ -1,0 +1,32 @@
+layer: base
+start: "2024-01"
+ongoing: true
+featured: true
+team: solo
+figure: rack
+tone: ember
+stack:
+  - "Debian"
+  - "K3s"
+  - "Argo CD"
+  - "Traefik"
+  - "Helm"
+  - "Prometheus"
+  - "Grafana"
+  - "Uptime Kuma"
+  - "PostgreSQL"
+  - "Redis"
+  - "Tailscale"
+path:
+  - figure: browser
+    fr: "Visiteur"
+    en: "Visitor"
+  - figure: lock
+    fr: "Traefik, en HTTPS"
+    en: "Traefik, over HTTPS"
+  - figure: helm
+    fr: "K3s"
+    en: "K3s"
+  - figure: shop
+    fr: "Mes sites"
+    en: "My sites"

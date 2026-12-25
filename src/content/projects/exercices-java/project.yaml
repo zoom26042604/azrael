@@ -1,0 +1,8 @@
+layer: b2
+start: "2026-01"
+end: "2026-02"
+team: solo
+figure: coffee
+tone: lamp
+stack:
+  - "Java"

@@ -1,0 +1,12 @@
+layer: b3
+start: "2026-10"
+end: "2026-12"
+team: duo
+figure: safe
+tone: celadon
+stack:
+  - "Synology DSM"
+  - "RAID"
+  - "iSCSI"
+  - "Veeam"
+  - "Windows Server Backup"

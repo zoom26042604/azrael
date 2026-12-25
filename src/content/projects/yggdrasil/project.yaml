@@ -1,0 +1,11 @@
+layer: b2
+start: "2025-10"
+team: duo
+figure: ash
+tone: celadon
+stack:
+  - "Next.js"
+  - "TypeScript"
+  - "Prisma"
+  - "PostgreSQL"
+  - "Docker"
