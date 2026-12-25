@@ -1,7 +1,7 @@
 ---
 title: "Bamboo Bounce"
 summary: "Un jeu où l’on saute de plateforme en plateforme, toujours plus haut."
-role: "À deux. J’ai fait 12 commits sur 15."
+role: "J’ai développé les plateformes, les ennemis, les coffres, le score et les menus, puis ajouté les animations et la musique."
 ---
 
 ## Le jeu

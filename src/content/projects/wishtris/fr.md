@@ -1,7 +1,7 @@
 ---
 title: "Wishtris"
 summary: "Un jeu de briques qui tombent, dans une fenêtre JavaFX."
-role: "Seul, projet de cours."
+role: "J’ai tout développé : le plateau, les pièces, la boucle de jeu, le score et l’affichage."
 ---
 
 ## Le jeu

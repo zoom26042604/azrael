@@ -1,7 +1,7 @@
 ---
 title: "Yggdrasil"
 summary: "Retrouver qui est qui dans un roman, sans se faire gâcher la suite."
-role: "À deux. J’ai fait 28 commits sur 34."
+role: "J’ai développé les comptes et la connexion, l’espace d’administration, la base de données et l’environnement Docker."
 ---
 
 ## L’idée

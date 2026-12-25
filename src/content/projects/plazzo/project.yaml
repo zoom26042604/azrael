@@ -3,7 +3,9 @@ end: "2026-06"
 status: done
 featured: true
 team: duo
+context: school
 figure: city
+scene: skyline
 tone: lamp
 stack:
   - "pfSense"

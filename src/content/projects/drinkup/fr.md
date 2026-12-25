@@ -1,7 +1,7 @@
 ---
 title: "DrinkUp"
 summary: "Une application mobile pour trouver un cocktail et jouer en attendant."
-role: "À deux. J’ai fait 56 commits sur 75."
+role: "J’ai développé la connexion, dont celle avec Google, l’accès aux recettes, les favoris, le profil et la version tablette. J’ai relié les quatre jeux aux recettes et automatisé la publication de l’application."
 ---
 
 ## L’application

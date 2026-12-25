@@ -1,7 +1,7 @@
 ---
 title: "PokeTeammates"
 summary: "Composer une bonne équipe Pokémon en partant des données."
-role: "À trois, projet de cours. J’ai écrit les six premiers carnets."
+role: "J’ai écrit les six carnets d’analyse : nettoyage des données, statistiques, types, forces, faiblesses et choix de l’équipe."
 ---
 
 ## La question

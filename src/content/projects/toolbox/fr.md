@@ -1,7 +1,7 @@
 ---
 title: "Toolbox"
 summary: "Les commandes que j’ai écrites pour entretenir mon PC sous Linux."
-role: "Projet personnel."
+role: "J’ai tout fait : chaque commande, l’installation et la tâche du dimanche."
 ---
 
 ## Des gestes refaits trop souvent

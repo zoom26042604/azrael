@@ -1,7 +1,7 @@
 ---
 title: "Escape game"
 summary: "Entrer dans une maison, puis dans un ordinateur, une énigme après l’autre."
-role: "À deux. J’étais surtout à l’interface, avec 43 commits sur 86."
+role: "J’ai développé l’interface : la maison vue de biais, le bureau de l’ordinateur et ses fenêtres, la salle des serveurs, les indices, les pages de connexion et de classement."
 ---
 
 ## Le jeu

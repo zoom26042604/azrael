@@ -1,7 +1,7 @@
 ---
 title: "Capgeminimum"
 summary: "A connected foosball table that counts goals, with its cluster on a Raspberry Pi."
-role: "Team project, during a Ynov hackathon. I was in charge of the infrastructure."
+role: "I was on infrastructure: the automatic Raspberry Pi setup with Ansible, the Kubernetes cluster and the three Helm packages."
 ---
 
 ## A table that keeps score

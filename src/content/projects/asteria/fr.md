@@ -1,7 +1,7 @@
 ---
 title: "Asteria"
 summary: "Une plateforme pour jouer au jeu de rôle en ligne, avec une équipe d’étudiants."
-role: "En équipe (YDAYS). Je m’occupe de l’infrastructure, et j’ai fait 47 commits sur 105 sur le site."
+role: "Je m’occupe de l’infrastructure : architecture, choix de l’hébergeur, budget. Sur le site, j’ai développé la barre de navigation, l’accueil, les pages de connexion, de compte et de tables, et leur version mobile."
 ---
 
 ## Le projet

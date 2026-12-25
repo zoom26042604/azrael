@@ -1,7 +1,7 @@
 ---
 title: "Java exercises"
 summary: "Three sets of exercises to learn how to split a program well."
-role: "Solo, course work."
+role: "I wrote all the solutions, from the basics of objects to the design patterns of the restaurant."
 ---
 
 ## Three series

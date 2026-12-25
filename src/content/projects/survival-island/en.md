@@ -1,7 +1,7 @@
 ---
 title: "Survival Island"
 summary: "Last thirty days on a desert island, without leaving the terminal."
-role: "A team of two. I made 61 commits out of 66."
+role: "I built the rules of the game: the gauges, the actions, the events and the saves. I also wrote the tests and the documentation."
 ---
 
 ## Thirty days

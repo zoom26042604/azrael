@@ -1,7 +1,7 @@
 ---
 title: "Bad UI"
 summary: "Un site volontairement pénible à utiliser."
-role: "À trois. J’ai fait 4 commits sur 8."
+role: "J’ai fait la page d’entrée et le jeu « Catch me if you can », avec son bouton qui s’enfuit au milieu des faux."
 ---
 
 ## La pire interface possible

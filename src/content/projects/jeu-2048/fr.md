@@ -1,7 +1,7 @@
 ---
 title: "2048"
 summary: "Le jeu des tuiles à additionner, avec un classement en ligne."
-role: "Projet personnel. Tous les commits sont de moi."
+role: "J’ai tout développé : les règles, l’affichage, la sauvegarde de la partie et le classement."
 ---
 
 ## Le jeu

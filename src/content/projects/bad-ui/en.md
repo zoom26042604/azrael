@@ -1,7 +1,7 @@
 ---
 title: "Bad UI"
 summary: "A site that is unpleasant to use, on purpose."
-role: "A team of three. I made 4 commits out of 8."
+role: "I made the entry page and the “Catch me if you can” game, with its button running away among the fake ones."
 ---
 
 ## The worst interface possible

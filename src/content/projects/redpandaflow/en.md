@@ -1,7 +1,7 @@
 ---
 title: "RedPandaFlow"
 summary: "Shared task boards that move live for everyone."
-role: "A team of two. I made 94 commits out of 156 on the server, 86 out of 103 on the interface and 17 out of 20 on the infrastructure."
+role: "I built the sign-in, the workspaces and their invitations, the search, the notifications and the live updates, on the server and on the screen. I also did most of the infrastructure."
 ---
 
 ## The project

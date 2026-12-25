@@ -1,7 +1,7 @@
 ---
 title: "Village"
 summary: "Mon plus ancien projet d’école : un jeu en C++."
-role: "J’ai fait 51 commits sur 78."
+role: "J’ai développé la fenêtre du jeu et ses écrans : le menu, le choix de la classe, la boutique avec son inventaire, la pause et la mine."
 ---
 
 ## Le jeu

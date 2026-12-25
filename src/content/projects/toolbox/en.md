@@ -1,7 +1,7 @@
 ---
 title: "Toolbox"
 summary: "The commands I wrote to look after my Linux PC."
-role: "Personal project."
+role: "I made all of it: every command, the installation and the Sunday task."
 ---
 
 ## Gestures repeated too often

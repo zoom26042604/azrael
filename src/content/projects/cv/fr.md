@@ -1,7 +1,7 @@
 ---
 title: "Mon CV"
 summary: "Un CV écrit comme du code : un seul texte, deux versions."
-role: "Projet personnel."
+role: "J’ai tout fait : la mise en page du CV, sa fabrication en deux versions, le contrôle du PDF et le site."
 ---
 
 ## Une faute corrigée deux fois

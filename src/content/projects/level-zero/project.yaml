@@ -1,7 +1,9 @@
 start: "2026-02"
 status: done
 team: team
+context: school
 figure: shield
+scene: dungeon
 tone: celadon
 stack:
   - "Java"

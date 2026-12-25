@@ -23,23 +23,3 @@ export function bank(seed: string, width: number, height: number, step: number, 
   const curve = points.slice(1).map(([x, y], i) => { const [px, py] = points[i]; return `Q${px} ${py} ${round((px + x) / 2)} ${round((py + y) / 2)}`; }).join("");
   return `M${-step} ${height}V${points[0][1]}${curve}L${width + step} ${height}Z`;
 }
-
-export function firs(seed: string, width: number, count: number, low: number, high: number, floor: number) {
-  const next = random(seed);
-  const trees: string[] = [];
-  const snow: string[] = [];
-  for (let i = 0; i < count; i++) {
-    const x = ((i + next() * 0.9) / count) * width;
-    const tall = low + next() * (high - low);
-    const wide = tall * 0.34;
-    const foot = floor + next() * 10;
-    for (let tier = 0; tier < 3; tier++) {
-      const top = foot - tall * (1 - tier * 0.24);
-      const end = foot - tall * (0.52 - tier * 0.26);
-      const reach = wide * (0.52 + tier * 0.24);
-      trees.push(`M${round(x)} ${round(top)}L${round(x + reach)} ${round(end)}H${round(x - reach)}Z`);
-      snow.push(`M${round(x)} ${round(top)}L${round(x + reach * 0.62)} ${round(top + (end - top) * 0.62)}L${round(x + reach * 0.16)} ${round(top + (end - top) * 0.44)}L${round(x - reach * 0.3)} ${round(top + (end - top) * 0.58)}L${round(x - reach * 0.5)} ${round(top + (end - top) * 0.5)}Z`);
-    }
-  }
-  return { trees: trees.join(""), snow: snow.join("") };
-}

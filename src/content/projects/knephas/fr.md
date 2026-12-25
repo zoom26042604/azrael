@@ -1,7 +1,7 @@
 ---
 title: "Knephas"
 summary: "Une aventure à énigmes en 3D, dans l’au-delà du monde d’Aelurion."
-role: "Projet personnel."
+role: "J’ai tout fait seul : l’histoire, les énigmes, les règles du jeu et les niveaux générés par script."
 ---
 
 ## Le jeu

@@ -1,7 +1,7 @@
 ---
 title: "Survival Island"
 summary: "Tenir trente jours sur une île déserte, sans quitter le terminal."
-role: "À deux. J’ai fait 61 commits sur 66."
+role: "J’ai développé les règles du jeu : les jauges, les actions, les événements et la sauvegarde. J’ai aussi écrit les tests et la documentation."
 ---
 
 ## Trente jours

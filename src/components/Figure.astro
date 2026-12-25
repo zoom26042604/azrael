@@ -1,15 +1,25 @@
 ---
-import { figures, type FigureName } from "../lib/figures";
+import { feet, figures, type FigureName } from "../lib/figures";
 
-interface Props { name: FigureName; class?: string; x?: number; y?: number; width?: number; height?: number }
-const { name, class: extra, ...box } = Astro.props;
+interface Props { name: FigureName; standing?: boolean; class?: string; x?: number; y?: number; width?: number; height?: number }
+const { name, standing = false, class: extra, ...box } = Astro.props;
 const layers = figures[name];
+const [foot, from, to] = feet[name];
+const thin = standing && to - from < 26 && !["signpost", "key", "sword", "racket"].includes(name);
+const drop = 111 - foot + (standing && name === "sword" ? 13 : 0) - (thin ? 13 : 0);
+const middle = (from + to) / 2;
+const reach = Math.max(16, (to - from) / 2);
 ---
 <svg class:list={["figure", extra]} viewBox="-10 -14 120 128" aria-hidden="true" {...box}>
-  <g class="edge">
-    {layers.map(([, path, stroke, cap]) => <path d={path} class={stroke ? "line" : undefined} stroke-width={stroke ? stroke + 6 : 6} stroke-linecap={cap} />)}
+  {standing && <ellipse class="contact-shade" cx={middle + 5} cy="112" rx={reach + 15} ry="5.5" />}
+  {thin && <Fragment><path class="plinth" d={`M${middle - 25} 97H${middle + 25}L${middle + 29} 113H${middle - 29}Z`} /><path class="plinth-top" d={`M${middle - 25} 97H${middle + 25}L${middle + 26.4} 102.5H${middle - 26.4}Z`} /></Fragment>}
+  <g class="solid" transform={`translate(0 ${drop})`}>
+    <g class="edge">
+      {layers.map(([, path, stroke, cap]) => <path d={path} class={stroke ? "line" : undefined} stroke-width={stroke ? stroke + 6 : 6} stroke-linecap={cap} />)}
+    </g>
+    {layers.map(([tone, path, stroke, cap]) => stroke
+      ? <path d={path} class:list={["line", `s-${tone}`]} stroke-width={stroke} stroke-linecap={cap} />
+      : <path d={path} class={`t-${tone}`} />)}
   </g>
-  {layers.map(([tone, path, stroke, cap]) => stroke
-    ? <path d={path} class:list={["line", `s-${tone}`]} stroke-width={stroke} stroke-linecap={cap} />
-    : <path d={path} class={`t-${tone}`} />)}
+  {standing && name === "sword" && <path class="mound-foot" d="M26 113Q36 100 50 101T76 113Z" />}
 </svg>

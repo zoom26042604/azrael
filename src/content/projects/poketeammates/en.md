@@ -1,7 +1,7 @@
 ---
 title: "PokeTeammates"
 summary: "Building a good Pokémon team from data."
-role: "As a group of three, course project. I wrote the first six notebooks."
+role: "I wrote the six analysis notebooks: data cleaning, statistics, types, strengths, weaknesses and the choice of the team."
 ---
 
 ## The question

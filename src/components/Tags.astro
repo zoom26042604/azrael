@@ -1,0 +1,15 @@
+---
+import { dictionary, type Lang } from "../lib/i18n";
+import type { Project } from "../lib/projects";
+
+interface Props { lang: Lang; data: Project["data"]; quiet?: boolean }
+const { lang, data, quiet = false } = Astro.props;
+const t = dictionary[lang];
+const tags = [
+  { kind: data.context, text: t.context[data.context] },
+  ...(data.company ? [{ kind: "work", text: t.internship(data.company) }] : []),
+  { kind: data.team === "solo" ? "solo" : "group", text: t.team[data.team] },
+  ...(data.status !== "done" && !quiet ? [{ kind: data.status, text: t.status[data.status] }] : []),
+];
+---
+<ul class="tags" aria-label={t.tags}>{tags.map(({ kind, text }) => <li class={`tag ${kind}`}>{text}</li>)}</ul>

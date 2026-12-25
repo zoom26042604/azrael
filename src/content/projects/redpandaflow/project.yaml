@@ -3,7 +3,9 @@ end: "2026-06"
 status: done
 featured: true
 team: duo
+context: school
 figure: panda
+scene: maple
 tone: ember
 stack:
   - ".NET 10"

@@ -1,7 +1,7 @@
 ---
 title: "Level Zero"
 summary: "Un jeu de rôle qui se joue dans un terminal."
-role: "En équipe. J’ai fait 20 commits sur 99, surtout les objets, les armes, les potions et l’inventaire."
+role: "J’ai développé les objets : les armes, les potions et l’inventaire, avec leur documentation."
 ---
 
 ## Le jeu

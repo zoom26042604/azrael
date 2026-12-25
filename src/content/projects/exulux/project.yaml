@@ -2,7 +2,9 @@ start: "2026-12"
 status: ongoing
 featured: true
 team: solo
+context: personal
 figure: potion
+scene: lab
 tone: ember
 stack:
   - "Python"

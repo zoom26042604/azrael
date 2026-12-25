@@ -1,7 +1,9 @@
 start: "2026-03"
 status: done
 team: team
+context: school
 figure: chart
+scene: board
 tone: lamp
 stack:
   - "Python"

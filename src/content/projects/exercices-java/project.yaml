@@ -2,7 +2,9 @@ start: "2026-01"
 end: "2026-02"
 status: done
 team: solo
+context: school
 figure: coffee
+scene: rain
 tone: lamp
 stack:
   - "Java"

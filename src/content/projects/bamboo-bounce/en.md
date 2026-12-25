@@ -1,7 +1,7 @@
 ---
 title: "Bamboo Bounce"
 summary: "A game where you jump from platform to platform, ever higher."
-role: "A team of two. I made 12 commits out of 15."
+role: "I built the platforms, the enemies, the chests, the score and the menus, then added the animations and the music."
 ---
 
 ## The game

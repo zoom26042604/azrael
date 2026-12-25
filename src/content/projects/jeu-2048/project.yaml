@@ -1,7 +1,9 @@
 start: "2026-01"
 status: done
 team: solo
+context: personal
 figure: tiles2048
+scene: mosaic
 tone: lamp
 stack:
   - "Next.js"

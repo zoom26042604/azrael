@@ -1,7 +1,9 @@
 start: "2026-05"
 status: done
 team: team
+context: school
 figure: metro
+scene: metro
 tone: lamp
 stack:
   - "React"

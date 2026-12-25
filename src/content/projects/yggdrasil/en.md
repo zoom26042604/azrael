@@ -1,7 +1,7 @@
 ---
 title: "Yggdrasil"
 summary: "Remember who is who in a novel, without spoiling what comes next."
-role: "A team of two. I made 28 commits out of 34."
+role: "I built the accounts and the sign-in, the admin area, the database and the Docker environment."
 ---
 
 ## The idea

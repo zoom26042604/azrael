@@ -1,7 +1,9 @@
 start: "2025-03"
 status: done
 team: solo
+context: school
 figure: book
+scene: kitchen
 tone: ember
 stack:
   - "Java"

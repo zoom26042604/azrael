@@ -1,7 +1,7 @@
 ---
 title: "Exercices Java"
 summary: "Trois séries d’exercices pour apprendre à bien découper un programme."
-role: "Seul, travaux de cours."
+role: "J’ai écrit toutes les solutions, des bases de l’objet jusqu’aux modèles de conception du restaurant."
 ---
 
 ## Trois séries

@@ -1,7 +1,7 @@
 ---
 title: "Exulux"
 summary: "Une application Windows qui aide à construire son personnage dans Path of Exile 2."
-role: "Projet personnel. Tous les commits sont de moi."
+role: "J’ai tout développé : l’application, le lien avec le moteur de Path of Building, la lecture des captures d’écran, l’installeur et les mises à jour."
 ---
 
 ## Le problème

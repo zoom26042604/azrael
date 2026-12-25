@@ -4,7 +4,9 @@ company: Loud
 status: done
 featured: true
 team: team
+context: work
 figure: shop
+scene: office
 tone: ember
 stack:
   - "Java 21"

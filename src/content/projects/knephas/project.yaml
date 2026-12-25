@@ -1,7 +1,9 @@
 start: "2026-12"
 status: ongoing
 team: solo
+context: personal
 figure: lighthouse
+scene: sea
 tone: celadon
 stack:
   - "Godot 4"

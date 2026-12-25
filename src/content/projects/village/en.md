@@ -1,7 +1,7 @@
 ---
 title: "Village"
 summary: "My oldest school project: a game in C++."
-role: "I made 51 commits out of 78."
+role: "I built the game window and its screens: the menu, the class choice, the shop with its inventory, the pause and the mine."
 ---
 
 ## The game

@@ -11,9 +11,9 @@ const { lang, name } = Astro.props;
   <svg viewBox="0 0 300 236" aria-hidden="true">
     <path class="rim" d={cave(`${name}-rim`, 300, 236, 4)} />
     <path class="wall" d={cave(name, 300, 236, 13)} />
-    <path class="beam" d="M138 40H162L246 214H54Z" />
+    {name !== "dice" && <Fragment><path class="beam" d="M138 40H162L246 214H54Z" />
     <path class="floor" d="M14 208L100 205L200 209L286 206V222H14Z" />
-    <path class="cord" d="M150 0V28" /><path class="shade" d="M143 26H157L168 42H132Z" /><path class="bulb" d="M141 42H159L155 49H145Z" />
+    <path class="cord" d="M150 0V28" /><path class="shade" d="M143 26H157L168 42H132Z" /><path class="bulb" d="M141 42H159L155 49H145Z" /></Fragment>}
   </svg>
   <Wink lang={lang} name={name} />
 </div>
