@@ -12,3 +12,5 @@ stack:
 code:
   - https://github.com/Goosen5/Ytraffic
   - https://github.com/zoom26042604/ytraffic-front
+shots:
+  - { src: ./accueil.png, fr: "La page d’accueil", en: "The home page" }

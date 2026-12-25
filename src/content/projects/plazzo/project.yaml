@@ -14,16 +14,22 @@ stack:
   - "React"
   - "PostgreSQL"
   - "Python"
-path:
-  - figure: house
-    fr: "Agence"
-    en: "Branch office"
-  - figure: tunnel
-    fr: "Tunnel chiffré"
-    en: "Encrypted tunnel"
-  - figure: wall
-    fr: "Pare-feu du siège"
-    en: "Head office firewall"
-  - figure: city
-    fr: "Siège de Toulouse"
-    en: "Toulouse head office"
+schemes:
+  - title: { fr: "Douze agences reliées au siège", en: "Twelve branches linked to head office" }
+    nodes:
+      - { id: a, figure: house, tone: ember, x: 0, y: 0, fr: "Agence montée|sur la maquette", en: "Branch built|in the mock-up" }
+      - { id: b, figure: house, tone: celadon, x: 0, y: 1, fr: "Agence prévue", en: "Planned branch" }
+      - { id: c, figure: house, tone: celadon, x: 0, y: 2, fr: "Agence prévue", en: "Planned branch" }
+      - { id: t, figure: tunnel, tone: lamp, x: 1.1, y: 1, fr: "Tunnel chiffré", en: "Encrypted tunnel" }
+      - { id: w, figure: wall, tone: ember, x: 2.2, y: 1, fr: "Pare-feu du siège", en: "Head office firewall" }
+      - { id: s, figure: browser, tone: celadon, x: 3.5, y: 0, fr: "Serveur web,|isolé", en: "Web server,|isolated" }
+      - { id: h, figure: city, tone: lamp, x: 3.5, y: 1, fr: "Siège de Toulouse", en: "Toulouse head office" }
+      - { id: d, figure: disks, tone: celadon, x: 3.5, y: 2, fr: "Base de données,|à l’intérieur", en: "Database,|kept inside" }
+    links:
+      - { from: a, to: t, step: 1 }
+      - { from: b, to: t, step: 1, planned: true }
+      - { from: c, to: t, step: 1, planned: true }
+      - { from: t, to: w, step: 2 }
+      - { from: w, to: s, step: 3 }
+      - { from: w, to: h, step: 3 }
+      - { from: w, to: d, step: 3 }

@@ -11,3 +11,12 @@ stack:
   - "GitHub Actions"
 code:
   - https://github.com/zoom26042604/DrinkUp
+schemes:
+  - title: { fr: "Chaque fonction est découpée en trois", en: "Every feature is split in three" }
+    nodes:
+      - { id: a, figure: disks, tone: lamp, x: 0, y: 0, fr: "D’où viennent|les données", en: "Where the data|comes from" }
+      - { id: b, figure: gears, tone: ember, x: 1, y: 0, fr: "Ce que l’application|en fait", en: "What the app|does with it" }
+      - { id: c, figure: phone, tone: celadon, x: 2, y: 0, fr: "Ce qu’on voit", en: "What you see" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }

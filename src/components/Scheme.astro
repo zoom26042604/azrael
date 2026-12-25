@@ -1,0 +1,43 @@
+---
+import type { Lang } from "../lib/i18n";
+import type { Project } from "../lib/projects";
+import { layout } from "../lib/scheme";
+import { cave } from "../lib/rough";
+import Figure from "./Figure.astro";
+
+interface Props { lang: Lang; scheme: NonNullable<Project["data"]["schemes"]>[number]; seed: string }
+const { lang, scheme, seed } = Astro.props;
+const views = [["across", layout(scheme, lang, false)], ["down", layout(scheme, lang, true)]] as const;
+const seconds = (step: number) => step * 1.5;
+---
+<figure class="scheme">
+  <figcaption>{scheme.title[lang]}</figcaption>
+  {views.map(([name, { width, height, zones, links, nodes, steps }]) => {
+    const total = seconds(steps) + 1;
+    return (
+      <svg class={name} viewBox={`0 0 ${width} ${height}`} width={Math.round(width * 1.12)} height={Math.round(height * 1.12)} role={name === "across" ? "img" : undefined} aria-hidden={name === "down" ? "true" : undefined} aria-label={name === "across" ? nodes.map(({ lines }) => lines.join(" ")).join(", ") : undefined}>
+        <path class="rim" d={cave(`${seed}-rim-${name}`, width, height, 5)} />
+        <path class="wall" d={cave(`${seed}-${name}`, width, height, 14)} />
+        {zones.map(({ x, y, w, h, label }) => <g class="zone"><path d={`M${x} ${y + 3}L${x + w - 4} ${y}L${x + w} ${y + h - 4}L${x + 5} ${y + h}Z`} /><text x={x + 18} y={y + 31}>{label}</text></g>)}
+        {links.map(({ d, planned }) => <path class:list={["wire", planned && "planned"]} d={d} />)}
+        {links.filter(({ planned }) => !planned).map(({ d, step }) => {
+          const from = (seconds(step - 1) / total).toFixed(3);
+          const to = (seconds(step) / total).toFixed(3);
+          return (
+            <path class="parcel" d="M-10 -8H10V8H-10Z" opacity="0">
+              <animateMotion path={d} dur={`${total}s`} repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes={`0;${from};${to};1`} />
+              <animate attributeName="opacity" dur={`${total}s`} repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes={`0;${step === 1 ? "0.001" : from};${to}`} />
+            </path>
+          );
+        })}
+        {nodes.map(({ x, y, figure, tone, lines }) => (
+          <g class={`tone-${tone}`}>
+            <Figure name={figure} x={x - 56} y={y - 66} width={112} height={120} />
+            <text class="name" x={x} y={y + 80}>{lines.map((line, i) => <tspan x={x} dy={i ? 25 : 0}>{line}</tspan>)}</text>
+          </g>
+        ))}
+        {links.filter(({ label }) => label).map(({ label, at, upright }) => <text class:list={["note", upright && "beside"]} x={at[0]} y={at[1]}>{label}</text>)}
+      </svg>
+    );
+  })}
+</figure>

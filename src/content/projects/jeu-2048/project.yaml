@@ -11,3 +11,5 @@ stack:
 code:
   - https://github.com/zoom26042604/game-2048
 site: https://2048.zoom2604.dev
+shots:
+  - { src: ./partie.png, fr: "Une partie en cours", en: "A game in progress" }

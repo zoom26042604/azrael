@@ -12,16 +12,14 @@ stack:
   - "OAuth"
 code:
   - https://github.com/AlexandreRiv/LeForum
-path:
-  - figure: browser
-    fr: "Navigateur"
-    en: "Browser"
-  - figure: gopher
-    fr: "Serveur en Go"
-    en: "Go server"
-  - figure: key
-    fr: "Google ou GitHub"
-    en: "Google or GitHub"
-  - figure: disks
-    fr: "MySQL"
-    en: "MySQL"
+schemes:
+  - title: { fr: "Trois couches et un trousseau de clés", en: "Three layers and a set of keys" }
+    nodes:
+      - { id: a, figure: browser, tone: ember, x: 0, y: 0, fr: "Navigateur", en: "Browser" }
+      - { id: b, figure: gopher, tone: celadon, x: 1.3, y: 0, fr: "Serveur en Go", en: "Go server" }
+      - { id: c, figure: disks, tone: lamp, x: 2.6, y: 0, fr: "MySQL", en: "MySQL" }
+      - { id: d, figure: key, tone: lamp, x: 1.3, y: 1, fr: "Google ou GitHub", en: "Google or GitHub" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: d, step: 2, fr: "connexion", en: "sign in" }
+      - { from: b, to: c, step: 3 }

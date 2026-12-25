@@ -1,9 +1,9 @@
 ---
-import luigi from "../assets/drawings/luigi-small.svg?url";
+import luigi from "../assets/drawings/luigi.svg?url";
 
 interface Props { pose: "sit" | "turned" | "peek"; label?: string }
 const { pose, label } = Astro.props;
 const Tag = label ? "button" : "span";
 const attributes = label ? { type: "button" as const, "data-cat": true, "aria-label": label } : { "aria-hidden": "true" as const };
 ---
-<Tag class:list={["cat", pose]} {...attributes}><img src={luigi} alt="" width="513" height="813" loading="lazy" decoding="async" /></Tag>
+<Tag class:list={["cat", pose]} {...attributes}><img src={luigi} alt="" width="372" height="528" loading="lazy" decoding="async" /></Tag>

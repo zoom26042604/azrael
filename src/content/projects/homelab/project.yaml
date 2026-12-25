@@ -16,16 +16,44 @@ stack:
   - "PostgreSQL"
   - "Redis"
   - "Tailscale"
-path:
-  - figure: browser
-    fr: "Visiteur"
-    en: "Visitor"
-  - figure: lock
-    fr: "Traefik, en HTTPS"
-    en: "Traefik, over HTTPS"
-  - figure: helm
-    fr: "K3s"
-    en: "K3s"
-  - figure: shop
-    fr: "Mes sites"
-    en: "My sites"
+schemes:
+  - title: { fr: "Comment une modification arrive en ligne", en: "How a change goes live" }
+    nodes:
+      - { id: a, figure: terminal, tone: ember, x: 0, y: 0, fr: "J’écris la version|que je veux", en: "I write the version|I want" }
+      - { id: b, figure: folders, tone: lamp, x: 1, y: 0, fr: "Dépôt Git", en: "Git repository" }
+      - { id: c, figure: gears, tone: celadon, x: 2, y: 0, fr: "Argo CD compare|et applique", en: "Argo CD compares|and applies" }
+      - { id: d, figure: helm, tone: ember, x: 3, y: 0, fr: "K3s remplace|l’ancienne version", en: "K3s swaps out|the old version" }
+      - { id: e, figure: browser, tone: celadon, x: 4, y: 0, fr: "Le site est à jour", en: "The site is up to date" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+      - { from: d, to: e, step: 4 }
+  - title: { fr: "Ce qui se passe quand vous ouvrez cette page", en: "What happens when you open this page" }
+    nodes:
+      - { id: a, figure: browser, tone: ember, x: 0, y: 1, fr: "Vous", en: "You" }
+      - { id: b, figure: lock, tone: lamp, x: 1, y: 1, fr: "Traefik,|en HTTPS", en: "Traefik,|over HTTPS" }
+      - { id: c, figure: signpost, tone: celadon, x: 3, y: 0, fr: "Ce portfolio", en: "This portfolio" }
+      - { id: d, figure: sheet, tone: celadon, x: 3, y: 1, fr: "Mon CV", en: "My CV" }
+      - { id: e, figure: tiles2048, tone: celadon, x: 3, y: 2, fr: "Le jeu 2048", en: "The 2048 game" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: b, to: d, step: 2 }
+      - { from: b, to: e, step: 2 }
+    zones:
+      - { x: [3, 3], y: [0, 2], fr: "K3s", en: "K3s" }
+  - title: { fr: "Les outils que vous ne pouvez pas ouvrir", en: "The tools you cannot open" }
+    nodes:
+      - { id: a, figure: terminal, tone: ember, x: 0, y: 0, fr: "Moi", en: "Me" }
+      - { id: b, figure: tunnel, tone: lamp, x: 1, y: 0, fr: "Réseau privé", en: "Private network" }
+      - { id: c, figure: chart, tone: celadon, x: 2.2, y: 0, fr: "Grafana", en: "Grafana" }
+      - { id: d, figure: monitor, tone: ember, x: 3.4, y: 0, fr: "Prometheus", en: "Prometheus" }
+      - { id: e, figure: bolt, tone: lamp, x: 2.2, y: 1, fr: "Uptime Kuma", en: "Uptime Kuma" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: b, to: e, step: 2 }
+      - { from: d, to: c, step: 3, fr: "mesures", en: "metrics" }
+    zones:
+      - { x: [2.2, 3.4], y: [0, 1], fr: "Fermé à Internet", en: "Closed to the Internet" }

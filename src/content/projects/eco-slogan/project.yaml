@@ -6,3 +6,5 @@ tone: celadon
 stack:
   - "React"
   - "TypeScript"
+shots:
+  - { src: ./accueil.png, fr: "L’écran de départ", en: "The start screen" }

@@ -18,16 +18,16 @@ code:
   - https://github.com/RedPandaFlow/redpandaflow-backend
   - https://github.com/RedPandaFlow/redpandaflow-frontend
   - https://github.com/RedPandaFlow/redpandaflow-infra
-path:
-  - figure: browser
-    fr: "Site React"
-    en: "React site"
-  - figure: bolt
-    fr: "Temps réel, SignalR"
-    en: "Real time, SignalR"
-  - figure: sharp
-    fr: "API .NET"
-    en: ".NET API"
-  - figure: disks
-    fr: "PostgreSQL"
-    en: "PostgreSQL"
+schemes:
+  - title: { fr: "Une carte bouge, tout le monde le voit", en: "One card moves, everyone sees it" }
+    nodes:
+      - { id: a, figure: browser, tone: ember, x: 0, y: 0, fr: "Quelqu’un déplace|une carte", en: "Someone moves|a card" }
+      - { id: b, figure: sharp, tone: lamp, x: 1.6, y: 0, fr: "API .NET", en: ".NET API" }
+      - { id: c, figure: disks, tone: celadon, x: 3.2, y: 0, fr: "PostgreSQL", en: "PostgreSQL" }
+      - { id: d, figure: browser, tone: celadon, x: 0, y: 1, fr: "Les autres|la voient bouger", en: "The others|see it move" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: b, to: d, step: 3, fr: "SignalR", en: "SignalR", bend: down }
+    zones:
+      - { x: [3.2, 3.2], y: [0, 0], fr: "Réseau fermé", en: "Closed network" }

@@ -14,16 +14,22 @@ stack:
   - "LVM"
   - "VMware"
   - "PowerShell"
-path:
-  - figure: router
-    fr: "Internet"
-    en: "Internet"
-  - figure: wall
-    fr: "pfSense, 6 réseaux séparés"
-    en: "pfSense, 6 separate networks"
-  - figure: key
-    fr: "Active Directory"
-    en: "Active Directory"
-  - figure: folders
-    fr: "Fichiers partagés"
-    en: "Shared files"
+schemes:
+  - title: { fr: "Un pare-feu au milieu, six réseaux séparés", en: "A firewall in the middle, six separate networks" }
+    nodes:
+      - { id: a, figure: router, tone: lamp, x: 0, y: 1, fr: "Internet", en: "Internet" }
+      - { id: b, figure: wall, tone: ember, x: 1, y: 1, fr: "pfSense", en: "pfSense" }
+      - { id: c, figure: key, tone: lamp, x: 2.3, y: 0, fr: "Active Directory", en: "Active Directory" }
+      - { id: d, figure: folders, tone: celadon, x: 3.5, y: 0, fr: "Fichiers partagés", en: "Shared files" }
+      - { id: e, figure: monitor, tone: celadon, x: 2.3, y: 1, fr: "Postes des|cinq services", en: "Workstations of|five departments" }
+      - { id: f, figure: terminal, tone: ember, x: 2.3, y: 2, fr: "Debian :|journaux", en: "Debian:|logs" }
+      - { id: g, figure: disks, tone: celadon, x: 3.5, y: 2, fr: "Disques|en miroir", en: "Mirrored|disks" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: b, to: e, step: 2 }
+      - { from: b, to: f, step: 2 }
+      - { from: c, to: d, step: 3, fr: "droits", en: "rights" }
+      - { from: f, to: g, step: 3 }
+    zones:
+      - { x: [2.3, 3.5], y: [0, 2], fr: "Réseaux internes", en: "Internal networks" }

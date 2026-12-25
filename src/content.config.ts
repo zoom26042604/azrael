@@ -5,9 +5,19 @@ import { figureNames } from "./lib/figures";
 
 const month = z.string().regex(/^20\d\d-(0[1-9]|1[0-2])$/);
 
+const text = { fr: z.string(), en: z.string() };
+const tone = z.enum(["ember", "lamp", "celadon", "ivory"]);
+const span = z.tuple([z.number(), z.number()]);
+const scheme = z.strictObject({
+  title: z.strictObject(text),
+  nodes: z.array(z.strictObject({ id: z.string(), figure: z.enum(figureNames), tone, x: z.number(), y: z.number(), ...text })).min(2),
+  links: z.array(z.strictObject({ from: z.string(), to: z.string(), step: z.number().int().min(1), planned: z.boolean().default(false), bend: z.enum(["down", "right"]).optional(), fr: z.string().optional(), en: z.string().optional() })),
+  zones: z.array(z.strictObject({ x: span, y: span, ...text })).default([]),
+});
+
 const projects = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "*/project.yaml", generateId: ({ entry }) => entry.split("/")[0] }),
-  schema: z.strictObject({
+  schema: ({ image }) => z.strictObject({
     bedrock: z.boolean().default(false),
     start: month,
     end: month.optional(),
@@ -15,13 +25,14 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     team: z.enum(["solo", "duo", "team"]),
     figure: z.enum(figureNames),
-    tone: z.enum(["ember", "lamp", "celadon", "ivory"]),
+    tone,
     cat: z.enum(["sit", "turned", "peek"]).optional(),
     company: z.string().optional(),
     stack: z.array(z.string()).min(1),
     code: z.array(z.url()).default([]),
     site: z.url().optional(),
-    path: z.array(z.strictObject({ figure: z.enum(figureNames), fr: z.string(), en: z.string() })).optional(),
+    schemes: z.array(scheme).optional(),
+    shots: z.array(z.strictObject({ src: image(), ...text })).optional(),
   }),
 });
 

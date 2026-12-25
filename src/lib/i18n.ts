@@ -184,7 +184,7 @@ const en: Dictionary = {
     { figure: "cap", tone: "ember", when: "2024 to 2027", what: "Bachelor in Infrastructure and networks", where: "Ynov Campus Toulouse, now in third year" },
     { figure: "shop", tone: "ember", when: "Summer 2026", what: "Full-stack internship", where: "At Loud, on L’Atelier de Camille" },
     { figure: null, tone: "lamp", when: "From now", what: "Free seat for an internship", where: "Three months minimum, two weeks out of three in the company" },
-    { figure: null, tone: "lamp", when: "September 2027", what: "Free seat for an apprenticeship", where: "Two years, same rhythm" },
+    { figure: null, tone: "lamp", when: "September 2027", what: "Free seat for work-study", where: "Two years, same rhythm" },
   ],
   catHint: "He is hiding in four rooms.",
   contactTitle: "Send a postcard?",
