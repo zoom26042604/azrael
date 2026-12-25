@@ -22,9 +22,9 @@ schemes:
       - { id: c, figure: house, tone: celadon, x: 0, y: 2, fr: "Agence prévue", en: "Planned branch" }
       - { id: t, figure: tunnel, tone: lamp, x: 1.1, y: 1, fr: "Tunnel chiffré", en: "Encrypted tunnel" }
       - { id: w, figure: wall, tone: ember, x: 2.2, y: 1, fr: "Pare-feu du siège", en: "Head office firewall" }
-      - { id: s, figure: browser, tone: celadon, x: 3.5, y: 0, fr: "Serveur web,|isolé", en: "Web server,|isolated" }
+      - { id: s, figure: browser, tone: celadon, x: 3.5, y: 0, fr: "Site public,|isolé", en: "Public site,|isolated" }
       - { id: h, figure: city, tone: lamp, x: 3.5, y: 1, fr: "Siège de Toulouse", en: "Toulouse head office" }
-      - { id: d, figure: disks, tone: celadon, x: 3.5, y: 2, fr: "Base de données,|à l’intérieur", en: "Database,|kept inside" }
+      - { id: d, figure: disks, tone: celadon, x: 3.5, y: 2, fr: "Données,|à l’intérieur", en: "Data,|kept inside" }
     links:
       - { from: a, to: t, step: 1 }
       - { from: b, to: t, step: 1, planned: true }

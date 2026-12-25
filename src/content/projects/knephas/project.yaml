@@ -3,7 +3,7 @@ status: ongoing
 team: solo
 figure: lighthouse
 tone: celadon
-cat: sit
+cat: back
 stack:
   - "Godot 4"
   - "GDScript"

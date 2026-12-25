@@ -5,6 +5,7 @@ import { cave } from "../lib/rough";
 import Cat from "./Cat.astro";
 import Figure from "./Figure.astro";
 import Soil from "./Soil.astro";
+import Wink from "./Wink.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -21,7 +22,7 @@ const shelf = [
 <section class="stratum base" id="socle" data-floor aria-labelledby="nom-socle">
 <Soil name="socle" soil="base" pebbles={46} />
 <div class="inside">
-<header class="landing"><h2 id="nom-socle">{t.bedrock}</h2><p>{t.bedrockAbout}</p></header>
+<header class="landing"><h2 id="nom-socle">{t.bedrock}</h2><p>{t.bedrockAbout}</p><Wink lang={lang} name="noodles" /></header>
 <article class="homelab" data-room="homelab">
   <div class="cave">
     <svg class="walls" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
@@ -84,6 +85,7 @@ const shelf = [
     </ul>
   </div>
   <p class="leave"><a href="#surface">{t.goUp}</a><a href={routes.list[lang]}>{t.listLink}</a></p>
+  <Wink lang={lang} name="ring" />
 </section>
 </div>
 </section>

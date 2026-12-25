@@ -1,9 +1,14 @@
 ---
-import luigi from "../assets/drawings/luigi.svg?url";
+import back from "../assets/drawings/luigi-back.svg?url";
+import belly from "../assets/drawings/luigi-belly.svg?url";
+import loaf from "../assets/drawings/luigi-loaf.svg?url";
+import sleep from "../assets/drawings/luigi-sleep.svg?url";
+import sit from "../assets/drawings/luigi.svg?url";
 
-interface Props { pose: "sit" | "turned" | "peek"; label?: string }
+const poses = { sit, back, belly, loaf, sleep, peek: sit };
+interface Props { pose: keyof typeof poses; label?: string }
 const { pose, label } = Astro.props;
 const Tag = label ? "button" : "span";
 const attributes = label ? { type: "button" as const, "data-cat": true, "aria-label": label } : { "aria-hidden": "true" as const };
 ---
-<Tag class:list={["cat", pose]} {...attributes}><img src={luigi} alt="" width="372" height="528" loading="lazy" decoding="async" /></Tag>
+<Tag class:list={["cat", pose]} {...attributes}><img src={poses[pose]} alt="" loading="lazy" decoding="async" /></Tag>

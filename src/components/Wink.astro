@@ -1,0 +1,11 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary } from "../lib/i18n";
+import { relic, type RelicName } from "../lib/relics";
+
+interface Props { lang: Lang; name: RelicName }
+const { lang, name } = Astro.props;
+const { label, text } = dictionary[lang].winks[name];
+const { box, art } = relic(name);
+---
+<button type="button" class={`wink ${name}`} data-wink={text} aria-label={label}><svg viewBox={box} aria-hidden="true" set:html={art} /><slot /></button>

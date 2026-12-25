@@ -8,7 +8,17 @@ stack:
   - "Astro"
   - "TypeScript"
   - "SVG"
-  - "nginx"
-  - "K3s"
+  - "Docker"
 code:
   - https://github.com/zoom26042604/azrael
+schemes:
+  - title: { fr: "Comment Luigi choisit où sauter", en: "How Luigi picks where to jump" }
+    nodes:
+      - { id: a, figure: signpost, tone: lamp, x: 0, y: 0, fr: "Vous descendez|la page", en: "You scroll|down the page" }
+      - { id: b, figure: monitor, tone: celadon, x: 1.1, y: 0, fr: "Il cherche|un rebord", en: "He looks for|a ledge" }
+      - { id: c, figure: sheet, tone: ember, x: 2.2, y: 0, fr: "Sans texte|derrière lui", en: "With no text|behind him" }
+      - { id: d, figure: leaf, tone: celadon, x: 3.3, y: 0, fr: "Il saute", en: "He jumps" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }

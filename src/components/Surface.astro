@@ -1,24 +1,46 @@
 ---
 import type { Lang } from "../lib/i18n";
-import { dictionary, links, routes } from "../lib/i18n";
+import { dictionary, links } from "../lib/i18n";
+import Controls from "./Controls.astro";
+import Wink from "./Wink.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = dictionary[lang];
-const other: Lang = lang === "fr" ? "en" : "fr";
 const windows = (xs: number[], ys: number[], w = 16, h = 26) => xs.flatMap((x) => ys.map((y) => `M${x} ${y}h${w}v${h}h${-w}Z`)).join("");
-const stars = [[8, 14], [21, 7], [34, 19], [47, 9], [58, 24], [71, 6], [88, 12], [94, 30], [15, 36]];
+const stars = [[6, 12], [17, 5], [39, 8], [50, 17], [57, 7], [93, 16], [97, 34], [4, 40], [46, 34], [53, 46]];
+const rays = Array.from({ length: 24 }, (_, i) => ({ turn: i * 15, reach: i % 2 ? 470 : 405 }));
 ---
-<section class="surface" id="surface" data-floor aria-label={t.surface}>
+<section class="surface" id="surface" data-floor data-surface aria-label={t.surface}>
   <div class="sky" aria-hidden="true">
     <svg class="stars" width="100%" height="100%">
       {stars.map(([x, y], i) => (
-        <svg x={`${x}%`} y={`${y}%`} overflow="visible"><path transform={`scale(${0.6 + (i % 3) * 0.3}) rotate(${i * 17})`} d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" /></svg>
+        <svg x={`${x}%`} y={`${y}%`} overflow="visible"><path class={`twinkle-${i % 4}`} transform={`scale(${0.6 + (i % 3) * 0.3}) rotate(${i * 17})`} d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" /></svg>
       ))}
     </svg>
-    <div class="sun"></div>
-    <svg class="hills far" viewBox="0 0 1600 300" preserveAspectRatio="none"><path d="M0 170L120 128L260 160L420 92L560 148L700 110L860 156L1030 78L1180 130L1330 96L1480 142L1600 104V300H0Z" /></svg>
+    <svg class="aurora" viewBox="0 0 1900 420" preserveAspectRatio="none"><path class="a1" d="M0 150C240 40 420 220 700 120S1180 10 1420 110S1760 190 1900 60V150C1740 270 1600 200 1400 190S960 130 700 210S260 170 0 250Z" /><path class="a2" d="M0 250C260 170 460 290 700 210S1120 130 1400 190S1740 270 1900 150V200C1720 330 1600 260 1400 246S980 200 720 268S260 250 0 306Z" /></svg>
+    <div class="sun">
+      <svg viewBox="-500 -500 1000 1000">
+        <g class="rays">{rays.map(({ turn, reach }) => <path transform={`rotate(${turn})`} d={`M-17 -318L0 ${-reach}L17 -318Z`} />)}</g>
+        <circle class="halo-2" r="336" /><circle class="halo-1" r="286" /><circle class="disc" r="238" /><path class="shine" d="M-150 -118A190 190 0 0 1 28 -188A206 206 0 0 0 -150 -118Z" />
+      </svg>
+    </div>
+    <svg class="clouds" viewBox="0 0 1900 400" preserveAspectRatio="xMidYMin slice"><path class="c1" d="M1010 250Q1022 214 1062 222Q1080 184 1126 200Q1168 176 1190 214Q1236 208 1244 250Z" /><path class="c2" d="M1500 128Q1512 98 1546 106Q1566 70 1608 88Q1646 76 1660 108Q1696 104 1704 128Z" /><path class="c1" d="M250 372Q262 344 292 350Q312 320 350 336Q382 326 394 352Q420 350 426 372Z" /></svg>
   </div>
+  <Wink lang={lang} name="dragon" />
+  <svg class="range far" viewBox="0 0 1900 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="stone" d="M0 330L130 268L250 316L400 250L560 318L700 262L850 300L1010 150L1160 262L1330 196L1470 268L1620 140L1760 240L1900 160V440H0Z" />
+    <path class="glint" d="M130 268L250 316L204 350L171 309L156 313L140 290ZM400 250L560 318L499 352L454 308L435 314L413 281ZM700 262L850 300L793 334L751 295L733 298L712 279ZM1010 150L1160 262L1103 296L1061 246L1043 255L1022 202ZM1330 196L1160 262L1225 296L1272 253L1293 258L1316 226ZM1620 140L1470 268L1527 302L1569 250L1587 260L1608 199ZM1900 160L1760 240L1813 274L1852 229L1869 235L1889 197Z" />
+    <path class="snowcap" d="M130 268L176 286L149 296L138 282L122 304L109 286L81 292ZM400 250L461 276L424 280L409 266L391 288L374 270L343 275ZM700 262L757 276L722 287L709 273L691 295L676 277L647 283ZM1010 150L1067 193L1034 211L1019 197L1001 219L984 201L949 207ZM1330 196L1383 223L1354 227L1339 213L1321 235L1304 217L1265 221ZM1620 140L1673 178L1642 193L1629 179L1611 201L1596 183L1563 189Z" />
+  </svg>
+  <Wink lang={lang} name="watcher" />
+  <Wink lang={lang} name="school" />
+  <svg class="range mid" viewBox="0 0 1900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="stone" d="M0 150L170 92L330 158L520 84L720 160L930 104L1130 170L1340 100L1540 164L1720 96L1900 150V300H0Z" />
+    <path class="glint" d="M170 92L330 158L262 170L220 132ZM520 84L720 160L630 172L570 124ZM930 104L1130 170L1040 184L980 142ZM1340 100L1130 170L1230 184L1300 138ZM1720 96L1540 164L1640 176L1690 132Z" />
+    <path class="firs" d="M27 166l-17 110h34zM76 183l-12 89h24zM124 165l-12 70h24zM149 173l-19 75h38zM204 184l-13 96h26zM245 150l-15 86h30zM292 161l-18 70h36zM354 154l-14 99h28zM395 178l-14 68h28zM422 150l-15 109h30zM474 160l-14 78h28zM524 162l-15 71h30zM582 162l-18 79h36zM606 173l-18 70h36zM656 166l-13 81h26zM707 188l-12 98h24zM765 171l-13 79h26zM801 169l-19 104h38zM846 161l-19 90h38zM904 161l-12 76h24zM928 172l-18 61h36zM991 176l-17 84h34zM1038 150l-19 62h38zM1088 161l-15 67h30zM1136 165l-19 82h38zM1174 172l-16 109h32zM1218 156l-17 78h34zM1251 177l-13 73h26zM1306 182l-17 69h34zM1352 167l-13 79h26zM1409 170l-16 71h32zM1436 190l-14 106h28zM1502 169l-19 70h38zM1549 153l-13 98h26zM1589 175l-12 75h24zM1641 188l-17 76h34zM1678 176l-14 63h28zM1730 152l-19 81h38zM1762 158l-14 100h28zM1815 156l-14 87h28zM1859 159l-12 86h24z" />
+  </svg>
+  <canvas class="weather" data-weather aria-hidden="true"></canvas>
   <div class="hello">
     <h1><span>Nathan</span> <span>Ferre</span></h1>
     <p class="intro">{t.intro}</p>
@@ -28,10 +50,11 @@ const stars = [[8, 14], [21, 7], [34, 19], [47, 9], [58, 24], [71, 6], [88, 12],
       <a class="plain" href="#moi">{t.goDown}</a>
     </p>
   </div>
-  <a class="language" href={routes.home[other]} hreflang={other} lang={other}>{t.otherLang}</a>
-  <div class="ground" aria-hidden="true">
-    <svg class="hills near" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0 96L150 70L330 112L520 60L700 104L900 74L1090 118L1290 66L1450 100L1600 78V200H0Z" /></svg>
-    <svg class="town" viewBox="0 0 900 380">
+  <Controls lang={lang} />
+  <div class="ground">
+    <Wink lang={lang} name="burrow" />
+    <span class="ledge" data-perch></span>
+    <svg class="town" aria-hidden="true" viewBox="0 0 900 380">
       <g class="ink"><path d="M8 382V214L72 158L136 214V382ZM150 382V196H300V382ZM318 382V238H386V206H374V178H386V160H398V136H410V114H422V92L436 20L450 92V114H462V136H474V160H486V178H498V206H486V238H560V382ZM576 382V230L640 176L704 230V382Z" /></g>
       <path class="brick" d="M18 380V220L72 172L126 220V380Z" /><path class="roof" d="M4 218L72 154L140 218L130 230L72 178L14 230Z" />
       <path class="brick-2" d="M158 380V206H292V380Z" /><path class="roof" d="M146 188H304V208H146Z" />
@@ -47,10 +70,12 @@ const stars = [[8, 14], [21, 7], [34, 19], [47, 9], [58, 24], [71, 6], [88, 12],
       <path class="ink" d="M752 380L758 232H768L774 380Z" /><path class="leaves" d="M690 218Q700 176 742 182Q764 150 800 178Q838 180 836 218Q800 238 764 230Q722 240 690 218Z" />
       <path class="ink" d="M806 380V332H812V380ZM892 380V332H898V380Z" /><path class="net" d="M812 338H892V372H812ZM828 338V372M844 338V372M860 338V372M876 338V372M812 350H892M812 361H892" />
       <path class="ball" d="M842 296a11 11 0 1 0 .1 0Z" />
-      <path class="ink cat-roof" d="M222 188Q216 168 230 160L229 148L237 153H246L254 148L253 162Q262 172 258 188Z" /><path class="tail" d="M256 184Q276 184 272 166" />
+      <g class="snow"><path d="M2 220L72 150L142 220L130 226Q116 214 104 210Q92 188 72 176Q54 186 44 206Q28 212 14 228ZM144 190V180Q170 170 200 178T262 176T306 184V192Q290 202 276 194T238 196T196 194T160 198ZM316 236V228Q344 220 376 228H380V238Q350 246 316 236ZM492 228Q530 218 564 230V238Q530 246 492 238ZM570 236L640 166L710 236L698 244Q684 230 672 226Q658 206 640 194Q622 206 612 224Q596 230 582 246ZM430 58L436 24L443 58Q436 66 430 58ZM690 214Q700 170 742 178Q764 146 800 174Q838 176 836 206Q820 198 806 206T770 200T726 208T690 214Z"/></g>
+      <g class="garland"><path d="M146 210Q186 236 226 212T304 210M318 254Q360 280 400 256M474 256Q520 282 562 254"/><path class="g1" d="M168 220h9v11h-9zM246 220h9v11h-9zM336 264h9v11h-9zM494 266h9v11h-9z"/><path class="g2" d="M196 222h9v11h-9zM276 220h9v11h-9zM364 268h9v11h-9zM528 270h9v11h-9z"/></g>
+      <g class="bloom"><circle cx="724" cy="196" r="7"/><circle cx="756" cy="184" r="8"/><circle cx="790" cy="190" r="7"/><circle cx="812" cy="208" r="8"/><circle cx="770" cy="212" r="7"/><circle cx="738" cy="216" r="6"/></g>
     </svg>
     <div class="tower">
-      <svg viewBox="0 0 200 380">
+      <svg viewBox="0 0 200 380" aria-hidden="true">
         <path class="frame-back" d="M100 60L176 380M100 60L24 380" />
         <path class="frame" d="M66 380L92 70M134 380L108 70M74 300H126M80 220H120M86 140H114M74 300L120 220M126 300L80 220M80 220L114 140M120 220L86 140" />
         <g class="wheel"><circle cx="100" cy="56" r="40" /><path d="M100 16V96M60 56H140M72 28L128 84M128 28L72 84" /><circle class="hub" cx="100" cy="56" r="8" /></g>

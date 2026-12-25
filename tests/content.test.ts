@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { dictionary } from "../src/lib/i18n";
 import { cave, ridge } from "../src/lib/rough";
+import { relicNames } from "../src/lib/relics";
 import { layout } from "../src/lib/scheme";
 
 const root = join(import.meta.dirname, "../src/content/projects");
@@ -17,6 +18,11 @@ describe("projects", () => {
     const text = ["project.yaml", "fr.md", "en.md"].map((file) => readFileSync(join(root, slug, file), "utf8")).join("\n");
     expect(text).not.toMatch(/\b\d{1,3}(\.\d{1,3}){3}\b/);
     expect(text).not.toMatch(/(password|mot de passe|token)\s*[:=]/i);
+  });
+
+  it.each(["homelab", "brain", "portfolio", "asteria", "cv"])("%s keeps the live setup vague", (slug) => {
+    const text = ["project.yaml", "fr.md", "en.md"].map((file) => readFileSync(join(root, slug, file), "utf8")).join("\n");
+    expect(text).not.toMatch(/tailscale|wireguard|traefik|\bredis\b|uptime kuma|réseau privé|private network|hostNetwork|\bv?\d+\.\d+\.\d+\b|\bssh\b/i);
   });
 
   it("hides exactly the number of cats the text announces", () => {
@@ -52,5 +58,11 @@ describe("diagrams", () => {
 
   it("refuses an arrow to nowhere", () => {
     expect(() => layout({ nodes: [...nodes], links: [{ ...link, to: "z" }], zones: [] }, "fr", false)).toThrow("z");
+  });
+});
+
+describe("nods", () => {
+  it.each(relicNames)("%s has its words in both languages", (name) => {
+    for (const lang of ["fr", "en"] as const) expect(dictionary[lang].winks[name].text.length).toBeGreaterThan(20);
   });
 });

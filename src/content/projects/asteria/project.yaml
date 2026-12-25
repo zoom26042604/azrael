@@ -15,12 +15,22 @@ code:
   - https://github.com/AsteriaJDR/asteria-front
   - https://github.com/AsteriaJDR/asteria-infra
 schemes:
-  - title: { fr: "Du joueur à la base de données", en: "From the player to the database" }
+  - title: { fr: "Du joueur à sa partie", en: "From the player to the game" }
     nodes:
-      - { id: a, figure: dice, tone: ember, x: 0, y: 0, fr: "Joueurs", en: "Players" }
-      - { id: b, figure: angular, tone: ember, x: 1, y: 0, fr: "Site Angular", en: "Angular site" }
-      - { id: c, figure: coffee, tone: lamp, x: 2, y: 0, fr: "API Spring Boot", en: "Spring Boot API" }
-      - { id: d, figure: disks, tone: celadon, x: 3, y: 0, fr: "PostgreSQL", en: "PostgreSQL" }
+      - { id: a, figure: dice, tone: ember, x: 0, y: 0, fr: "Les joueurs", en: "Players" }
+      - { id: b, figure: angular, tone: ember, x: 1, y: 0, fr: "Le site", en: "The site" }
+      - { id: c, figure: castle, tone: lamp, x: 2, y: 0, fr: "La table de jeu", en: "The game table" }
+      - { id: d, figure: book, tone: celadon, x: 3, y: 0, fr: "Les parties|enregistrées", en: "Saved|games" }
+    links:
+      - { from: a, to: b, step: 1 }
+      - { from: b, to: c, step: 2 }
+      - { from: c, to: d, step: 3 }
+  - title: { fr: "Avant de louer un serveur", en: "Before renting a server" }
+    nodes:
+      - { id: a, figure: bubbles, tone: lamp, x: 0, y: 0, fr: "Les besoins|de l’équipe", en: "What the|team needs" }
+      - { id: b, figure: clipboard, tone: celadon, x: 1.1, y: 0, fr: "Hébergeurs|comparés", en: "Hosts|compared" }
+      - { id: c, figure: chart, tone: lamp, x: 2.2, y: 0, fr: "Budget chiffré", en: "Costed budget" }
+      - { id: d, figure: sheet, tone: ember, x: 3.3, y: 0, fr: "Décision écrite,|avec sa raison", en: "Written decision,|with its reason" }
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }

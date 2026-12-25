@@ -4,10 +4,20 @@ summary: "Le serveur qui fait tourner cette page, mes autres sites et mes outils
 role: "Projet personnel. Tout est de moi, de l’installation à l’entretien."
 ---
 
-J’ai un serveur loué chez un hébergeur, avec un petit cluster Kubernetes (K3s) dessus. Mes sites y tournent, ainsi que les outils qui les surveillent.
+## Une seule source de vérité
 
-Je ne modifie rien à la main sur le serveur. L’état voulu est écrit dans un dépôt Git, et Argo CD le compare en continu à ce qui tourne vraiment. Quand je change une ligne, il l’applique. Pour revenir en arrière, je remets la version d’avant.
+Tout ce qui tourne sur ce serveur est décrit dans un dépôt Git : chaque site, chaque outil, sa mémoire, ses contrôles de santé. Je ne change rien à la main. J’écris l’état que je veux, un robot le compare à l’état réel et corrige l’écart.
 
-Traefik reçoit les visiteurs et s’occupe des certificats HTTPS. Les outils d’administration, eux, ne sont pas ouverts sur Internet : il faut passer par un réseau privé. Prometheus et Grafana gardent un œil sur les ressources, Uptime Kuma sur la disponibilité.
+L’avantage se voit le jour où quelque chose casse : l’historique dit ce qui a changé et quand, et revenir en arrière consiste à remettre la version d’avant.
 
-C’est ici que j’ai compris la différence entre une application qu’on peut jeter et recréer, et une base de données qu’il faut traiter avec soin.
+## Des sites qu’on peut jeter
+
+Un site comme celui-ci ne garde rien. On peut l’arrêter, le supprimer et le recréer à l’identique en quelques secondes. Une base de données, c’est l’inverse : elle a une identité et un disque qui doit lui survivre. Séparer ces deux familles est la chose la plus utile que ce projet m’a apprise.
+
+Chaque application annonce aussi ce qu’elle consomme et comment vérifier qu’elle va bien. Si elle ne répond plus, elle est relancée sans moi.
+
+## Voir avant de subir
+
+Des mesures sont relevées en continu et affichées sur des tableaux. Un autre outil vérifie que les sites répondent vraiment, vus du dehors.
+
+Le détail de l’installation reste volontairement flou ici : c’est un vrai serveur, pas une maquette. J’en parle volontiers de vive voix.
