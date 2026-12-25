@@ -1,6 +1,6 @@
 type Point = [number, number];
 type Bead = [number, number, number];
-type Foot = [number, number, number];
+export type Foot = [number, number, number, number?];
 
 export interface Pose {
   pelvis: Point; chest: Point; arch: number; girth: number;
@@ -14,13 +14,6 @@ const degree = Math.PI / 180;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const fixed = (value: number) => Math.round(value * 10) / 10;
-
-export function blend(a: Pose, b: Pose, t: number): Pose {
-  const pair = (left: unknown, right: unknown): unknown => Array.isArray(left)
-    ? left.map((value, i) => mix(value as number, (right as number[])[i], t))
-    : mix(left as number, right as number, t);
-  return Object.fromEntries(Object.entries(a).map(([key, value]) => [key, pair(value, b[key as keyof Pose])])) as unknown as Pose;
-}
 
 function smooth(beads: Bead[], steps = 5): Bead[] {
   const at = (i: number) => beads[clamp(i, 0, beads.length - 1)];
@@ -44,6 +37,8 @@ function outline(points: Point[]): string {
   const last = points[points.length - 1];
   return `M${middle(last, points[0])}${points.map((point, i) => `Q${fixed(point[0])} ${fixed(point[1])} ${middle(point, points[(i + 1) % points.length])}`).join("")}Z`;
 }
+
+type Lens = (bead: Bead, aside?: number) => Bead;
 
 function tube(beads: Bead[]): string {
   const line = smooth(beads);
@@ -85,45 +80,56 @@ function bend(from: Point, to: Point, upper: number, lower: number, side: 1 | -1
 const above = ([x, y]: Point, r: number): Point => [x, Math.min(y, -r)];
 const bones = { thigh: 33, shank: 35, heel: 21, arm: 27, forearm: 31, hand: 10 };
 
-function hind(hip: Point, [x, y, lean]: Foot): { path: string; knee: Point } {
+const limb = (beads: Bead[], from: number, to: number, lens: Lens) => beads.map((bead, i) => lens(bead, mix(from, to, i / (beads.length - 1))));
+
+function hind(hip: Point, foot: Foot, wide: number, lens: Lens): { path: string; knee: Point } {
+  const [x, y, lean, aside = wide] = foot;
   const ball: Point = [x, y - 4.2];
   const hock: Point = [ball[0] - Math.sin(lean * degree) * bones.heel, ball[1] - Math.cos(lean * degree) * bones.heel];
   const knee = above(bend(hip, hock, bones.thigh, bones.shank, 1), 10);
   const toe = clamp(1 - Math.max(0, -lean - 20) / 60, 0.2, 1) * 6;
   return {
     knee,
-    path: tube([[hip[0] - 2, hip[1] - 3, 15], [mix(hip[0], knee[0], 0.55) - 1, mix(hip[1], knee[1], 0.55), 14], [knee[0] - 1, knee[1], 9.5], [mix(knee[0], hock[0], 0.55), mix(knee[1], hock[1], 0.55), 6.6], [hock[0], hock[1], 4.3], [mix(hock[0], ball[0], 0.6), mix(hock[1], ball[1], 0.6), 3.9], [ball[0], ball[1], 4.2], [ball[0] + toe, ball[1] + 0.6, 3.6]]),
+    path: tube(limb([[hip[0] - 2, hip[1] - 3, 15.5], [mix(hip[0], knee[0], 0.55) - 1, mix(hip[1], knee[1], 0.55), 14], [knee[0] - 1, knee[1], 9.5], [mix(knee[0], hock[0], 0.55), mix(knee[1], hock[1], 0.55), 6.6], [hock[0], hock[1], 4.3], [mix(hock[0], ball[0], 0.6), mix(hock[1], ball[1], 0.6), 3.9], [ball[0], ball[1], 4.2], [ball[0] + toe, ball[1] + 0.6, 4]], wide, aside, lens)),
   };
 }
 
-function fore(shoulder: Point, [x, y, lean]: Foot): { path: string; elbow: Point } {
+function fore(shoulder: Point, foot: Foot, wide: number, lens: Lens): { path: string; elbow: Point } {
+  const [x, y, lean, aside = wide] = foot;
   const ball: Point = [x, y - 4.2];
   const wrist: Point = [ball[0] - Math.sin(lean * degree) * bones.hand, ball[1] - Math.cos(lean * degree) * bones.hand];
   const elbow = above(bend(shoulder, wrist, bones.arm, bones.forearm, -1), 7.5);
   const toe = clamp(1 - Math.max(0, -lean) / 70, -0.6, 1) * 5;
   return {
     elbow,
-    path: tube([[shoulder[0] - 3, shoulder[1] - 6, 13], [mix(shoulder[0], elbow[0], 0.6), mix(shoulder[1], elbow[1], 0.6), 10.5], [elbow[0] + 1, elbow[1], 7.4], [mix(elbow[0], wrist[0], 0.5), mix(elbow[1], wrist[1], 0.5), 5.6], [wrist[0], wrist[1], 4.2], [ball[0], ball[1], 4.5], [ball[0] + toe, ball[1] + 0.4, 3.8]]),
+    path: tube(limb([[shoulder[0] - 3, shoulder[1] - 6, 13.5], [mix(shoulder[0], elbow[0], 0.6), mix(shoulder[1], elbow[1], 0.6), 10.5], [elbow[0] + 1, elbow[1], 7.4], [mix(elbow[0], wrist[0], 0.5), mix(elbow[1], wrist[1], 0.5), 5.6], [wrist[0], wrist[1], 4.2], [ball[0], ball[1], 4.5], [ball[0] + toe, ball[1] + 0.4, 4.2]], wide, aside, lens)),
   };
 }
 
-export function draw(pose: Pose): Drawing {
-  const { pelvis, chest, arch, girth, head } = pose;
+export function draw(pose: Pose, heading = 0): Drawing {
+  const { pelvis, chest, arch, girth } = pose;
+  const [cos, sin] = [Math.cos(heading * degree), Math.sin(heading * degree)];
+  const lens: Lens = ([x, y, r], aside = 0) => [x * cos - aside * sin, y + (x * sin + aside * cos) * 0.05, r];
+  const flat = (points: Point[]): Point[] => points.map(([x, y]) => lens([x, y, 0]).slice(0, 2) as Point);
   const along = Math.atan2(chest[1] - pelvis[1], chest[0] - pelvis[0]);
   const spine = (part: number, up: number): Point => [
     mix(pelvis[0], chest[0], part) + Math.sin(along) * (up + arch * 4 * part * (1 - part)),
     mix(pelvis[1], chest[1], part) - Math.cos(along) * (up + arch * 4 * part * (1 - part)),
   ];
-  const nape: Point = [mix(chest[0], head[0], 0.55) - 1.5, mix(chest[1], head[1], 0.5) - 1];
+  const nape: Point = [mix(chest[0], pose.head[0], 0.55) - 1.5, mix(chest[1], pose.head[1], 0.5) - 1];
   const back = [
-    [...spine(-0.16, -2), 15 * girth], [...spine(0.04, 0), 20 * girth], [...spine(0.34, 0), 20.5 * girth], [...spine(0.68, -1), 22.5 * girth],
-    [...spine(0.98, 1), 20.5 * girth], [nape[0], nape[1], 13.5], [head[0], head[1], 11.5],
-  ] as Bead[];
+    [...spine(-0.16, -2), 15.5 * girth], [...spine(0.04, 0), 20.5 * girth], [...spine(0.34, 0), 21.5 * girth], [...spine(0.68, -1), 23 * girth],
+    [...spine(0.98, 1), 20.5 * girth], [nape[0], nape[1], 14.5], [pose.head[0], pose.head[1], 12.5],
+  ].map((bead) => lens(bead as Bead));
   const trunk = tube(back) + back.slice(1).map(([x, y, r]) => disc([x, y, r * 0.97])).join("");
 
   const hip = spine(0, 1);
   const shoulder = spine(1, -6);
-  const legs = { hn: hind([hip[0] - 1, hip[1] + 1], pose.hindNear), hf: hind([hip[0] + 4, hip[1]], pose.hindFar), fn: fore(shoulder, pose.foreNear), ff: fore([shoulder[0] + 4, shoulder[1]], pose.foreFar) };
+  const legs = {
+    near: [hind(hip, pose.hindNear, 8, lens), fore(shoulder, pose.foreNear, 7, lens)] as const,
+    far: [hind(hip, pose.hindFar, -8, lens), fore(shoulder, pose.foreFar, -7, lens)] as const,
+  };
+  const [front, behind] = cos >= 0 ? [legs.near, legs.far] : [legs.far, legs.near];
 
   const [start, ...turns] = pose.tail;
   let at: Point = spine(-0.2, 4);
@@ -132,28 +138,31 @@ export function draw(pose: Pose): Drawing {
   for (let i = 0; i < 9; i++) {
     angle += turns[Math.min(2, Math.floor(i / 3))] * degree / 3;
     at = [at[0] + Math.cos(angle) * 8.6, Math.min(-3.6, at[1] + Math.sin(angle) * 8.6)];
-    tail.push([...at, 5 - i * 0.17]);
+    tail.push([...at, 5.4 - i * 0.18]);
   }
 
-  const [yaw, pitch, roll] = [pose.yaw * degree, pose.pitch * degree, pose.roll * degree];
-  const see = (f: number, u: number, s: number): [number, number, number] => {
+  const strand = tube(tail.map((bead) => lens(bead)));
+  const head = lens([...pose.head, 0]);
+  const [yaw, pitch, roll] = [(heading + pose.yaw * cos) * degree, pose.pitch * degree, pose.roll * degree * cos];
+  const see = (...axes: [number, number, number]): [number, number, number] => {
+    const [f, u, s] = axes.map((value) => value * 1.09);
     const forward = f * Math.cos(pitch) - u * Math.sin(pitch);
     const up = f * Math.sin(pitch) + u * Math.cos(pitch);
     const x = forward * Math.cos(yaw) - s * Math.sin(yaw);
     return [head[0] + x * Math.cos(roll) + up * Math.sin(roll), head[1] - up * Math.cos(roll) + x * Math.sin(roll), forward * Math.sin(yaw) + s * Math.cos(yaw)];
   };
-  const ball = (f: number, u: number, s: number, r: number): Bead => { const [x, y] = see(f, u, s); return [x, y, r]; };
-  const skull = ball(0, 0, 0, 15.2);
+  const ball = (f: number, u: number, s: number, r: number): Bead => { const [x, y] = see(f, u, s); return [x, y, r * 1.09]; };
+  const skull = ball(0, 0, 0, 16.2);
   const ear = (side: 1 | -1) => {
-    const base = ball(-1.5, 7.5, side * 7.8, 7.4);
-    const tip = ball(-2.5 - pose.ears * 9, 23 - pose.ears * 7, side * (13 + pose.ears * 4), 1.2);
-    const front = clamp(Math.sin(yaw) * 0.9 + side * Math.cos(yaw) * 0.45, 0, 1);
-    const cup: Point[] = [[base[0] - 4 * front, base[1] - 1.5], [mix(base[0], tip[0], 0.8), mix(base[1], tip[1], 0.78)], [base[0] + 4 * front, base[1] - 1.5]];
-    return { path: hull(base, tip), inner: front > 0.25 ? `M${cup.map(([x, y]) => `${fixed(x)} ${fixed(y)}`).join("L")}Z` : "" };
+    const base = ball(-1.5, 7.5, side * 8.6, 8.2);
+    const tip = ball(-2 - pose.ears * 9, 27 - pose.ears * 9, side * (15.5 + pose.ears * 4), 1.1);
+    const open = clamp(Math.sin(yaw) * 0.9 + side * Math.cos(yaw) * 0.45, 0, 1);
+    const cup: Point[] = [[base[0] - 4.4 * open, base[1] - 1.5], [mix(base[0], tip[0], 0.8), mix(base[1], tip[1], 0.78)], [base[0] + 4.4 * open, base[1] - 1.5]];
+    return { path: hull(base, tip), inner: open > 0.25 ? `M${cup.map(([x, y]) => `${fixed(x)} ${fixed(y)}`).join("L")}Z` : "" };
   };
   const near = ear(1);
   const far = ear(-1);
-  const face = [disc(skull), hull(ball(3, -2, 5, 9.6), ball(12.5, -5, 1.6, 5.8)), hull(ball(3, -2, -5, 9.6), ball(12.5, -5, -1.6, 5.8)), hull(ball(4, -7, 0, 7), ball(11, -8.6 - pose.mouth * 5, 0, 4))].join("");
+  const face = [disc(skull), hull(ball(3, -2.4, 6, 10.4), ball(12.8, -5, 1.9, 6.2)), hull(ball(3, -2.4, -6, 10.4), ball(12.8, -5, -1.9, 6.2)), hull(ball(4, -7, 0, 7), ball(11, -8.6 - pose.mouth * 5, 0, 4))].join("");
 
   let eyes = "";
   let pupils = "";
@@ -161,11 +170,11 @@ export function draw(pose: Pose): Drawing {
   for (const side of [1, -1]) {
     const facing = 0.86 * Math.sin(yaw) * Math.cos(pitch * 0.5) + side * 0.52 * Math.cos(yaw);
     if (facing < 0.14) continue;
-    const [x, y] = see(12, 2.2, side * 6.6);
-    const wide = 4.3 * Math.min(1, facing * 1.25);
+    const [x, y] = see(12.4, 2.4, side * 7);
+    const wide = 4.6 * Math.min(1, facing * 1.25);
     const tilt = roll + side * -0.16 * Math.sin(yaw) - pitch * Math.cos(yaw);
     const spot = (dx: number, dy: number) => `${fixed(x + dx * Math.cos(tilt) - dy * Math.sin(tilt))} ${fixed(y + dx * Math.sin(tilt) + dy * Math.cos(tilt))}`;
-    const tall = 4 * pose.eyes;
+    const tall = 4.3 * pose.eyes;
     if (pose.eyes > 0.16) {
       eyes += `M${spot(-wide, 0.4)}C${spot(-wide * 0.5, -tall)} ${spot(wide * 0.6, -tall)} ${spot(wide, -0.4)}C${spot(wide * 0.5, tall * 0.85)} ${spot(-wide * 0.5, tall * 0.9)} ${spot(-wide, 0.4)}Z`;
       const slit = wide * 0.27;
@@ -174,7 +183,7 @@ export function draw(pose: Pose): Drawing {
     } else lids += `M${spot(-wide, -0.4)}Q${spot(0, 2.4)} ${spot(wide, -0.6)}`;
   }
 
-  const [nx, ny, nz] = see(18.4, -3.2, 0);
+  const [nx, ny, nz] = see(19.2, -3.2, 0);
   const wing = 1 + 0.9 * Math.max(0, Math.sin(yaw));
   const nose = nz > -2 ? `M${fixed(nx - wing)} ${fixed(ny - 1)}L${fixed(nx + wing)} ${fixed(ny - 1)}L${fixed(nx)} ${fixed(ny + 1.2)}Z` : "";
   const whiskers = [1, -1].flatMap((side) => Math.sin(yaw) * 0.6 + side * Math.cos(yaw) < 0.05 ? [] : [3, 0, -3].map((lift) => {
@@ -184,18 +193,17 @@ export function draw(pose: Pose): Drawing {
     return `M${fixed(ax)} ${fixed(ay)}Q${fixed(bx)} ${fixed(by)} ${fixed(cx)} ${fixed(cy)}`;
   })).join("");
 
-  const line = (points: Point[]) => `M${fixed(points[0][0])} ${fixed(points[0][1])}Q${fixed(points[1][0])} ${fixed(points[1][1])} ${fixed(points[2][0])} ${fixed(points[2][1])}`;
-  const { knee } = legs.hn;
-  const { elbow } = legs.fn;
-  const folds = line([[hip[0] + 13, hip[1] - 9], [mix(hip[0], knee[0], 0.45) + 17, mix(hip[1], knee[1], 0.45)], [knee[0] + 8, knee[1] - 4]])
+  const line = (points: Point[]) => { const [a, b, c] = flat(points); return `M${fixed(a[0])} ${fixed(a[1])}Q${fixed(b[0])} ${fixed(b[1])} ${fixed(c[0])} ${fixed(c[1])}`; };
+  const [{ knee }, { elbow }] = front;
+  const folds = Math.abs(cos) < 0.6 ? "" : line([[hip[0] + 13, hip[1] - 9], [mix(hip[0], knee[0], 0.45) + 17, mix(hip[1], knee[1], 0.45)], [knee[0] + 8, knee[1] - 4]])
     + line([[elbow[0] - 6, elbow[1] - 13], [elbow[0] - 9, elbow[1] - 5], [elbow[0] - 5.5, elbow[1] + 1]]);
   const wrapped = pose.wrap > 0.5;
-  const strand = tube(wrapped ? tail.slice(3).map(([x, y, r], i) => [x, y, i === 0 ? r * 0.7 : r]) : tail);
+  const curl = wrapped ? tube(tail.slice(3).map(([x, y, r], i) => lens([x, y, i === 0 ? r * 0.7 : r], 13))) : "";
   return {
-    far: legs.hf.path + legs.ff.path + (wrapped ? "" : strand),
-    body: trunk + legs.hn.path + legs.fn.path,
+    far: behind[0].path + behind[1].path + (wrapped ? "" : strand),
+    body: trunk + front[0].path + front[1].path,
     head: face + near.path + far.path,
-    strand: wrapped ? strand : "",
+    strand: curl,
     tuck: fixed(pose.tuck),
     folds, inner: near.inner + far.inner, eyes, pupils, lids, nose, whiskers,
   };
@@ -207,49 +215,31 @@ const base: Pose = {
 };
 const pose = (change: Partial<Pose>): Pose => ({ ...base, ...change });
 
+const seated: Partial<Pose> = { pelvis: [-22, -24], chest: [12, -69], arch: 5, head: [27, -105], yaw: 34, hindNear: [8, 0, 80], hindFar: [14, 0, 80], foreNear: [23, 0, 3], foreFar: [31, 0, 4], tail: [-34, -56, -64, -14], wrap: 1 };
+
 export const poses = {
   stand: base,
-  sit: pose({ pelvis: [-22, -24], chest: [12, -69], arch: 5, girth: 1, head: [27, -104], yaw: 34, hindNear: [8, 0, 80], hindFar: [14, 0, 80], foreNear: [23, 0, 3], foreFar: [31, 0, 4], tail: [-34, -56, -64, -14], wrap: 1 }),
-  watch: pose({ pelvis: [-22, -24], chest: [12, -69], arch: 5, girth: 1, head: [23, -105], yaw: 82, roll: 5, hindNear: [8, 0, 80], hindFar: [14, 0, 80], foreNear: [23, 0, 3], foreFar: [31, 0, 4], tail: [-34, -56, -64, -14], wrap: 1 }),
-  lie: pose({ pelvis: [-32, -21], chest: [22, -30], arch: 4, girth: 1, head: [44, -61], yaw: 44, hindNear: [2, 0, 84], hindFar: [8, 0, 84], foreNear: [60, 0, 72], foreFar: [52, 0, 72], tail: [6, -26, -14, 22], wrap: 0 }),
-  loaf: pose({ pelvis: [-26, -23], chest: [18, -25], arch: 9, girth: 1.06, head: [38, -52], yaw: 60, eyes: 0.45, hindNear: [-2, 0, 84], hindFar: [2, 0, 84], foreNear: [32, 0, 70], foreFar: [26, 0, 70], tail: [-30, -46, -58, -20], wrap: 1 }),
-  sleep: pose({ pelvis: [-21, -22], chest: [16, -22], arch: 11, girth: 1.02, head: [31, -16], yaw: 38, pitch: -14, roll: 8, tuck: 1, eyes: 0, ears: 0.15, hindNear: [2, 0, 84], hindFar: [6, 0, 84], foreNear: [36, 0, 70], foreFar: [30, 0, 70], tail: [-10, -74, -62, -14], wrap: 1 }),
-  bow: pose({ pelvis: [-36, -73], chest: [22, -36], arch: -7, head: [47, -44], yaw: 8, pitch: 14, eyes: 0.25, ears: 0.35, hindNear: [-46, 0, 2], hindFar: [-34, 0, -2], foreNear: [70, 0, 66], foreFar: [62, 0, 66], tail: [44, 22, 30, -46] }),
-  crouch: pose({ pelvis: [-34, -39], chest: [28, -42], arch: 6, head: [58, -57], yaw: 6, pitch: 8, hindNear: [-22, 0, 50], hindFar: [-14, 0, 48], foreNear: [38, 0, 22], foreFar: [46, 0, 22], tail: [-16, -8, 6, 20] }),
-  push: pose({ pelvis: [-24, -72], chest: [38, -108], arch: -4, head: [66, -138], yaw: 4, pitch: 14, ears: 0.2, hindNear: [-62, 0, -28], hindFar: [-54, 0, -26], foreNear: [66, -82, -18], foreFar: [74, -88, -18], tail: [14, 6, 4, 10] }),
-  fly: pose({ pelvis: [-46, -82], chest: [40, -88], arch: -3, head: [74, -104], yaw: 4, pitch: 2, ears: 0.3, hindNear: [-104, -56, -62], hindFar: [-96, -48, -62], foreNear: [96, -62, 36], foreFar: [90, -54, 32], tail: [10, 10, 14, 10] }),
-  reach: pose({ pelvis: [-30, -104], chest: [38, -74], arch: 5, head: [69, -84], yaw: 4, pitch: -16, ears: 0.15, hindNear: [-52, -58, 12], hindFar: [-40, -52, 14], foreNear: [64, -6, 18], foreFar: [72, -12, 18], tail: [46, 12, -10, -24] }),
-  land: pose({ pelvis: [-26, -66], chest: [28, -46], arch: 12, head: [58, -62], yaw: 6, pitch: -6, hindNear: [-16, -8, 34], hindFar: [-8, -4, 34], foreNear: [38, 0, 16], foreFar: [46, 0, 16], tail: [52, 14, -12, -30] }),
-  lick: pose({ pelvis: [-22, -25], chest: [12, -64], arch: 7, girth: 1.02, head: [29, -93], yaw: 40, pitch: -30, eyes: 0.1, mouth: 0.5, tuck: 0.6, hindNear: [8, 0, 80], hindFar: [14, 0, 80], foreNear: [48, -74, 165], foreFar: [27, 0, 3], tail: [-34, -56, -64, -14], wrap: 1 }),
-  front: pose({ pelvis: [-7, -70], chest: [7, -69], arch: 0, girth: 1, head: [3, -98], yaw: 90, hindNear: [-12, 0, 4], hindFar: [10, 0, 4], foreNear: [-7, 0, 4], foreFar: [9, 0, 4], tail: [-60, -10, 30, 40] }),
-  rub: pose({ pelvis: [-22, -25], chest: [12, -65], arch: 7, girth: 1.02, head: [26, -96], yaw: 48, pitch: -22, roll: 12, eyes: 0, hindNear: [8, 0, 80], hindFar: [14, 0, 80], foreNear: [37, -96, 158], foreFar: [27, 0, 3], tail: [-34, -56, -64, -14], wrap: 1 }),
+  stroll: pose({ pelvis: [-42, -68], chest: [40, -66], head: [73, -88], yaw: 8, pitch: -6, tail: [-26, -10, -10, 30] }),
+  proud: pose({ pelvis: [-42, -68], chest: [40, -67], head: [71, -95], yaw: 10, pitch: 0, tail: [48, 6, -4, -32] }),
+  sniff: pose({ pelvis: [-42, -68], chest: [36, -58], arch: 5, head: [70, -34], yaw: 16, pitch: -34, tail: [-30, -8, -8, 26] }),
+  squat: pose({ pelvis: [-34, -47], chest: [26, -69], arch: 6, head: [48, -102], yaw: 18, hindNear: [-16, 0, 44], hindFar: [-8, 0, 44], foreNear: [31, 0, 4], foreFar: [40, 0, 4], tail: [-30, -30, -30, 10] }),
+  rise: pose({ pelvis: [-31, -45], chest: [31, -62], arch: 7, head: [62, -86], yaw: 12, pitch: -4, hindNear: [-22, 0, 34], hindFar: [-13, 0, 34], foreNear: [36, 0, 8], foreFar: [44, 0, 8], tail: [-26, -24, -20, 20] }),
+  sit: pose(seated),
+  watch: pose({ ...seated, head: [23, -106], yaw: 82, roll: 5 }),
+  fold: pose({ pelvis: [-27, -23], chest: [18, -47], arch: 6, head: [40, -79], yaw: 30, pitch: -6, hindNear: [4, 0, 82], hindFar: [10, 0, 82], foreNear: [44, 0, 40], foreFar: [36, 0, 40], tail: [-14, -40, -36, 6] }),
+  lie: pose({ pelvis: [-32, -21], chest: [22, -30], arch: 4, head: [44, -62], yaw: 44, hindNear: [2, 0, 84], hindFar: [8, 0, 84], foreNear: [60, 0, 72], foreFar: [52, 0, 72], tail: [6, -26, -14, 22] }),
+  loaf: pose({ pelvis: [-26, -23], chest: [18, -25], arch: 9, girth: 1.06, head: [38, -53], yaw: 60, eyes: 0.45, hindNear: [-2, 0, 84], hindFar: [2, 0, 84], foreNear: [32, 0, 70], foreFar: [26, 0, 70], tail: [-30, -46, -58, -20], wrap: 1 }),
+  sleep: pose({ pelvis: [-21, -22], chest: [16, -22], arch: 11, girth: 1.02, head: [31, -17], yaw: 38, pitch: -14, roll: 8, tuck: 1, eyes: 0, ears: 0.15, hindNear: [2, 0, 84], hindFar: [6, 0, 84], foreNear: [36, 0, 70], foreFar: [30, 0, 70], tail: [-10, -74, -62, -14], wrap: 1 }),
+  flop: pose({ pelvis: [-38, -20], chest: [24, -21], arch: 5, girth: 1.03, head: [57, -19], yaw: 58, pitch: -16, roll: 13, tuck: 0.9, eyes: 0, ears: 0.1, hindNear: [-6, 0, 84], hindFar: [0, 0, 84], foreNear: [72, 0, 76], foreFar: [64, 0, 76], tail: [8, -10, -8, 14] }),
+  bow: pose({ pelvis: [-40, -73], chest: [20, -34], arch: -9, head: [46, -46], yaw: 10, pitch: 16, eyes: 0.2, ears: 0.35, hindNear: [-48, 0, 2], hindFar: [-37, 0, -2], foreNear: [70, 0, 66], foreFar: [61, 0, 66], tail: [44, 22, 30, -46] }),
+  reach: pose({ pelvis: [-30, -64], chest: [54, -72], arch: 6, head: [86, -96], yaw: 8, pitch: 8, eyes: 0.35, hindNear: [-70, 0, -30], hindFar: [-46, 0, -10], foreNear: [46, 0, 0], foreFar: [57, 0, 4], tail: [-10, -10, -16, 20] }),
+  lick: pose({ ...seated, pelvis: [-22, -25], chest: [12, -64], arch: 7, head: [30, -92], yaw: 40, pitch: -28, eyes: 0.1, mouth: 0.4, tuck: 0.6, foreNear: [47, -72, 160], foreFar: [27, 0, 3] }),
+  rub: pose({ ...seated, pelvis: [-22, -25], chest: [12, -65], arch: 7, head: [27, -96], yaw: 50, pitch: -20, roll: 10, eyes: 0, foreNear: [40, -94, 158], foreFar: [27, 0, 3] }),
+  bib: pose({ ...seated, chest: [11, -66], arch: 8, head: [27, -86], yaw: 62, pitch: -62, eyes: 0, tuck: 0.8 }),
+  scratch: pose({ ...seated, pelvis: [-20, -25], chest: [13, -61], arch: 9, head: [24, -88], yaw: 58, pitch: -10, roll: -26, eyes: 0, ears: 0.35, hindNear: [45, -72, 6], hindFar: [12, 0, 80], foreNear: [20, 0, 3], foreFar: [32, 0, 6], tail: [4, -26, -20, 14], wrap: 0 }),
+  paw: pose({ ...seated, chest: [14, -68], head: [32, -102], yaw: 26, pitch: 10, foreNear: [54, -62, 40], foreFar: [29, 0, 3] }),
 } satisfies Record<string, Pose>;
 export type PoseName = keyof typeof poses;
-
-const stride = 78;
-export function walk(phase: number): Pose {
-  const step = (offset: number, middle: number, hindLeg: boolean): Foot => {
-    const t = (((phase + offset) % 1) + 1) % 1;
-    const duty = 0.64;
-    const reach = stride * duty;
-    if (t < duty) {
-      const s = t / duty;
-      return [middle + reach * (0.5 - s), 0, hindLeg ? mix(20, -34, s ** 1.5) : mix(18, -26, s ** 1.7)];
-    }
-    const s = (t - duty) / (1 - duty);
-    const eased = s * s * (3 - 2 * s);
-    const lift = Math.sin(Math.PI * Math.min(1, s * 1.06)) ** 1.1;
-    return [middle - reach * (0.5 - eased), -lift * (hindLeg ? 13 : 15), hindLeg ? mix(-34, 20, eased) - lift * 34 : mix(-26, 18, eased) - lift * 62];
-  };
-  const wave = (offset: number, times = 1) => Math.sin((phase * times + offset) * 2 * Math.PI);
-  return pose({
-    pelvis: [-42, -68 + wave(0.1, 2) * 1.3], chest: [40, -66 + wave(0.35, 2) * 1.5], arch: 3 + wave(0.2, 2) * 1.2,
-    head: [73 + wave(0.5, 2) * 0.8, -86 + wave(0.55, 2) * 0.8], yaw: 8, pitch: -6,
-    hindNear: step(0, -44, true), foreNear: step(0.75, 44, false), hindFar: step(0.5, -40, true), foreFar: step(0.25, 48, false),
-    tail: [-26 + wave(0, 1) * 3, -10 + wave(0.1, 1) * 6, -10 + wave(0.25, 1) * 9, 30 + wave(0.4, 1) * 12],
-  });
-}
-export const strideLength = stride;
 
 export function frame(drawing: Drawing, margin = 4): string {
   const xs: number[] = [];
