@@ -2669,13 +2669,21 @@ figure {
 [data-still] *::after {
   animation-play-state: paused !important;
 }
-[data-still] :is(.hello h1 span, .sun, .postmark) {
+[data-still] :is(.hello h1 span, .sun, .moon, .postmark) {
   animation: none !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .home .sun {
     animation: rise 1.5s cubic-bezier(0.16, 0.84, 0.3, 1) backwards;
+  }
+  .home .moon {
+    animation: moonrise 1.5s cubic-bezier(0.16, 0.84, 0.3, 1) backwards;
+  }
+  @keyframes moonrise {
+    from {
+      transform: translateY(60vh);
+    }
   }
   .home .hello h1 span {
     animation: stand 0.9s 0.35s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
