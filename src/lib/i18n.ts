@@ -71,7 +71,7 @@ const fr = {
   winkCount: "Clin d’œil trouvé, {n} sur {total}",
   winks: {
     burrow: { label: "Une maison creusée dans la colline, avec une chatière", text: "Clin d’œil au Hobbit. Six repas par jour, et aucune aventure avant le thé." },
-    snitch: { label: "Un scarabée doré qui vole", text: "Clin d’œil au Vif d’or de Harry Potter. Cent cinquante points si vous l’attrapez. Ah, c’est fait." },
+    snitch: { label: "Le Vif d’or, une petite balle dorée avec des ailes", text: "Clin d’œil à Harry Potter. Cent cinquante points si vous l’attrapez. Ah, c’est fait." },
     platform: { label: "Un panneau 9¾ et un chariot à moitié rentré dans le mur, avec une chouette", text: "Clin d’œil à Harry Potter. Prenez de l’élan. Si ça fait mal, c’était le mur d’à côté." },
     helmet: { label: "FUS RO DAH, un guerrier à cornes crie sur un dragon", text: "Clin d’œil à Skyrim. Fus Ro Dah : ma façon de fermer un ticket." },
     ring: { label: "Un anneau d’or aux lettres de feu, au-dessus de la lave", text: "Clin d’œil au Seigneur des anneaux. Un seul pour tout gouverner ? Ici, c’est un dépôt Git." },
@@ -186,7 +186,7 @@ const en: Dictionary = {
   winkCount: "Nod found, {n} of {total}",
   winks: {
     burrow: { label: "A house dug into the hill, with a cat flap", text: "A nod to The Hobbit. Six meals a day, and no adventure before tea." },
-    snitch: { label: "A golden beetle in flight", text: "A nod to the Golden Snitch in Harry Potter. One hundred and fifty points if you catch it. Oh, you did." },
+    snitch: { label: "The Golden Snitch, a small golden ball with wings", text: "A nod to Harry Potter. One hundred and fifty points if you catch it. Oh, you did." },
     platform: { label: "A 9¾ sign and a trolley halfway into the wall, with an owl", text: "A nod to Harry Potter. Take a run-up. If it hurts, it was the next wall." },
     helmet: { label: "FUS RO DAH, a horned warrior shouts at a dragon", text: "A nod to Skyrim. Fus Ro Dah: my way of closing a ticket." },
     ring: { label: "A gold ring with letters of fire, above lava", text: "A nod to The Lord of the Rings. One to rule everything? Around here, that is a Git repository." },
