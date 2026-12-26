@@ -13,19 +13,6 @@ const wing = (side: 1 | -1) => {
   return `<g class="flutter" transform-origin="100 74"><path fill="#f3e8c8" stroke="${ink}" stroke-width="3" stroke-linejoin="round" d="M${at(12, 78)}C${at(28, 52)} ${at(58, 36)} ${at(97, 14)}C${at(92, 24)} ${at(90, 28)} ${at(91, 34)}C${at(84, 37)} ${at(81, 41)} ${at(81, 48)}C${at(72, 49)} ${at(68, 54)} ${at(66, 61)}C${at(56, 60)} ${at(50, 65)} ${at(46, 72)}C${at(36, 70)} ${at(26, 76)} ${at(14, 86)}Z"/><path fill="none" stroke="#b98a35" stroke-width="1.8" stroke-linecap="round" d="M${at(14, 80)}Q${at(46, 46)} ${at(90, 22)}M${at(18, 80)}Q${at(50, 54)} ${at(86, 36)}M${at(20, 81)}Q${at(48, 62)} ${at(76, 49)}M${at(22, 82)}Q${at(42, 70)} ${at(62, 62)}"/></g>`;
 };
 
-const marks = ["M-6 3C-6 -5 0 -5 0 2C0 -5 6 -5 6 3V10", "M-3 -12V4C-3 9 3 8 4 3", "M-5 -1C-3 -6 3 -5 2 0C1 5 -4 4 -4 0M2 0V10M-3 -10L2 -11", "M-5 4C-1 8 5 5 4 0S-3 -5 -3 0M-1 -9H-0.5M3 -10H3.5", "M-6 4C-5 -6 1 -6 0 2C0 7 6 6 6 -1", "M4 -12C-1 -8 1 -2 1 3S-3 9 -5 5M-3 -4C0 -7 4 -5 6 -7"];
-function script(wide: number, high: number, middle: number, side: 1 | -1) {
-  const count = side > 0 ? 15 : 12;
-  const glyphs = Array.from({ length: count }, (_, i) => {
-    const turn = Math.PI * (0.18 + (i / (count - 1)) * 0.64);
-    const [x, y] = [-Math.cos(turn) * wide, side * Math.sin(turn) * high + middle];
-    const slope = Math.atan2(side * Math.cos(turn) * high, Math.sin(turn) * wide) * (180 / Math.PI);
-    return `<path transform="translate(${round(x)} ${round(y)}) rotate(${round(slope)}) scale(${round(Math.sin(turn) * 0.95)} 1)" d="${marks[(i * 5 + (i >> 2)) % marks.length]}"/>`;
-  }).join("");
-  const layer = (color: string, width: number) => `<g fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">${glyphs}</g>`;
-  return `<g class="runes">${layer("#c22a0a", side > 0 ? 5 : 3.6)}${layer(side > 0 ? "#ffef9a" : "#ff9a3c", side > 0 ? 2 : 1.6)}</g>`;
-}
-
 const drawings = {
   burrow: ["0 0 900 290", broad("chene", 580, 122, 214, 190)
     + shape("#8f3f28", "M286 96V34H320V80Z") + line("M286 50H308M298 34V50M296 66H318M306 50V66", "#5f2618", 3) + shape("#d8c39a", "M279 24H327V38H279Z", 4) + shape("#5f2618", "M292 10H301V24H292ZM306 10H315V24H306Z", 4) + `<path class="snow" d="M277 26Q303 10 329 26V30H277Z"/><path class="smoke" data-smoke="299 8" d="${plume(299, 8, 0)}"/>`
@@ -58,10 +45,6 @@ const drawings = {
     + line("M44 224L18 168", "#8a5a34", 6) + shape("#aebfc8", "M22 180L6 178Q-2 160 12 150L22 164Z", 4) + shape("#5a3a2a", "M36 238C34 208 42 190 64 186C86 190 94 208 92 238Z") + shape("#9c8064", "M38 206L44 190L54 184H76L86 190L92 206L82 202L76 210L66 202L56 210L48 202Z", 4)
     + shape("#e9dcc0", "M48 168C32 166 28 150 36 136C40 150 48 154 58 156ZM84 168C100 166 104 150 96 136C92 150 84 154 74 156Z", 4) + shape("#6f868e", "M46 186V170A20 21 0 0 1 86 170V186L78 190H54Z", 4.5) + shape("#c08a45", "M44 168H88V176H44ZM63 149H69V190H63Z", 3) + disc(94, 218, 19, "#8a5a34", 4.5) + disc(94, 218, 6.5, "#aebfc8", 3)
     + word(222, 246, 33, "#1d3f60", "FUS RO DAH")],
-  ring: ["0 0 330 264", shape("#2b0f1c", "M0 0H330V264H0Z", 0) + shape("#4f1822", "M40 264Q30 120 96 40Q165 -10 234 40Q300 120 290 264Z", 0) + shape("#7f2420", "M76 264Q70 150 118 88Q165 50 212 88Q260 150 254 264Z", 0) + shape("#1a0a14", "M0 0H70L52 34L58 70L34 112L40 160L18 206L24 264H0ZM330 0H262L278 38L270 74L296 118L288 166L312 210L304 264H330Z", 0)
-    + shape("#e8501f", "M0 214Q40 200 84 212T170 208T252 214T330 204V264H0Z", 0) + shape("#ff9a3c", "M0 230Q50 218 104 230T206 226T330 224V264H0Z", 0) + shape("#ffd76e", "M0 248Q70 238 140 248T330 242V264H0Z", 0)
-    + `<g class="neon late">${shape("#ff7a2c", "M74 232Q62 196 86 170Q88 188 100 178Q96 206 112 232ZM218 232Q236 206 232 182Q242 190 246 168Q268 200 256 232ZM140 236Q132 214 148 196Q152 208 164 192Q184 212 176 236Z", 0)}${shape("#ffd76e", "M84 234Q78 212 88 196Q98 212 100 234ZM232 234Q236 214 244 202Q252 218 248 234ZM150 238Q148 222 160 212Q170 224 168 238Z", 0)}</g>`
-    + `<g transform="translate(165 106) rotate(-7) scale(1.18)"><path d="M-100 -26A100 43 0 0 1 100 -26V26A100 43 0 0 1 -100 26Z" fill="#7a4710" stroke="${ink}" stroke-width="8" stroke-linejoin="round"/><path d="M-90 -25A90 36 0 0 1 90 -25V20A90 36 0 0 0 -90 20Z" fill="#a8611a"/>${script(90, 36, -4, -1)}<path d="M-100 -26A100 43 0 0 0 100 -26V26A100 43 0 0 1 -100 26Z" fill="#f0ad2c"/><path d="M-100 -26A100 43 0 0 0 100 -26V-15A100 43 0 0 1 -100 -15Z" fill="#ffdc7d"/><path d="M-100 15A100 43 0 0 0 100 15V26A100 43 0 0 1 -100 26Z" fill="#c27a18"/><path d="M-100 -26A100 43 0 0 0 100 -26A100 43 0 0 0 -100 -26ZM-90 -25A90 35 0 0 1 90 -25A90 35 0 0 1 -90 -25Z" fill="#ffe79c" fill-rule="evenodd"/>${script(100, 43, 1, 1)}<path d="M-92 -8Q-86 6 -74 13V30Q-88 24 -93 12Z" fill="#fffbe2"/></g>`],
 } as const;
 
 export type RelicName = keyof typeof drawings;

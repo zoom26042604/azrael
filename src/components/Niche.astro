@@ -6,7 +6,7 @@ import Wink from "./Wink.astro";
 
 interface Props { lang: Lang; name: RelicName }
 const { lang, name } = Astro.props;
-const full = ["helmet", "ring"].includes(name);
+const full = name === "helmet";
 ---
 <div class:list={["niche", `niche-${name}`, { full }]}>
   <svg viewBox="0 0 300 236" aria-hidden="true">
