@@ -165,22 +165,3 @@ export function moonArt() {
   const seas = "M-168 -108C-150 -150 -104 -172 -62 -160C-30 -150 -34 -122 -8 -116C26 -108 34 -138 66 -134C100 -128 104 -92 86 -74C70 -58 44 -66 30 -50C16 -32 34 -12 12 4C-12 20 -34 2 -58 14C-84 28 -76 62 -104 74C-136 86 -170 58 -186 22C-198 -14 -190 -72 -168 -108Z";
   return path("seas", `${seas}M118 -52C140 -58 152 -36 146 -14C140 6 116 8 108 -10C102 -26 104 -46 118 -52ZM40 24C62 16 88 26 90 46C92 66 66 76 48 66C30 56 24 32 40 24Z`);
 }
-
-export const layers = 16;
-export const veils = [{ seed: 5.2, low: 190, swing: 46, tall: 210 }, { seed: 0.7, low: 318, swing: 88, tall: 330 }];
-export function veil({ seed, low, swing, tall }: (typeof veils)[number], time: number) {
-  const count = 220;
-  const points = Array.from({ length: count + 1 }, (_, i) => {
-    const t = i / count;
-    const x = (t * 1.1 - 0.05) * 1900;
-    const foot = low + Math.sin(t * 5.2 + seed + time * 0.03) * swing + Math.sin(t * 11 + seed * 2 - time * 0.05) * swing * 0.24;
-    const body = 0.72 + 0.2 * Math.sin(t * 6.8 + seed * 2.1 + time * 0.07);
-    const rays = 0.09 * Math.sin(t * 58 + seed + time * 0.16) + 0.07 * Math.sin(t * 93 - time * 0.11) + 0.05 * Math.sin(t * 151 + seed + time * 0.2);
-    return { x, foot, high: tall * body, rays };
-  });
-  const edge = points.map(({ x, foot }) => [x, foot] as Point).reverse();
-  return Array.from({ length: layers }, (_, n) => {
-    const step = (1 - n / layers) ** 1.5;
-    return poly([...points.map(({ x, foot, high, rays }) => [x, foot - 5 - high * step * (1 + rays * 1.6)] as Point), ...edge]);
-  });
-}
