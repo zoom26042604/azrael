@@ -4,28 +4,7 @@ import { releaseSnitch } from "./snitch";
 import { changeSeasons, followTheSky, letItFall } from "./season";
 import { watchPause } from "./still";
 
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const all = <T extends HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
-
-function lightRooms() {
-  const rooms = all(".home [data-room]");
-  if (calm || rooms.length === 0) return;
-  const lights = new IntersectionObserver(
-    (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        target.classList.replace("off", "on");
-        lights.unobserve(target);
-      }
-    },
-    { rootMargin: "0px 0px -24% 0px", threshold: 0.2 },
-  );
-  for (const room of rooms) {
-    if (room.getBoundingClientRect().bottom < innerHeight * 0.7) continue;
-    room.classList.add("off");
-    lights.observe(room);
-  }
-}
 
 function followFloors() {
   const buttons = new Map(
@@ -144,7 +123,6 @@ function openRooms() {
 }
 
 openRooms();
-lightRooms();
 followFloors();
 postCard();
 findWinks();
