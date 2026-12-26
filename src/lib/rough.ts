@@ -70,3 +70,16 @@ export function scatter(seed: string, count: number) {
     kind: next(),
   }));
 }
+
+export function perforated(width: number, height: number, tooth = 10) {
+  const side = (length: number, dx: number, dy: number) => {
+    const count = Math.round(length / tooth);
+    const step = length / count;
+    return Array.from({ length: count }, (_, i) => {
+      return i % 2
+        ? `a${step / 2} ${step / 2} 0 0 0 ${dx * step} ${dy * step}`
+        : `l${dx * step} ${dy * step}`;
+    }).join("");
+  };
+  return `M0 0${side(width, 1, 0)}${side(height, 0, 1)}${side(width, -1, 0)}${side(height, 0, -1)}Z`;
+}

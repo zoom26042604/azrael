@@ -1,7 +1,8 @@
 ---
 import type { Lang } from "../lib/i18n";
 import { dictionary, links, projectPath, routes } from "../lib/i18n";
-import { cave } from "../lib/rough";
+import { massif } from "../lib/land";
+import { cave, perforated } from "../lib/rough";
 import Figure from "./Figure.astro";
 import Soil from "./Soil.astro";
 
@@ -18,6 +19,20 @@ const shelf = [
   { href: links.linkedin, name: "LinkedIn", figure: "badge", tone: "lamp" },
   { href: links.github, name: "GitHub", figure: "terminal", tone: "celadon" },
 ] as const;
+const peaks = [
+  { x: 40, y: 104, left: 70, right: 76 },
+  { x: 128, y: 82, left: 92, right: 96 },
+];
+const pines = [
+  [10, 0.52, 0],
+  [30, 0.7, 1],
+  [52, 0.5, 2],
+  [74, 0.62, 3],
+  [98, 0.46, 4],
+  [118, 0.68, 0],
+  [139, 0.52, 2],
+  [158, 0.74, 1],
+];
 ---
 
 <section class="stratum base" id="socle" data-floor aria-labelledby="nom-socle">
@@ -132,19 +147,45 @@ const shelf = [
           </div>
           <div class="address">
             <div class="stamp" aria-hidden="true">
-              <svg class="vista" viewBox="0 0 100 120">
-                <path class="air" d="M0 0H100V120H0Z" />
-                <circle class="day" cx="62" cy="50" r="26" />
-                <path class="peak" d="M0 84L28 46L48 74L66 54L100 88V120H0Z" />
-                <path class="snowy" d="M28 46L38 60L31 58L26 64L18 60Z" />
-                <path class="soil" d="M0 92Q30 84 56 92T100 90V120H0Z" />
-                <path class="mast" d="M14 104L22 66H26L34 104M18 86H30M16 96H32" />
-                <circle class="mast" cx="24" cy="62" r="7" />
+              <svg class="vista" viewBox="0 0 200 250">
+                <path class="paper-shade" d={perforated(200, 250)} transform="translate(5 6)" />
+                <path class="paper" d={perforated(200, 250)} />
+                <svg x="16" y="16" width="168" height="218" viewBox="0 0 168 218">
+                  <path class="air" d="M0 0H168V218H0Z" />
+                  <g class="by-day">
+                    <circle class="light-ring" cx="112" cy="72" r="78" />
+                    <circle class="light-ring" cx="112" cy="72" r="56" />
+                    <circle class="disc" cx="112" cy="72" r="36" />
+                    <circle class="disc-core" cx="112" cy="72" r="29" />
+                  </g>
+                  <g class="by-night">
+                    <circle class="light-ring" cx="112" cy="72" r="78" />
+                    <circle class="light-ring" cx="112" cy="72" r="56" />
+                    <circle class="moon-lit" cx="112" cy="72" r="32" />
+                    <circle class="seas" cx="102" cy="64" r="9" />
+                    <circle class="seas" cx="122" cy="82" r="6" />
+                  </g>
+                  <g class="range" set:html={massif("timbre", 218, peaks)} />
+                  <g class="firs">
+                    {pines.map(([x, size, kind]) => (
+                      <use href={`#fir-${kind}`} transform={`translate(${x} 200) scale(${size})`} />
+                    ))}
+                  </g>
+                  <path class="grass" d="M0 197Q42 188 84 196T168 193V218H0Z" />
+                </svg>
               </svg>
-              <svg class="postmark" viewBox="0 0 120 70">
-                <circle cx="34" cy="35" r="29" />
-                <circle cx="34" cy="35" r="20" />
-                <path d="M58 18Q74 10 88 18T118 18M61 32Q76 24 90 32T120 32M58 46Q74 38 88 46T118 46" />
+              <svg class="postmark" viewBox="-60 -60 120 120">
+                <path id="around" d="M-19.5 33.8A39 39 0 0 1 19.5 -33.8" />
+                <circle r="54" />
+                <circle r="33" />
+                <text class="place">
+                  <textPath href="#around" startOffset="50%">
+                    TOULOUSE
+                  </textPath>
+                </text>
+                <text class="number" y="10">
+                  31
+                </text>
               </svg>
             </div>
             <p class="to">
