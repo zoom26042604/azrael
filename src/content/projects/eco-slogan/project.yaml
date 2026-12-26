@@ -2,6 +2,7 @@ start: "2025-04"
 status: done
 team: solo
 context: school
+themes: [dev]
 figure: leaf
 scene: garden
 tone: celadon

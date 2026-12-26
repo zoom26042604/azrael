@@ -4,6 +4,7 @@ status: done
 featured: true
 team: duo
 context: school
+themes: [infra]
 figure: tower
 scene: north
 tone: celadon

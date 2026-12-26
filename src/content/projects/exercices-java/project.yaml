@@ -3,6 +3,7 @@ end: "2026-02"
 status: done
 team: solo
 context: school
+themes: [dev]
 figure: coffee
 scene: rain
 tone: lamp

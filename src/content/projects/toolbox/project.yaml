@@ -2,6 +2,7 @@ start: "2026-12"
 status: ongoing
 team: solo
 context: personal
+themes: [tools]
 figure: toolbox
 scene: bench
 tone: lamp

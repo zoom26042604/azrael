@@ -3,6 +3,7 @@ status: ongoing
 featured: true
 team: solo
 context: personal
+themes: [dev]
 figure: signpost
 scene: mine
 tone: ember

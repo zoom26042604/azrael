@@ -4,6 +4,7 @@ status: done
 featured: true
 team: team
 context: school
+themes: [dev]
 figure: bubbles
 scene: agora
 tone: celadon

@@ -4,6 +4,7 @@ status: done
 featured: true
 team: team
 context: school
+themes: [games]
 figure: houses
 scene: hills
 tone: ember

@@ -3,6 +3,7 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { sceneNames } from "./lib/backdrops";
 import { figureNames } from "./lib/figures";
+import { themeNames } from "./lib/themes";
 
 const month = z.string().regex(/^20\d\d-(0[1-9]|1[0-2])$/);
 
@@ -53,6 +54,7 @@ const projects = defineCollection({
       featured: z.boolean().default(false),
       team: z.enum(["solo", "duo", "team"]),
       context: z.enum(["personal", "school", "work"]),
+      themes: z.array(z.enum(themeNames)).min(1),
       figure: z.enum(figureNames),
       scene: z.enum(sceneNames),
       tone,

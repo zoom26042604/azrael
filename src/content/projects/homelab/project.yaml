@@ -3,6 +3,7 @@ start: "2024-01"
 status: ongoing
 team: solo
 context: personal
+themes: [infra]
 figure: rack
 scene: datacenter
 tone: ember

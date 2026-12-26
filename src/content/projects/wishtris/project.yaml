@@ -2,6 +2,7 @@ start: "2026-05"
 status: done
 team: solo
 context: school
+themes: [games]
 figure: bricks
 scene: bricks
 tone: ember

@@ -2,6 +2,7 @@ start: "2025-04"
 status: done
 team: duo
 context: school
+themes: [games]
 figure: lock
 scene: cellar
 tone: lamp

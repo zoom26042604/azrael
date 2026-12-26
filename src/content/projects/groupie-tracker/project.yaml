@@ -2,6 +2,7 @@ start: "2025-02"
 status: done
 team: duo
 context: school
+themes: [dev]
 figure: vinyl
 scene: stage
 tone: ember

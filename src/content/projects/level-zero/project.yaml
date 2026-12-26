@@ -2,6 +2,7 @@ start: "2026-02"
 status: done
 team: team
 context: school
+themes: [games]
 figure: shield
 scene: dungeon
 tone: celadon
