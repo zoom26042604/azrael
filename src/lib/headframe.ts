@@ -1,6 +1,7 @@
 type Spot = [number, number];
 
 const path = (name: string, d: string) => `<path class="${name}" d="${d}"/>`;
+const rope = (d: string) => `<path class="rope" vector-effect="non-scaling-stroke" d="${d}"/>`;
 const box = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}Z`;
 const f = (value: number) => Number(value.toFixed(1));
 
@@ -48,7 +49,7 @@ export const headframe = [
   beam([88, 100], [34, 296], 7, true),
   beam([112, 100], [166, 296], 7, true),
   lattice,
-  path("rope", "M100 62V380"),
+  rope("M100 62V380"),
   beam(left(top), left(foot), 10),
   beam(right(top), right(foot), 10),
   ...[158, 222].map((y) => beam([left(y)[0] - 6, y], [right(y)[0] + 6, y], 7)),
@@ -80,6 +81,5 @@ export const headframe = [
   window(146),
   path("sill inked", "M66 382V346A34 34 0 0 1 134 346V382Z"),
   path("mouth", "M75 382V347A25 25 0 0 1 125 347V382Z"),
-  path("pool", "M100 326L122 382H78Z"),
-  path("rope", "M100 322V382"),
+  rope("M100 322V382"),
 ].join("");

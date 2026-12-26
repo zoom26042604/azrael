@@ -663,6 +663,17 @@ button {
   display: block;
   height: 100%;
 }
+.well {
+  --rise: 2.3rem;
+  position: absolute;
+  z-index: 4;
+  left: calc(var(--shaft-left) + var(--shaft-width) / 2);
+  bottom: 0;
+  width: calc(var(--g) * 0.155);
+  height: var(--rise);
+  transform: translateX(-50%);
+  background: linear-gradient(#4b7a7c, #4b7a7c) center / 3px 100% no-repeat var(--ink);
+}
 .turf {
   position: absolute;
   z-index: 3;
@@ -781,15 +792,8 @@ button {
 }
 .tower .rope {
   fill: none;
-  stroke: #6f9a99;
-  stroke-width: 2.6;
-}
-.tower .pool {
-  fill: #ffd28a;
-  opacity: 0.12;
-}
-[data-light="night"] .tower .pool {
-  opacity: 0.55;
+  stroke: #4b7a7c;
+  stroke-width: 3;
 }
 .tower .wheel {
   transform-origin: 100px 62px;
@@ -1254,7 +1258,7 @@ button {
   content: "";
   position: absolute;
   left: calc(50% - 1.5px);
-  bottom: 98%;
+  bottom: 95%;
   width: 3px;
   height: 60vh;
   background: #4b7a7c;
@@ -3217,6 +3221,10 @@ figure {
     bottom: 3.75rem;
     height: calc(112% - 0.35rem);
     max-width: none;
+  }
+  .well {
+    --rise: 4.35rem;
+    width: calc(6.6rem * 0.132);
   }
   .birds {
     left: 52%;
