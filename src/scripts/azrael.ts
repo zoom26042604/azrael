@@ -3,12 +3,14 @@ import { poses, type PoseName } from "../lib/cat";
 import { animate, Rig } from "./rig";
 import { snitch } from "./snitch";
 import { still } from "./still";
-import { openRoom, route, survey, type Hop, type Ledge } from "./world";
+import { hopsFrom, openRoom, route, survey, type Hop, type Ledge } from "./world";
 
 const between = (low: number, high: number) => low + Math.random() * (high - low);
 const pick = <T>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)];
 const petted = Symbol("petted");
 const moved = Symbol("moved");
+const missed = Symbol("missed");
+const patience = 0.9;
 const night = () => document.documentElement.dataset.light === "night";
 
 function draw<T>(list: readonly (readonly [T, number])[]): T {
@@ -50,6 +52,9 @@ export function releaseAzrael(announce: (text: string) => void) {
   let wasSeen = false;
   let downward = true;
   let told = false;
+  let alone = 0;
+  let coming = false;
+  let lastScroll = scrollY;
 
   const at = () => {
     if (!air) return { x: origin + body.x * size, y: here.y, size };
@@ -292,10 +297,10 @@ export function releaseAzrael(announce: (text: string) => void) {
     forward();
   };
 
-  const arrive = async () => {
+  const enter = async (choices: Ledge[]) => {
     const width = document.documentElement.clientWidth;
-    const gaps = ledges.flatMap((ledge) => ledge.y > innerHeight * 1.4 ? [] : [{ ledge, side: 0 as const, gap: ledge.left }, { ledge, side: 180 as const, gap: width - ledge.right }]);
-    const { ledge, side } = (gaps.length ? gaps : [{ ledge: ledges[0], side: 0 as const, gap: 0 }]).reduce((best, item) => (item.gap < best.gap ? item : best));
+    const gaps = choices.flatMap((ledge) => [{ ledge, side: 0 as const, gap: ledge.left }, { ledge, side: 180 as const, gap: width - ledge.right }]);
+    const { ledge, side } = gaps.reduce((best, item) => (item.gap < best.gap ? item : best));
     const edge = side === 0 ? -110 : width + 110;
     here = { ...ledge, left: edge, right: edge, y: ledge.y + 10 };
     origin = edge;
@@ -305,6 +310,35 @@ export function releaseAzrael(announce: (text: string) => void) {
     body.show("gather");
     await leap(side === 0 ? ledge.left + 20 : ledge.right - 20, ledge);
   };
+  const arrive = () => {
+    const near = ledges.filter(({ y }) => y <= innerHeight * 1.4);
+    return enter(near.length ? near : [ledges[0]]);
+  };
+  const rejoin = async () => {
+    const [top, bottom] = [scrollY, scrollY + innerHeight - (innerWidth < 900 ? 50 : 6)];
+    const inside = ledges.filter(({ y, size: tall, left, right }) => y > top + 105 * tall && y < bottom && right > 0 && left < innerWidth);
+    if (inside.length === 0) return;
+    const doors = ledges.flatMap((ledge, from) => {
+      const hidden = (ledge.y < top - 4 && ledge.y > top - 900) || (ledge.y - 125 * ledge.size > scrollY + innerHeight && ledge.y < bottom + 460);
+      if (!hidden) return [];
+      if (!roads.has(from)) roads.set(from, hopsFrom(ledges, from));
+      return (roads.get(from) ?? []).filter(({ to }) => inside.includes(ledges[to])).map((hop) => [hop, (0.6 + appeal[ledges[hop.to].kind]) * Math.exp(-hop.cost / 420)] as const);
+    });
+    coming = true;
+    try {
+      if (doors.length) {
+        const door = draw(doors);
+        const start = ledges[door.from];
+        const spot = stand(start, door.x);
+        body.stop();
+        body.place(Math.max(0, spot), door.land > door.x ? 0 : 180, "stand");
+        await body.gather(door.land > door.x ? 0 : 180, ledges[door.to].y > start.y + 60);
+        await leap(door.land, ledges[door.to]);
+      } else await enter(inside);
+    } finally { coming = false; }
+    await body.wait(between(0.3, 0.8));
+    await chooseAction()();
+  };
   const live = async () => {
     if (away) { await body.wait(between(12, 26)); await arrive(); }
     for (;;) {
@@ -312,7 +346,8 @@ export function releaseAzrael(announce: (text: string) => void) {
         await stay();
         await travel();
       } catch (reason) {
-        if (reason === petted) { try { await beingPetted(); } catch (again) { if (again !== petted && again !== moved) throw again; } }
+        if (reason === petted) { try { await beingPetted(); } catch (again) { if (again !== petted && again !== moved && again !== missed) throw again; } }
+        else if (reason === missed) { try { await rejoin(); } catch (again) { if (again !== petted && again !== moved && again !== missed) throw again; } }
         else if (reason !== moved) throw reason;
       }
     }
@@ -372,6 +407,9 @@ export function releaseAzrael(announce: (text: string) => void) {
     const seen = !away && visible();
     if (seen && !wasSeen) stareUntil = body.clock + between(1, 2);
     wasSeen = seen;
+    alone = seen || away || air || coming || scrollY !== lastScroll ? 0 : alone + step;
+    lastScroll = scrollY;
+    if (alone > patience) { alone = 0; body.interrupt(missed); }
     body.glance = seen ? glance() : undefined;
     body.tick(seen || away ? step : step * 4);
     if (!away) show();

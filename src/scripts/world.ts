@@ -89,7 +89,7 @@ export function survey(): Ledge[] {
     add({ id: `${room}/floor`, room, kind: "floor", left: box.left + Math.min(wide * 0.28, 74 * size + wide * 0.04), right: box.right - Math.min(wide * 0.28, 74 * size + wide * 0.04), y: box.top + high * (cave.querySelector(".workshop") ? 0.925 : 0.888), size });
   }
   let frames = 0;
-  for (const frame of document.querySelectorAll(".niche > svg, .scheme > svg, .screen")) {
+  for (const frame of document.querySelectorAll(".niche > svg, .scheme > svg, .screen, .contact .card")) {
     const box = onPage(frame);
     const [wide, high] = [box.right - box.left, box.bottom - box.top];
     if (wide < 90) continue;
