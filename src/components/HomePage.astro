@@ -4,6 +4,7 @@ import type { Lang } from "../lib/i18n";
 import { routes } from "../lib/i18n";
 import { byYear, loadProjects } from "../lib/projects";
 import Bottom from "./Bottom.astro";
+import Gallery from "./Gallery.astro";
 import Lift from "./Lift.astro";
 import Roamer from "./Roamer.astro";
 import Me from "./Me.astro";
@@ -14,7 +15,8 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const years = byYear(await loadProjects(lang));
+const projects = await loadProjects(lang);
+const years = byYear(projects);
 ---
 
 <Base lang={lang} paths={routes.home} body="home">
@@ -22,6 +24,7 @@ const years = byYear(await loadProjects(lang));
     <Surface lang={lang} />
     <div class="underground">
       <Lift lang={lang} years={years.map(({ year }) => year)} />
+      <Gallery lang={lang} projects={projects} />
       <Me lang={lang} />
       {years.map((year) => (
         <Stratum lang={lang} year={year} />

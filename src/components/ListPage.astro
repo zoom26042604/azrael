@@ -1,9 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import type { Lang } from "../lib/i18n";
-import { dictionary, formatPeriod, projectPath, routes } from "../lib/i18n";
+import { dictionary, routes } from "../lib/i18n";
 import { byYear, loadProjects } from "../lib/projects";
-import Figure from "./Figure.astro";
+import Entry from "./Entry.astro";
+import Picker from "./Picker.astro";
 
 interface Props {
   lang: Lang;
@@ -12,6 +13,7 @@ const { lang } = Astro.props;
 const t = dictionary[lang];
 const other: Lang = lang === "fr" ? "en" : "fr";
 const projects = await loadProjects(lang);
+const years = [...new Set(projects.map(({ data }) => data.start.slice(0, 4)))].sort().reverse();
 const shelves = [
   ...byYear(projects),
   { year: t.bedrock, soil: "base", projects: projects.filter(({ data }) => data.bedrock) },
@@ -25,29 +27,16 @@ const shelves = [
       {t.otherLang}
     </a>
   </header>
-  <main id="main">
+  <main id="main" data-filtered>
     <h1>{t.listTitle}</h1>
     <p class="lead">{t.listIntro}</p>
+    <Picker lang={lang} years={years} />
     {shelves.map(({ year, soil, projects: members }) => (
-      <section class:list={["shelf", soil]}>
+      <section class:list={["shelf", soil]} data-shelf>
         <h2>{year}</h2>
-        <ul>
-          {members.map(({ slug, data, story }) => (
-            <li class={`tone-${data.tone}`}>
-              <Figure name={data.figure} />
-              <div>
-                <h3>
-                  <a href={projectPath(lang, slug)}>{story.data.title}</a>
-                </h3>
-                <p>{story.data.summary}</p>
-                <p class="small">
-                  {data.stack.slice(0, 4).join(", ")}
-                  <br />
-                  {t.status[data.status]},{" "}
-                  {formatPeriod(lang, data.start, data.end, data.status === "ongoing")}
-                </p>
-              </div>
-            </li>
+        <ul class="entries">
+          {members.map((project) => (
+            <Entry lang={lang} project={project} />
           ))}
         </ul>
       </section>

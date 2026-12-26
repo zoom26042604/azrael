@@ -1,0 +1,53 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary } from "../lib/i18n";
+import { themeNames, type Theme } from "../lib/themes";
+
+interface Props {
+  lang: Lang;
+  years: string[];
+  theme?: Theme;
+}
+const { lang, years, theme = "" } = Astro.props;
+const t = dictionary[lang];
+const groups = [
+  {
+    key: "theme",
+    name: t.theme,
+    first: theme,
+    options: [["", t.allThemes], ...themeNames.map((name) => [name, t.themes[name]])],
+  },
+  { key: "year", name: t.year, first: "", options: [["", t.allYears], ...years.map((year) => [year, year])] },
+];
+---
+
+<div
+  class="picker"
+  role="group"
+  aria-label={t.filters}
+  data-picker
+  data-none={t.found.none}
+  data-one={t.found.one}
+  data-many={t.found.many}
+  hidden
+>
+  {groups.map(({ key, name, first, options }) => (
+    <div class="choice" role="group" aria-label={name}>
+      <span aria-hidden="true">{name}</span>
+      {options.map(([value, label]) => (
+        <button
+          type="button"
+          data-key={key}
+          data-value={value}
+          aria-pressed={value === first ? "true" : "false"}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  ))}
+  <p class="count" role="status" data-count></p>
+  <button type="button" class="reset" data-reset hidden>
+    {t.reset}
+  </button>
+</div>

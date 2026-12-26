@@ -1,0 +1,37 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary, routes } from "../lib/i18n";
+import type { Project } from "../lib/projects";
+import Entry from "./Entry.astro";
+import Picker from "./Picker.astro";
+import Soil from "./Soil.astro";
+
+interface Props {
+  lang: Lang;
+  projects: Project[];
+}
+const { lang, projects } = Astro.props;
+const t = dictionary[lang];
+const years = [...new Set(projects.map(({ data }) => data.start.slice(0, 4)))].sort().reverse();
+const first = "infra";
+const ordered = [...projects].sort((a, b) => Number(b.data.bedrock) - Number(a.data.bedrock));
+---
+
+<section class="stratum gallery" id="projets" data-floor data-filtered aria-labelledby="nom-projets">
+  <Soil name="projets" soil="gallery" pebbles={18} />
+  <div class="inside">
+    <header class="landing">
+      <h2 id="nom-projets">{t.galleryTitle}</h2>
+      <p>{t.galleryIntro}</p>
+    </header>
+    <Picker lang={lang} years={years} theme={first} />
+    <ul class="entries">
+      {ordered.map((project) => (
+        <Entry lang={lang} project={project} hidden={!project.data.themes.includes(first)} />
+      ))}
+    </ul>
+    <p class="leave">
+      <a href={routes.list[lang]}>{t.listLink}</a>
+    </p>
+  </div>
+</section>
