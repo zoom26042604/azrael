@@ -1,6 +1,6 @@
 ---
 title: "Exulux"
-summary: "Une application Windows qui conseille un joueur de Path of Exile 2 : quoi prendre, quoi porter, quoi jeter."
+summary: "Une application Windows qui conseille un joueur de Path of Exile 2 : quoi prendre, quoi porter, quoi jeter."
 role: "J’ai tout développé : l’application, le lien avec le moteur de Path of Building, la lecture des captures d’écran, l’installeur et les mises à jour."
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Plazzo"
-summary: "Une agence immobilière fictive : le réseau de ses treize sites et son application web."
+summary: "Une agence immobilière fictive : le réseau de ses treize sites et son application web."
 role: "À deux, projet de fin de Bachelor 2. J’ai fait toute l’infrastructure : le réseau, le tunnel, les droits et le plan de sauvegarde. Mon binôme a écrit l’application."
 ---
 

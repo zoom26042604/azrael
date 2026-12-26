@@ -1,6 +1,6 @@
 ---
 title: "GoskBot"
-summary: "Un bot pour serveur Discord : il raconte des blagues et organise des sondages."
+summary: "Un bot pour serveur Discord : il raconte des blagues et organise des sondages."
 role: "J’ai tout développé : l’aiguilleur de commandes, les blagues et les sondages."
 ---
 

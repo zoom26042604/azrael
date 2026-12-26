@@ -1,6 +1,6 @@
 ---
 title: "Capgeminimum"
-summary: "Un baby-foot connecté : des capteurs comptent les buts, un site gère les joueurs, les tournois et le classement."
+summary: "Un baby-foot connecté : des capteurs comptent les buts, un site gère les joueurs, les tournois et le classement."
 role: "J’étais à l’infrastructure : l’installation automatique du Raspberry Pi avec Ansible, le cluster Kubernetes et les trois paquets Helm."
 ---
 

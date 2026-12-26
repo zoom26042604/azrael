@@ -1,6 +1,6 @@
 ---
 title: "Stockage et sauvegarde"
-summary: "Un travail de cours en deux volets : monter un stockage partagé, puis sauvegarder un serveur et le reconstruire."
+summary: "Un travail de cours en deux volets : monter un stockage partagé, puis sauvegarder un serveur et le reconstruire."
 role: "À deux, travaux pratiques de Bachelor 3. La restauration complète et le stockage objet sont de moi."
 ---
 

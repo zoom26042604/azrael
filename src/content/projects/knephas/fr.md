@@ -1,6 +1,6 @@
 ---
 title: "Knephas"
-summary: "Une aventure à énigmes en 3D : vous êtes mort, neuf dieux vous ont abandonné, et il faut les convaincre un par un."
+summary: "Une aventure à énigmes en 3D : vous êtes mort, neuf dieux vous ont abandonné, et il faut les convaincre un par un."
 role: "Je le développe seul : l’histoire, les énigmes, les règles du jeu et les niveaux générés par script."
 ---
 

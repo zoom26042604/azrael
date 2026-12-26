@@ -1,6 +1,6 @@
 ---
 title: "Asteria"
-summary: "Un site pour jouer au jeu de rôle à distance : ses personnages, ses parties et une table en ligne."
+summary: "Un site pour jouer au jeu de rôle à distance : ses personnages, ses parties et une table en ligne."
 role: "Je m’occupe de l’infrastructure : architecture, choix de l’hébergeur, budget. Sur le site, j’ai développé la barre de navigation, l’accueil, les pages de connexion, de compte et de tables, et leur version mobile."
 ---
 
