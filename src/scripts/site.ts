@@ -1,5 +1,5 @@
 import { releaseAzrael, wakeLostCat } from "./azrael";
-import { lightAurora, riseSmoke } from "./sky";
+import { riseSmoke } from "./sky";
 import { releaseSnitch } from "./snitch";
 import { changeSeasons, followTheSky, letItFall } from "./season";
 import { watchPause } from "./still";
@@ -127,7 +127,6 @@ changeSeasons();
 letItFall();
 followTheSky();
 wakeLostCat();
-lightAurora();
 riseSmoke();
 releaseSnitch();
 releaseAzrael((words) => { const toast = document.querySelector<HTMLElement>("[data-toast]"); if (toast && words) announce(toast, words, ""); });

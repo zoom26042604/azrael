@@ -2,7 +2,7 @@
 import type { Lang } from "../lib/i18n";
 import { dictionary, links } from "../lib/i18n";
 import { random } from "../lib/rough";
-import { cloud, fir, massif, moonArt, sunArt, veil, veils, wood, type Peak } from "../lib/land";
+import { cloud, fir, massif, moonArt, sunArt, wood, type Peak } from "../lib/land";
 import { bank } from "../lib/scenery";
 import { moonPath } from "../lib/sky";
 import { town, townBox } from "../lib/town";
@@ -27,7 +27,6 @@ const near: Peak[] = [[180, 96, 260, 260], [600, 108, 280, 270], [960, 122, 260,
         <svg x={`${x}%`} y={`${y}%`} overflow="visible"><path class={`twinkle-${i % 4}`} transform={`scale(${0.6 + (i % 3) * 0.3}) rotate(${i * 17})`} d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" /></svg>
       ))}
     </svg>
-    <svg class="aurora" data-aurora viewBox="0 0 1900 600" preserveAspectRatio="none">{veils.map((item, i) => <g class={`veil-${i}`}>{veil(item, 40).map((d) => <path d={d} />)}</g>)}</svg>
     <svg class="night-stars" width="100%" height="100%">{field.map(({ x, y, r }, i) => <circle class={`twinkle-${i % 5}`} cx={`${x}%`} cy={`${y}%`} r={r} />)}</svg>
     <svg class="meteor" viewBox="0 0 200 60"><path d="M0 0L186 48A7 7 0 1 1 180 57Z" /></svg>
     <div class="moon">
