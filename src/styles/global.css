@@ -595,10 +595,10 @@ button {
 .controls button svg {
   width: 1.6rem;
   height: 1.6rem;
-  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 0.25s ease-out;
 }
 .controls button:hover svg {
-  transform: scale(1.18) rotate(-8deg);
+  transform: translateY(-2px);
 }
 .seasons [aria-pressed="true"] {
   background: var(--petrol-light);
@@ -1135,20 +1135,6 @@ button {
   outline-color: var(--ink);
 }
 
-.dusk {
-  fill: #07222a;
-  opacity: 0;
-  transition: opacity 0.7s;
-}
-.off .dusk {
-  opacity: 0.86;
-}
-.off .beam {
-  fill: none;
-}
-.off .bulb {
-  fill: #2b4a4c;
-}
 .contact-shade {
   fill: #04141a;
   opacity: 0.42;
@@ -1162,39 +1148,6 @@ button {
 .mound-foot {
   fill: #1a1222;
 }
-.off .figure :is(.solid > path, .plinth-top) {
-  fill: #123a40;
-}
-.off .figure .solid > .line {
-  fill: none;
-  stroke: #123a40;
-}
-.on .beam,
-.on .bulb {
-  animation: flicker 0.62s steps(1) both;
-}
-@keyframes flicker {
-  0% {
-    opacity: 0;
-  }
-  18% {
-    opacity: 1;
-  }
-  30% {
-    opacity: 0;
-  }
-  52% {
-    opacity: 1;
-  }
-  62% {
-    opacity: 0.2;
-  }
-  74%,
-  100% {
-    opacity: 1;
-  }
-}
-
 .cat {
   position: absolute;
   z-index: 2;
@@ -1397,17 +1350,6 @@ button {
     fill: #24484b;
   }
 }
-.off .front,
-.off .side {
-  fill: #123a40 !important;
-}
-.off .racks .cable {
-  stroke: #24565a;
-}
-.off .led {
-  fill: #24484b;
-  animation: none;
-}
 .homelab .sign h3 {
   font-size: clamp(3.4rem, 8vw, 8rem);
 }
@@ -1452,9 +1394,6 @@ button {
 }
 .den .rim {
   fill: var(--rim);
-}
-.dusk {
-  fill: #1c6166;
 }
 .dusk-sun {
   fill: #e2602a;
@@ -1815,10 +1754,10 @@ ul.plank {
 .plank .figure {
   height: 7.2rem;
   transform-origin: 50% 100%;
-  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 0.25s ease-out;
 }
 .plank a:is(:hover, :focus-visible) .figure {
-  transform: translateY(-0.5rem) rotate(-5deg);
+  transform: translateY(-0.35rem);
 }
 .plank span {
   width: 100%;
@@ -2248,11 +2187,8 @@ figure {
   font-family: var(--title);
 }
 .wink > svg {
-  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 0.3s ease-out;
   transform-origin: 50% 100%;
-}
-.wink:hover > svg {
-  transform: scale(1.05);
 }
 .wink.seen > svg {
   filter: brightness(1.12);
