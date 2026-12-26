@@ -669,7 +669,7 @@ button {
   z-index: 4;
   left: calc(var(--shaft-left) + var(--shaft-width) / 2);
   bottom: 0;
-  width: calc(var(--g) * 0.155);
+  width: round(var(--g) * 0.155, 2px);
   height: var(--rise);
   transform: translateX(-50%);
   background: linear-gradient(#4b7a7c, #4b7a7c) center / 3px 100% no-repeat var(--ink);
@@ -1267,6 +1267,10 @@ button {
   position: relative;
   display: block;
   width: 100%;
+}
+.cabin .cable {
+  stroke: #4b7a7c;
+  stroke-width: 3;
 }
 .cage-back {
   fill: #113f45;
@@ -3224,7 +3228,7 @@ figure {
   }
   .well {
     --rise: 4.35rem;
-    width: calc(6.6rem * 0.132);
+    width: 14px;
   }
   .birds {
     left: 52%;
