@@ -1,5 +1,6 @@
 const keys = ["theme", "year"] as const;
 const everything = "all";
+type Key = (typeof keys)[number];
 
 export function filterProjects() {
   for (const zone of document.querySelectorAll<HTMLElement>("[data-filtered]")) {
@@ -10,19 +11,24 @@ export function filterProjects() {
     const shelves = [...zone.querySelectorAll<HTMLElement>("[data-shelf]")];
     const count = picker.querySelector<HTMLElement>("[data-count]")!;
     const reset = picker.querySelector<HTMLButtonElement>("[data-reset]")!;
+    const languages = document.querySelectorAll<HTMLAnchorElement>("a[hreflang]");
     const chosen = { theme: "", year: "" };
     const usual = { theme: "", year: "" };
-    const asked = new URLSearchParams(location.search);
-    for (const key of keys) {
-      const own = buttons.filter(({ dataset }) => dataset.key === key);
-      const wanted = asked.get(key) === everything ? "" : asked.get(key);
-      usual[key] = own.find(({ ariaPressed }) => ariaPressed === "true")?.dataset.value ?? "";
-      chosen[key] = own.some(({ dataset }) => dataset.value === wanted) ? wanted! : usual[key];
-    }
+    for (const button of buttons)
+      if (button.ariaPressed === "true") usual[button.dataset.key as Key] = button.dataset.value ?? "";
+
+    const read = () => {
+      const asked = new URLSearchParams(location.search);
+      for (const key of keys) {
+        const wanted = asked.get(key) === everything ? "" : asked.get(key);
+        const known = buttons.some(({ dataset }) => dataset.key === key && dataset.value === wanted);
+        chosen[key] = known ? wanted! : usual[key];
+      }
+    };
 
     const show = () => {
       for (const button of buttons) {
-        const key = button.dataset.key as (typeof keys)[number];
+        const key = button.dataset.key as Key;
         button.setAttribute("aria-pressed", String(button.dataset.value === chosen[key]));
       }
       for (const entry of entries) {
@@ -36,6 +42,7 @@ export function filterProjects() {
       const { none = "", one = "", many = "" } = picker.dataset;
       count.textContent = total === 0 ? none : total === 1 ? one : many.replace("{n}", String(total));
       reset.hidden = !chosen.theme && !chosen.year;
+      for (const link of languages) link.search = location.search;
     };
     const remember = () => {
       const url = new URL(location.href);
@@ -48,17 +55,22 @@ export function filterProjects() {
 
     for (const button of buttons)
       button.addEventListener("click", () => {
-        chosen[button.dataset.key as (typeof keys)[number]] = button.dataset.value ?? "";
-        show();
+        chosen[button.dataset.key as Key] = button.dataset.value ?? "";
         remember();
+        show();
       });
     reset.addEventListener("click", () => {
       chosen.theme = chosen.year = "";
-      show();
       remember();
+      show();
       buttons[0].focus();
     });
+    addEventListener("popstate", () => {
+      read();
+      show();
+    });
     picker.hidden = false;
+    read();
     show();
   }
 }

@@ -16,3 +16,11 @@ export function recall(key: string, shelf: Shelf = "localStorage") {
     return null;
   }
 }
+
+export function recallObject<T>(key: string): T | null {
+  try {
+    return JSON.parse(recall(key, "sessionStorage") ?? "null") as T | null;
+  } catch {
+    return null;
+  }
+}

@@ -14,7 +14,8 @@ const { lang, projects } = Astro.props;
 const t = dictionary[lang];
 const years = [...new Set(projects.map(({ data }) => data.start.slice(0, 4)))].sort().reverse();
 const first = "infra";
-const ordered = [...projects].sort((a, b) => Number(b.data.bedrock) - Number(a.data.bedrock));
+const rank = ({ data }: Project) => (data.bedrock ? 0 : data.themes[0] === first ? 1 : 2);
+const ordered = [...projects].sort((a, b) => rank(a) - rank(b));
 ---
 
 <section class="stratum gallery" id="projets" data-floor data-filtered aria-labelledby="nom-projets">
