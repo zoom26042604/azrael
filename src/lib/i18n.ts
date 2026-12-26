@@ -105,23 +105,23 @@ const fr = {
     "dernier croissant",
   ],
   pause: "Arrêter les animations",
-  winkCount: "Clin d’œil trouvé, {n} sur {total}",
+  winkCount: "Trouvé : {n} sur {total}",
   winks: {
     burrow: {
       label: "Une maison creusée dans la colline, avec une chatière",
-      text: "Clin d’œil au Hobbit. Six repas par jour, et aucune aventure avant le thé.",
+      text: "Six repas par jour, et aucune aventure avant le thé.",
     },
     snitch: {
       label: "Le Vif d’or, une petite balle dorée avec des ailes",
-      text: "Clin d’œil à Harry Potter. Attrapé, cent cinquante points. Il reste dans sa boîte, en bas de l’écran : ouvrez-la pour le relâcher.",
+      text: "Cent cinquante points ! Il reste dans sa boîte, en bas de l’écran : ouvrez-la pour le relâcher.",
     },
     platform: {
       label: "Un panneau 9¾ et un chariot à moitié rentré dans le mur, avec une chouette",
-      text: "Clin d’œil à Harry Potter. Prenez de l’élan. Si ça fait mal, c’était le mur d’à côté.",
+      text: "Prenez de l’élan. Si ça fait mal, c’était le mur d’à côté.",
     },
     helmet: {
       label: "FUS RO DAH, un guerrier à cornes crie sur un dragon",
-      text: "Clin d’œil à Skyrim. Fus Ro Dah : ma façon de fermer un ticket.",
+      text: "Fus Ro Dah : ma façon de fermer un ticket.",
     },
   },
   meFloor: "Moi",
@@ -340,23 +340,23 @@ const en: Dictionary = {
     "waning crescent",
   ],
   pause: "Stop the animations",
-  winkCount: "Nod found, {n} of {total}",
+  winkCount: "Found: {n} of {total}",
   winks: {
     burrow: {
       label: "A house dug into the hill, with a cat flap",
-      text: "A nod to The Hobbit. Six meals a day, and no adventure before tea.",
+      text: "Six meals a day, and no adventure before tea.",
     },
     snitch: {
       label: "The Golden Snitch, a small golden ball with wings",
-      text: "A nod to Harry Potter. Caught, one hundred and fifty points. It stays in its box, at the bottom of the screen: open it to let it go.",
+      text: "One hundred and fifty points! It stays in its box, at the bottom of the screen: open it to let it go.",
     },
     platform: {
       label: "A 9¾ sign and a trolley halfway into the wall, with an owl",
-      text: "A nod to Harry Potter. Take a run-up. If it hurts, it was the next wall.",
+      text: "Take a run-up. If it hurts, it was the next wall.",
     },
     helmet: {
       label: "FUS RO DAH, a horned warrior shouts at a dragon",
-      text: "A nod to Skyrim. Fus Ro Dah: my way of closing a ticket.",
+      text: "Fus Ro Dah: my way of closing a ticket.",
     },
   },
   meFloor: "Me",
