@@ -8,6 +8,14 @@ export function riseSmoke() {
   const [x, y] = (smoke.dataset.smoke ?? "0 0").split(" ").map(Number);
   let clock = 0;
   let visible = true;
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(scene);
-  animate((step) => { clock += step; smoke.setAttribute("d", plume(x, y, clock)); }, () => visible);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+  }).observe(scene);
+  animate(
+    (step) => {
+      clock += step;
+      smoke.setAttribute("d", plume(x, y, clock));
+    },
+    () => visible,
+  );
 }

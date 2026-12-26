@@ -12,15 +12,29 @@ const looks: Record<Season, { colors: string[]; count: number; fall: number; swa
 };
 
 const shapes: Record<Season, (pen: CanvasRenderingContext2D, size: number) => void> = {
-  spring: (pen, size) => { pen.ellipse(0, 0, size, size * 0.55, 0, 0, Math.PI * 2); },
-  summer: (pen, size) => { pen.arc(0, 0, size * 0.42, 0, Math.PI * 2); },
-  autumn: (pen, size) => { pen.moveTo(-size, size * 0.7); pen.quadraticCurveTo(-size * 0.7, -size, size, -size); pen.quadraticCurveTo(size * 0.9, size * 0.8, -size, size * 0.7); },
-  winter: (pen, size) => { for (let i = 0; i < 6; i += 1) pen.lineTo(Math.cos(i * 1.05) * size * 0.55, Math.sin(i * 1.05) * size * 0.55); },
+  spring: (pen, size) => {
+    pen.ellipse(0, 0, size, size * 0.55, 0, 0, Math.PI * 2);
+  },
+  summer: (pen, size) => {
+    pen.arc(0, 0, size * 0.42, 0, Math.PI * 2);
+  },
+  autumn: (pen, size) => {
+    pen.moveTo(-size, size * 0.7);
+    pen.quadraticCurveTo(-size * 0.7, -size, size, -size);
+    pen.quadraticCurveTo(size * 0.9, size * 0.8, -size, size * 0.7);
+  },
+  winter: (pen, size) => {
+    for (let i = 0; i < 6; i += 1)
+      pen.lineTo(Math.cos(i * 1.05) * size * 0.55, Math.sin(i * 1.05) * size * 0.55);
+  },
 };
 
 export function changeSeasons() {
   const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-pick]")];
-  const mark = () => { for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.pick === root.dataset.season)); };
+  const mark = () => {
+    for (const button of buttons)
+      button.setAttribute("aria-pressed", String(button.dataset.pick === root.dataset.season));
+  };
   for (const button of buttons) {
     button.addEventListener("click", () => {
       const pick = button.dataset.pick as Season;
@@ -43,7 +57,7 @@ export function followTheSky() {
     const { angle, phase } = moon(new Date());
     shine.setAttribute("d", moonPath(angle, Number(shine.dataset.moon)));
     const night = root.dataset.light === "night";
-    const label = night ? `${button.dataset.day} (${names[phase]})` : button.dataset.night ?? "";
+    const label = night ? `${button.dataset.day} (${names[phase]})` : (button.dataset.night ?? "");
     button.setAttribute("aria-label", label);
     button.title = label;
   };
@@ -54,7 +68,12 @@ export function followTheSky() {
     else localStorage.setItem("light", light);
     mark();
   });
-  setInterval(() => { if (!localStorage.getItem("light")) { root.dataset.light = now(); mark(); } }, 60_000);
+  setInterval(() => {
+    if (!localStorage.getItem("light")) {
+      root.dataset.light = now();
+      mark();
+    }
+  }, 60_000);
   mark();
 }
 
@@ -63,8 +82,18 @@ export function letItFall() {
   const scene = document.querySelector<HTMLElement>("[data-surface]");
   const pen = canvas?.getContext("2d");
   if (!canvas || !scene || !pen) return;
-  let width = 0, height = 0, frame = 0, last = 0, visible = false;
-  const pieces = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), size: 4 + Math.random() * 6, phase: Math.random() * 6.28, speed: 0.6 + Math.random() * 0.8 }));
+  let width = 0,
+    height = 0,
+    frame = 0,
+    last = 0,
+    visible = false;
+  const pieces = Array.from({ length: 90 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    size: 4 + Math.random() * 6,
+    phase: Math.random() * 6.28,
+    speed: 0.6 + Math.random() * 0.8,
+  }));
 
   const paint = (now: number) => {
     const step = Math.min(0.05, (now - last) / 1000);
@@ -102,6 +131,9 @@ export function letItFall() {
     canvas.height = height * sharp;
     pen.setTransform(sharp, 0, 0, sharp, 0, 0);
   }).observe(scene);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(scene);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(scene);
   addEventListener("stillness", update);
 }

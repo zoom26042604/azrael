@@ -5,7 +5,9 @@ import { cave } from "../lib/rough";
 import Figure from "./Figure.astro";
 import Soil from "./Soil.astro";
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const t = dictionary[lang];
 const racks = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -17,72 +19,162 @@ const shelf = [
   { href: links.github, name: "GitHub", figure: "terminal", tone: "celadon" },
 ] as const;
 ---
+
 <section class="stratum base" id="socle" data-floor aria-labelledby="nom-socle">
-<Soil name="socle" soil="base" pebbles={46} />
-<div class="inside">
-<header class="landing"><h2 id="nom-socle">{t.bedrock}</h2><p>{t.bedrockAbout}</p></header>
-<article class="homelab" data-room="homelab">
-  <div class="cave">
-    <svg class="walls" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
-      <path class="rim" d={cave("homelab-rim", 1200, 420, 5)} /><path class="wall" d={cave("homelab", 1200, 420, 13)} />
-      <path class="floor" d="M14 362L300 358L620 363L900 359L1186 362V406H14Z" />
-    </svg>
-    <svg class="racks" viewBox="0 0 970 300" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
-      <path class="cable" d="M20 -120V12H956V-120" />
-      {racks.map((rack) => (
-        <g transform={`translate(${rack * 122 + 6} ${rack % 3 === 1 ? 34 : 52})`}>
-          <path class="cable" d="M50 -56V4" />
-          <path class="edge-box" d="M-4 -4H104V256H-4Z" />
-          <path class="side" d="M84 0H100V252H84Z" /><path class="front" d="M0 0H84V252H0Z" />
-          {units.map((unit) => <Fragment>
-            <path class="slot" d={`M8 ${10 + unit * 40}h68v30h-68Z`} />
-            <path class:list={["led", `blink-${(rack * 5 + unit * 3) % 7}`]} d={`M14 ${20 + unit * 40}h8v8h-8Z`} />
-            <path class:list={["led", "two", `blink-${(rack * 3 + unit * 5) % 6}`]} d={`M27 ${20 + unit * 40}h8v8h-8Z`} />
-            <path class="vent" d={`M46 ${19 + unit * 40}h24M46 ${25 + unit * 40}h24M46 ${31 + unit * 40}h24`} />
-          </Fragment>)}
-        </g>
-      ))}
-    </svg>
+  <Soil name="socle" soil="base" pebbles={46} />
+  <div class="inside">
+    <header class="landing">
+      <h2 id="nom-socle">{t.bedrock}</h2>
+      <p>{t.bedrockAbout}</p>
+    </header>
+    <article class="homelab" data-room="homelab">
+      <div class="cave">
+        <svg class="walls" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+          <path class="rim" d={cave("homelab-rim", 1200, 420, 5)} />
+          <path class="wall" d={cave("homelab", 1200, 420, 13)} />
+          <path class="floor" d="M14 362L300 358L620 363L900 359L1186 362V406H14Z" />
+        </svg>
+        <svg class="racks" viewBox="0 0 970 300" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+          <path class="cable" d="M20 -120V12H956V-120" />
+          {racks.map((rack) => (
+            <g transform={`translate(${rack * 122 + 6} ${rack % 3 === 1 ? 34 : 52})`}>
+              <path class="cable" d="M50 -56V4" />
+              <path class="edge-box" d="M-4 -4H104V256H-4Z" />
+              <path class="side" d="M84 0H100V252H84Z" />
+              <path class="front" d="M0 0H84V252H0Z" />
+              {units.map((unit) => (
+                <Fragment>
+                  <path class="slot" d={`M8 ${10 + unit * 40}h68v30h-68Z`} />
+                  <path
+                    class:list={["led", `blink-${(rack * 5 + unit * 3) % 7}`]}
+                    d={`M14 ${20 + unit * 40}h8v8h-8Z`}
+                  />
+                  <path
+                    class:list={["led", "two", `blink-${(rack * 3 + unit * 5) % 6}`]}
+                    d={`M27 ${20 + unit * 40}h8v8h-8Z`}
+                  />
+                  <path
+                    class="vent"
+                    d={`M46 ${19 + unit * 40}h24M46 ${25 + unit * 40}h24M46 ${31 + unit * 40}h24`}
+                  />
+                </Fragment>
+              ))}
+            </g>
+          ))}
+        </svg>
+      </div>
+      <div class="sign">
+        <h3>
+          <a href={projectPath(lang, "homelab")}>Homelab</a>
+        </h3>
+        <p>
+          {t.homelabLead} <span class="more">{t.homelabLink}</span>
+        </p>
+      </div>
+    </article>
+    <section class="tools">
+      <h3>{t.toolsTitle}</h3>
+      <dl>
+        {t.tools.map(([name, list]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{list}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section class="contact" id="contact" data-floor aria-labelledby="contact-name">
+      <h2 id="contact-name">{t.contactTitle}</h2>
+      <p class="lead">{t.contact}</p>
+      <div class="desk">
+        <form
+          class="card"
+          data-card
+          data-sending={t.cardSending}
+          data-failed={t.cardFailed}
+          data-many={t.cardTooMany}
+          data-refused={t.cardRefused}
+        >
+          <div class="message">
+            <p class="hello-line">{t.cardHello}</p>
+            <label for="card-text">{t.cardMessage}</label>
+            <textarea
+              id="card-text"
+              name="message"
+              rows="5"
+              required
+              minlength="2"
+              maxlength="3000"
+              placeholder={t.cardPlaceholder}
+            ></textarea>
+            <label for="card-name">{t.cardName}</label>
+            <input id="card-name" name="name" autocomplete="name" required maxlength="80" />
+            <label for="card-mail">{t.cardMail}</label>
+            <input id="card-mail" name="email" type="email" autocomplete="email" required maxlength="160" />
+            <p class="honey" aria-hidden="true">
+              <label for="card-website">Website</label>
+              <input id="card-website" name="website" tabindex="-1" autocomplete="off" />
+            </p>
+          </div>
+          <div class="address">
+            <div class="stamp" aria-hidden="true">
+              <svg class="vista" viewBox="0 0 100 120">
+                <path class="air" d="M0 0H100V120H0Z" />
+                <circle class="day" cx="62" cy="50" r="26" />
+                <path class="peak" d="M0 84L28 46L48 74L66 54L100 88V120H0Z" />
+                <path class="snowy" d="M28 46L38 60L31 58L26 64L18 60Z" />
+                <path class="soil" d="M0 92Q30 84 56 92T100 90V120H0Z" />
+                <path class="mast" d="M14 104L22 66H26L34 104M18 86H30M16 96H32" />
+                <circle class="mast" cx="24" cy="62" r="7" />
+              </svg>
+              <svg class="postmark" viewBox="0 0 120 70">
+                <circle cx="34" cy="35" r="29" />
+                <circle cx="34" cy="35" r="20" />
+                <path d="M58 18Q74 10 88 18T118 18M61 32Q76 24 90 32T120 32M58 46Q74 38 88 46T118 46" />
+              </svg>
+            </div>
+            <p class="to">
+              Nathan Ferre
+              <br />
+              <a href={`mailto:${links.mail}`}>{links.mail}</a>
+              <br />
+              Toulouse
+            </p>
+            <button class="button" type="submit">
+              {t.cardSend}
+            </button>
+            <button class="copy" type="button" data-copy={links.mail} data-done={t.copied}>
+              {t.copy}
+            </button>
+          </div>
+          <p class="help" data-card-status role="status">
+            {t.cardHelp}
+          </p>
+          <div class="posted" data-posted tabindex="-1" hidden>
+            <p class="thanks">{t.cardSent}</p>
+            <p>
+              {t.cardSentMore} <strong data-reply></strong>
+            </p>
+            <button class="copy" type="button" data-again>
+              {t.cardAgain}
+            </button>
+          </div>
+        </form>
+        <ul class="plank" aria-label={t.shelf}>
+          {shelf.map(({ href, name, figure, tone }) => (
+            <li class={`tone-${tone}`}>
+              <a href={href}>
+                <Figure name={figure} />
+                <span>{name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="leave">
+        <a href="#surface">{t.goUp}</a>
+        <a href={routes.list[lang]}>{t.listLink}</a>
+      </p>
+    </section>
   </div>
-  <div class="sign"><h3><a href={projectPath(lang, "homelab")}>Homelab</a></h3><p>{t.homelabLead} <span class="more">{t.homelabLink}</span></p></div>
-</article>
-<section class="tools">
-  <h3>{t.toolsTitle}</h3>
-  <dl>{t.tools.map(([name, list]) => <div><dt>{name}</dt><dd>{list}</dd></div>)}</dl>
-</section>
-<section class="contact" id="contact" data-floor aria-labelledby="contact-name">
-  <h2 id="contact-name">{t.contactTitle}</h2>
-  <p class="lead">{t.contact}</p>
-  <div class="desk">
-    <form class="card" data-card data-sending={t.cardSending} data-failed={t.cardFailed} data-many={t.cardTooMany} data-refused={t.cardRefused}>
-      <div class="message">
-        <p class="hello-line">{t.cardHello}</p>
-        <label for="card-text">{t.cardMessage}</label>
-        <textarea id="card-text" name="message" rows="5" required minlength="2" maxlength="3000" placeholder={t.cardPlaceholder}></textarea>
-        <label for="card-name">{t.cardName}</label>
-        <input id="card-name" name="name" autocomplete="name" required maxlength="80" />
-        <label for="card-mail">{t.cardMail}</label>
-        <input id="card-mail" name="email" type="email" autocomplete="email" required maxlength="160" />
-        <p class="honey" aria-hidden="true"><label for="card-website">Website</label><input id="card-website" name="website" tabindex="-1" autocomplete="off" /></p>
-      </div>
-      <div class="address">
-        <div class="stamp" aria-hidden="true"><svg class="vista" viewBox="0 0 100 120"><path class="air" d="M0 0H100V120H0Z" /><circle class="day" cx="62" cy="50" r="26" /><path class="peak" d="M0 84L28 46L48 74L66 54L100 88V120H0Z" /><path class="snowy" d="M28 46L38 60L31 58L26 64L18 60Z" /><path class="soil" d="M0 92Q30 84 56 92T100 90V120H0Z" /><path class="mast" d="M14 104L22 66H26L34 104M18 86H30M16 96H32" /><circle class="mast" cx="24" cy="62" r="7" /></svg><svg class="postmark" viewBox="0 0 120 70"><circle cx="34" cy="35" r="29" /><circle cx="34" cy="35" r="20" /><path d="M58 18Q74 10 88 18T118 18M61 32Q76 24 90 32T120 32M58 46Q74 38 88 46T118 46" /></svg></div>
-        <p class="to">Nathan Ferre<br /><a href={`mailto:${links.mail}`}>{links.mail}</a><br />Toulouse</p>
-        <button class="button" type="submit">{t.cardSend}</button>
-        <button class="copy" type="button" data-copy={links.mail} data-done={t.copied}>{t.copy}</button>
-      </div>
-      <p class="help" data-card-status role="status">{t.cardHelp}</p>
-      <div class="posted" data-posted tabindex="-1" hidden>
-        <p class="thanks">{t.cardSent}</p>
-        <p>{t.cardSentMore} <strong data-reply></strong></p>
-        <button class="copy" type="button" data-again>{t.cardAgain}</button>
-      </div>
-    </form>
-    <ul class="plank" aria-label={t.shelf}>
-      {shelf.map(({ href, name, figure, tone }) => <li class={`tone-${tone}`}><a href={href}><Figure name={figure} /><span>{name}</span></a></li>)}
-    </ul>
-  </div>
-  <p class="leave"><a href="#surface">{t.goUp}</a><a href={routes.list[lang]}>{t.listLink}</a></p>
-</section>
-</div>
 </section>

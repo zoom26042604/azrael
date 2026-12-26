@@ -4,13 +4,21 @@ import "../styles/global.css";
 import type { Lang } from "../lib/i18n";
 import { dictionary } from "../lib/i18n";
 
-interface Props { lang: Lang; title?: string; description?: string; paths?: Record<Lang, string>; body?: string; index?: boolean }
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  paths?: Record<Lang, string>;
+  body?: string;
+  index?: boolean;
+}
 const { lang, title, description, paths, body, index = true } = Astro.props;
 const t = dictionary[lang];
 const fullTitle = title ? `${title}, Nathan Ferre` : t.siteTitle;
 const summary = description ?? t.siteDescription;
 const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
+
 <!doctype html>
 <html lang={lang}>
   <head>
@@ -25,13 +33,15 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    {paths && <Fragment>
-      <link rel="canonical" href={absolute(paths[lang])} />
-      <link rel="alternate" hreflang="fr" href={absolute(paths.fr)} />
-      <link rel="alternate" hreflang="en" href={absolute(paths.en)} />
-      <link rel="alternate" hreflang="x-default" href={absolute(paths.fr)} />
-      <meta property="og:url" content={absolute(paths[lang])} />
-    </Fragment>}
+    {paths && (
+      <Fragment>
+        <link rel="canonical" href={absolute(paths[lang])} />
+        <link rel="alternate" hreflang="fr" href={absolute(paths.fr)} />
+        <link rel="alternate" hreflang="en" href={absolute(paths.en)} />
+        <link rel="alternate" hreflang="x-default" href={absolute(paths.fr)} />
+        <meta property="og:url" content={absolute(paths[lang])} />
+      </Fragment>
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={summary} />
@@ -41,7 +51,9 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <Font cssVariable="--font-text" preload />
   </head>
   <body class={body}>
-    <a class="skip" href="#main">{t.skip}</a>
+    <a class="skip" href="#main">
+      {t.skip}
+    </a>
     <svg class="filters" width="0" height="0" aria-hidden="true">
       <filter id="cut" x="-10%" y="-10%" width="120%" height="120%">
         <feTurbulence type="fractalNoise" baseFrequency=".034" numOctaves="2" seed="4" />

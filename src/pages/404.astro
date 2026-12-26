@@ -6,11 +6,17 @@ import { dictionary, routes } from "../lib/i18n";
 
 const t = dictionary.fr;
 ---
+
 <Base lang="fr" title={t.lostTitle} description={t.lostText} body="lost" index={false}>
   <main id="main" class="tone-ember">
-    <div class="dead-end"><Figure name="wall" /><Cat pose="watch" /></div>
+    <div class="dead-end">
+      <Figure name="wall" />
+      <Cat pose="watch" />
+    </div>
     <h1>{t.lostTitle}</h1>
     <p class="lead">{t.lostText}</p>
-    <a class="button" href={routes.home.fr}>{t.goUp}</a>
+    <a class="button" href={routes.home.fr}>
+      {t.goUp}
+    </a>
   </main>
 </Base>

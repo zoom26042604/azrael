@@ -2,20 +2,40 @@
 import { backdrop, type SceneName } from "../lib/backdrops";
 import { cave } from "../lib/rough";
 
-interface Props { seed: string; scene: SceneName; wide?: boolean }
+interface Props {
+  seed: string;
+  scene: SceneName;
+  wide?: boolean;
+}
 const { seed, scene, wide = false } = Astro.props;
 const width = wide ? 500 : 400;
 const height = 300;
 const hang = wide ? 306 : 214;
 const { art, lamp } = backdrop(scene, seed, width);
 ---
+
 <svg class="walls" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true">
-  <defs><clipPath id={`in-${seed}`}><path d={cave(seed, width, height, 13)} /></clipPath></defs>
+  <defs>
+    <clipPath id={`in-${seed}`}>
+      <path d={cave(seed, width, height, 13)} />
+    </clipPath>
+  </defs>
   <path class="rim" d={cave(`${seed}-rim`, width, height, 5)} />
   <g clip-path={`url(#in-${seed})`}>
     <g set:html={art} />
-    {lamp && <path class="beam" d={`M${hang - 14} 46H${hang + 14}L${hang + (wide ? 180 : 160)} ${height}H${hang - (wide ? 180 : 160)}Z`} />}
+    {lamp && (
+      <path
+        class="beam"
+        d={`M${hang - 14} 46H${hang + 14}L${hang + (wide ? 180 : 160)} ${height}H${hang - (wide ? 180 : 160)}Z`}
+      />
+    )}
     <path class="dusk" d={`M0 0H${width}V${height}H0Z`} />
   </g>
-  {lamp && <Fragment><path class="cord" d={`M${hang} 0V32`} /><path class="shade" d={`M${hang - 7} 30H${hang + 7}L${hang + 19} 48H${hang - 19}Z`} /><path class="bulb" d={`M${hang - 9} 48H${hang + 9}L${hang + 5} 56H${hang - 5}Z`} /></Fragment>}
+  {lamp && (
+    <Fragment>
+      <path class="cord" d={`M${hang} 0V32`} />
+      <path class="shade" d={`M${hang - 7} 30H${hang + 7}L${hang + 19} 48H${hang - 19}Z`} />
+      <path class="bulb" d={`M${hang - 9} 48H${hang + 9}L${hang + 5} 56H${hang - 5}Z`} />
+    </Fragment>
+  )}
 </svg>

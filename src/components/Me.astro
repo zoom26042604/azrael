@@ -7,40 +7,66 @@ import Figure from "./Figure.astro";
 import Soil from "./Soil.astro";
 import Wink from "./Wink.astro";
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const t = dictionary[lang];
 ---
+
 <section class="stratum topsoil" id="moi" data-floor aria-labelledby="nom-moi">
   <Soil name="moi" soil="topsoil" pebbles={26} />
   <div class="inside">
     <div class="me">
       <svg class="den" viewBox="0 0 600 640" role="img" aria-label={t.portrait}>
-        <defs><clipPath id="den"><path d={cave("den", 600, 640, 15)} /></clipPath></defs>
+        <defs>
+          <clipPath id="den">
+            <path d={cave("den", 600, 640, 15)} />
+          </clipPath>
+        </defs>
         <path class="rim" d={cave("den-rim", 600, 640, 5)} />
         <g clip-path="url(#den)">
           <path class="dusk" d="M0 0H600V640H0Z" />
           <circle class="dusk-sun" cx="300" cy="250" r="196" />
-          <path class="peaks" d="M0 400L70 322L128 366L214 280L292 356L372 300L446 362L528 306L600 366V640H0Z" />
+          <path
+            class="peaks"
+            d="M0 400L70 322L128 366L214 280L292 356L372 300L446 362L528 306L600 366V640H0Z"
+          />
           <path class="slopes" d="M0 440L120 396L238 430L372 392L486 424L600 398V640H0Z" />
           <path class="coping" d="M0 452L160 447L330 453L600 446V484L0 488Z" />
           <path class="bricks" d="M0 486L600 483V640H0Z" />
-          <path class="joints" d="M0 522H600M0 562H600M0 602H600M64 486V522M176 486V522M288 486V522M400 486V522M512 486V522M8 522V562M120 522V562M232 522V562M344 522V562M456 522V562M568 522V562M64 562V602M176 562V602M288 562V602M400 562V602M512 562V602M456 602V640M568 602V640" />
+          <path
+            class="joints"
+            d="M0 522H600M0 562H600M0 602H600M64 486V522M176 486V522M288 486V522M400 486V522M512 486V522M8 522V562M120 522V562M232 522V562M344 522V562M456 522V562M568 522V562M64 562V602M176 562V602M288 562V602M400 562V602M512 562V602M456 602V640M568 602V640"
+          />
           <image href={nathan} x="102" y="146" width="396" height="495" />
         </g>
       </svg>
       <div class="words">
         <h2 id="nom-moi">{t.aboutTitle}</h2>
-        {t.about.map((line) => <p>{line}</p>)}
+        {t.about.map((line) => (
+          <p>{line}</p>
+        ))}
       </div>
     </div>
-    <header class="journey-head"><h2 class="journey-title">{t.journeyTitle}</h2><Wink lang={lang} name="platform" /></header>
+    <header class="journey-head">
+      <h2 class="journey-title">{t.journeyTitle}</h2>
+      <Wink lang={lang} name="platform" />
+    </header>
     <ol class="train">
       {t.journey.map(({ figure, tone, when, what, where }) => (
         <li class:list={[`tone-${tone}`, figure === "chair" && "free"]}>
           <div class="load" aria-hidden="true">
             <Figure name={figure} />
-            <svg class="wagon" viewBox="0 0 160 46"><path class="tow" d="M-24 27H20" /><path class="tub" d="M2 8H158V22H2Z" /><path class="band" d="M14 22H146L138 32H22Z" /><circle cx="40" cy="34" r="11" /><circle cx="120" cy="34" r="11" /><circle class="axle" cx="40" cy="34" r="3.4" /><circle class="axle" cx="120" cy="34" r="3.4" /></svg>
+            <svg class="wagon" viewBox="0 0 160 46">
+              <path class="tow" d="M-24 27H20" />
+              <path class="tub" d="M2 8H158V22H2Z" />
+              <path class="band" d="M14 22H146L138 32H22Z" />
+              <circle cx="40" cy="34" r="11" />
+              <circle cx="120" cy="34" r="11" />
+              <circle class="axle" cx="40" cy="34" r="3.4" />
+              <circle class="axle" cx="120" cy="34" r="3.4" />
+            </svg>
           </div>
           <p class="when">{when}</p>
           <h3>{figure === "shop" ? <a href={projectPath(lang, "atelier-de-camille")}>{what}</a> : what}</h3>

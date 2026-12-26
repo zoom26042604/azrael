@@ -9,50 +9,136 @@ import { town, townBox } from "../lib/town";
 import Controls from "./Controls.astro";
 import Wink from "./Wink.astro";
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const t = dictionary[lang];
-const stars = [[6, 12], [17, 5], [39, 8], [50, 17], [57, 7], [93, 16], [97, 34], [4, 40], [46, 34], [53, 46]];
+const stars = [
+  [6, 12],
+  [17, 5],
+  [39, 8],
+  [50, 17],
+  [57, 7],
+  [93, 16],
+  [97, 34],
+  [4, 40],
+  [46, 34],
+  [53, 46],
+];
 const next = random("night");
-const field = Array.from({ length: 90 }, () => ({ x: Number((next() * 100).toFixed(1)), y: Number((next() ** 1.4 * 62).toFixed(1)), r: Number((0.8 + next() ** 3 * 2).toFixed(1)) }));
+const field = Array.from({ length: 90 }, () => ({
+  x: Number((next() * 100).toFixed(1)),
+  y: Number((next() ** 1.4 * 62).toFixed(1)),
+  r: Number((0.8 + next() ** 3 * 2).toFixed(1)),
+}));
 const kinds = 5;
-const trees = wood("bois", 1900, [{ count: 62, low: 58, high: 92, foot: 276, name: "firs back" }, { count: 40, low: 92, high: 142, foot: 298, name: "firs" }], kinds);
-const far: Peak[] = [[190, 250, 230, 250], [470, 214, 260, 270], [1690, 232, 240, 260], [830, 196, 270, 240], [1330, 170, 280, 260], [1060, 108, 330, 330], [1580, 92, 330, 350]].map(([x, y, left, right]) => ({ x, y, left, right }));
-const near: Peak[] = [[180, 96, 260, 260], [600, 108, 280, 270], [960, 122, 260, 280], [1700, 104, 280, 260], [1350, 88, 300, 290]].map(([x, y, left, right]) => ({ x, y, left, right }));
+const trees = wood(
+  "bois",
+  1900,
+  [
+    { count: 62, low: 58, high: 92, foot: 276, name: "firs back" },
+    { count: 40, low: 92, high: 142, foot: 298, name: "firs" },
+  ],
+  kinds,
+);
+const far: Peak[] = [
+  [190, 250, 230, 250],
+  [470, 214, 260, 270],
+  [1690, 232, 240, 260],
+  [830, 196, 270, 240],
+  [1330, 170, 280, 260],
+  [1060, 108, 330, 330],
+  [1580, 92, 330, 350],
+].map(([x, y, left, right]) => ({ x, y, left, right }));
+const near: Peak[] = [
+  [180, 96, 260, 260],
+  [600, 108, 280, 270],
+  [960, 122, 260, 280],
+  [1700, 104, 280, 260],
+  [1350, 88, 300, 290],
+].map(([x, y, left, right]) => ({ x, y, left, right }));
 ---
+
 <section class="surface" id="surface" data-floor data-surface aria-label={t.surface}>
   <div class="sky" aria-hidden="true">
     <svg class="stars" width="100%" height="100%">
       {stars.map(([x, y], i) => (
-        <svg x={`${x}%`} y={`${y}%`} overflow="visible"><path class={`twinkle-${i % 4}`} transform={`scale(${0.6 + (i % 3) * 0.3}) rotate(${i * 17})`} d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" /></svg>
+        <svg x={`${x}%`} y={`${y}%`} overflow="visible">
+          <path
+            class={`twinkle-${i % 4}`}
+            transform={`scale(${0.6 + (i % 3) * 0.3}) rotate(${i * 17})`}
+            d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z"
+          />
+        </svg>
       ))}
     </svg>
-    <svg class="night-stars" width="100%" height="100%">{field.map(({ x, y, r }, i) => <circle class={`twinkle-${i % 5}`} cx={`${x}%`} cy={`${y}%`} r={r} />)}</svg>
-    <svg class="meteor" viewBox="0 0 200 60"><path d="M0 0L186 48A7 7 0 1 1 180 57Z" /></svg>
+    <svg class="night-stars" width="100%" height="100%">
+      {field.map(({ x, y, r }, i) => (
+        <circle class={`twinkle-${i % 5}`} cx={`${x}%`} cy={`${y}%`} r={r} />
+      ))}
+    </svg>
+    <svg class="meteor" viewBox="0 0 200 60">
+      <path d="M0 0L186 48A7 7 0 1 1 180 57Z" />
+    </svg>
     <div class="moon">
       <svg viewBox="-240 -240 480 480">
-        <defs><clipPath id="lit"><path data-moon="200" d={moonPath(180, 200)} /></clipPath></defs>
-        <circle class="light-ring" r="520" /><circle class="light-ring" r="390" /><circle class="light-ring" r="286" /><circle class="moon-dark" r="200" />
-        <g clip-path="url(#lit)"><circle class="moon-lit" r="201" /><g set:html={moonArt()} /></g>
+        <defs>
+          <clipPath id="lit">
+            <path data-moon="200" d={moonPath(180, 200)} />
+          </clipPath>
+        </defs>
+        <circle class="light-ring" r="520" />
+        <circle class="light-ring" r="390" />
+        <circle class="light-ring" r="286" />
+        <circle class="moon-dark" r="200" />
+        <g clip-path="url(#lit)">
+          <circle class="moon-lit" r="201" />
+          <g set:html={moonArt()} />
+        </g>
       </svg>
     </div>
     <div class="sun">
       <svg viewBox="-500 -500 1000 1000" set:html={sunArt()} />
     </div>
-    <svg class="clouds" viewBox="0 0 1900 400" preserveAspectRatio="xMidYMin slice"><g class="drift-1" set:html={cloud("nuage-1", 1010, 196, 230) + cloud("nuage-3", 330, 372, 210)} /><g class="drift-2" set:html={cloud("nuage-2", 1600, 132, 230) + cloud("nuage-4", 820, 92, 170)} /></svg>
-    <svg class="birds" viewBox="0 0 200 90"><path d="M10 40Q22 26 32 38Q42 24 56 34Q42 32 33 46Q24 34 10 40ZM78 20Q88 9 96 18Q104 7 116 15Q104 14 97 25Q89 16 78 20ZM104 62Q115 50 124 60Q133 48 146 57Q133 56 125 68Q116 57 104 62ZM156 36Q164 27 171 34Q178 25 188 31Q178 31 172 40Q165 32 156 36Z" /></svg>
+    <svg class="clouds" viewBox="0 0 1900 400" preserveAspectRatio="xMidYMin slice">
+      <g class="drift-1" set:html={cloud("nuage-1", 1010, 196, 230) + cloud("nuage-3", 330, 372, 210)} />
+      <g class="drift-2" set:html={cloud("nuage-2", 1600, 132, 230) + cloud("nuage-4", 820, 92, 170)} />
+    </svg>
+    <svg class="birds" viewBox="0 0 200 90">
+      <path d="M10 40Q22 26 32 38Q42 24 56 34Q42 32 33 46Q24 34 10 40ZM78 20Q88 9 96 18Q104 7 116 15Q104 14 97 25Q89 16 78 20ZM104 62Q115 50 124 60Q133 48 146 57Q133 56 125 68Q116 57 104 62ZM156 36Q164 27 171 34Q178 25 188 31Q178 31 172 40Q165 32 156 36Z" />
+    </svg>
   </div>
-  <svg width="0" height="0" class="filters" aria-hidden="true"><defs>{Array.from({ length: kinds }, (_, i) => <symbol id={`fir-${i}`} overflow="visible" set:html={fir(`sapin-${i}`)} />)}</defs></svg>
-  <svg class="range far" viewBox="0 0 1900 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g set:html={massif("loin", 440, far)} /><path class="haze" d="M0 356Q240 326 480 350T960 342T1440 352T1900 336V440H0Z" /></svg>
-  <svg class="range mid" viewBox="0 0 1900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g set:html={massif("pres", 300, near)} /><path class="haze" d="M0 232Q300 206 620 228T1240 220T1900 232V300H0Z" /><g set:html={trees} /></svg>
+  <svg width="0" height="0" class="filters" aria-hidden="true">
+    <defs>
+      {Array.from({ length: kinds }, (_, i) => (
+        <symbol id={`fir-${i}`} overflow="visible" set:html={fir(`sapin-${i}`)} />
+      ))}
+    </defs>
+  </svg>
+  <svg class="range far" viewBox="0 0 1900 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g set:html={massif("loin", 440, far)} />
+    <path class="haze" d="M0 356Q240 326 480 350T960 342T1440 352T1900 336V440H0Z" />
+  </svg>
+  <svg class="range mid" viewBox="0 0 1900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g set:html={massif("pres", 300, near)} />
+    <path class="haze" d="M0 232Q300 206 620 228T1240 220T1900 232V300H0Z" />
+    <g set:html={trees} />
+  </svg>
   <canvas class="weather" data-weather aria-hidden="true"></canvas>
   <div class="hello">
-    <h1><span>Nathan</span> <span>Ferre</span></h1>
+    <h1>
+      <span>Nathan</span> <span>Ferre</span>
+    </h1>
     <p class="intro">{t.intro}</p>
     <p class="looking">{t.looking}</p>
     <p class="actions">
-      <a class="button" href={links.cv}>{t.seeCv}</a>
-      <a class="plain" href="#moi">{t.goDown}</a>
+      <a class="button" href={links.cv}>
+        {t.seeCv}
+      </a>
+      <a class="plain" href="#moi">
+        {t.goDown}
+      </a>
     </p>
   </div>
   <Controls lang={lang} />
@@ -63,11 +149,21 @@ const near: Peak[] = [[180, 96, 260, 260], [600, 108, 280, 270], [960, 122, 260,
     <div class="tower">
       <svg viewBox="0 0 200 380" aria-hidden="true">
         <path class="frame-back" d="M100 60L176 380M100 60L24 380" />
-        <path class="frame" d="M66 380L92 70M134 380L108 70M74 300H126M80 220H120M86 140H114M74 300L120 220M126 300L80 220M80 220L114 140M120 220L86 140" />
-        <g class="wheel"><circle cx="100" cy="56" r="40" /><path d="M100 16V96M60 56H140M72 28L128 84M128 28L72 84" /><circle class="hub" cx="100" cy="56" r="8" /></g>
+        <path
+          class="frame"
+          d="M66 380L92 70M134 380L108 70M74 300H126M80 220H120M86 140H114M74 300L120 220M126 300L80 220M80 220L114 140M120 220L86 140"
+        />
+        <g class="wheel">
+          <circle cx="100" cy="56" r="40" />
+          <path d="M100 16V96M60 56H140M72 28L128 84M128 28L72 84" />
+          <circle class="hub" cx="100" cy="56" r="8" />
+        </g>
         <path class="roof" d="M58 380V338H142V380Z" />
       </svg>
     </div>
-    <svg class="turf" viewBox="0 0 1900 60" preserveAspectRatio="none" aria-hidden="true"><path class="grass" d={bank("turf", 1900, 60, 90, 11)} /><path class="grass-shade" d={bank("turf-low", 1900, 60, 120, 9)} transform="translate(0 26)" /></svg>
+    <svg class="turf" viewBox="0 0 1900 60" preserveAspectRatio="none" aria-hidden="true">
+      <path class="grass" d={bank("turf", 1900, 60, 90, 11)} />
+      <path class="grass-shade" d={bank("turf-low", 1900, 60, 120, 9)} transform="translate(0 26)" />
+    </svg>
   </div>
 </section>

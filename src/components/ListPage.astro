@@ -5,15 +5,26 @@ import { dictionary, formatPeriod, projectPath, routes } from "../lib/i18n";
 import { byYear, loadProjects } from "../lib/projects";
 import Figure from "./Figure.astro";
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const t = dictionary[lang];
 const other: Lang = lang === "fr" ? "en" : "fr";
 const projects = await loadProjects(lang);
-const shelves = [...byYear(projects), { year: t.bedrock, soil: "base", projects: projects.filter(({ data }) => data.bedrock) }];
+const shelves = [
+  ...byYear(projects),
+  { year: t.bedrock, soil: "base", projects: projects.filter(({ data }) => data.bedrock) },
+];
 ---
+
 <Base lang={lang} title={t.listTitle} description={t.listIntro} paths={routes.list} body="list">
-  <header class="bar"><a href={routes.home[lang]}>{t.back}</a><a href={routes.list[other]} hreflang={other} lang={other}>{t.otherLang}</a></header>
+  <header class="bar">
+    <a href={routes.home[lang]}>{t.back}</a>
+    <a href={routes.list[other]} hreflang={other} lang={other}>
+      {t.otherLang}
+    </a>
+  </header>
   <main id="main">
     <h1>{t.listTitle}</h1>
     <p class="lead">{t.listIntro}</p>
@@ -24,7 +35,18 @@ const shelves = [...byYear(projects), { year: t.bedrock, soil: "base", projects:
           {members.map(({ slug, data, story }) => (
             <li class={`tone-${data.tone}`}>
               <Figure name={data.figure} />
-              <div><h3><a href={projectPath(lang, slug)}>{story.data.title}</a></h3><p>{story.data.summary}</p><p class="small">{data.stack.slice(0, 4).join(", ")}<br />{t.status[data.status]}, {formatPeriod(lang, data.start, data.end, data.status === "ongoing")}</p></div>
+              <div>
+                <h3>
+                  <a href={projectPath(lang, slug)}>{story.data.title}</a>
+                </h3>
+                <p>{story.data.summary}</p>
+                <p class="small">
+                  {data.stack.slice(0, 4).join(", ")}
+                  <br />
+                  {t.status[data.status]},{" "}
+                  {formatPeriod(lang, data.start, data.end, data.status === "ongoing")}
+                </p>
+              </div>
             </li>
           ))}
         </ul>

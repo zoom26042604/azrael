@@ -10,13 +10,16 @@ const all = <T extends HTMLElement>(selector: string) => [...document.querySelec
 function lightRooms() {
   const rooms = all(".home [data-room]");
   if (calm || rooms.length === 0) return;
-  const lights = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      target.classList.replace("off", "on");
-      lights.unobserve(target);
-    }
-  }, { rootMargin: "0px 0px -24% 0px", threshold: 0.2 });
+  const lights = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.replace("off", "on");
+        lights.unobserve(target);
+      }
+    },
+    { rootMargin: "0px 0px -24% 0px", threshold: 0.2 },
+  );
   for (const room of rooms) {
     if (room.getBoundingClientRect().bottom < innerHeight * 0.7) continue;
     room.classList.add("off");
@@ -25,17 +28,22 @@ function lightRooms() {
 }
 
 function followFloors() {
-  const buttons = new Map(all<HTMLAnchorElement>(".panel [data-to]").map((button) => [button.dataset.to, button]));
+  const buttons = new Map(
+    all<HTMLAnchorElement>(".panel [data-to]").map((button) => [button.dataset.to, button]),
+  );
   if (buttons.size === 0) return;
-  const floors = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      for (const [id, button] of buttons) {
-        if (id === target.id) button.setAttribute("aria-current", "true");
-        else button.removeAttribute("aria-current");
+  const floors = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        for (const [id, button] of buttons) {
+          if (id === target.id) button.setAttribute("aria-current", "true");
+          else button.removeAttribute("aria-current");
+        }
       }
-    }
-  }, { rootMargin: "-50% 0px -49% 0px" });
+    },
+    { rootMargin: "-50% 0px -49% 0px" },
+  );
   for (const floor of all("[data-floor]")) floors.observe(floor);
 }
 
@@ -57,7 +65,14 @@ function findWinks() {
     wink.addEventListener("click", () => {
       wink.classList.add("seen");
       const found = winks.filter(({ classList }) => classList.contains("seen")).length;
-      announce(toast, wink.dataset.wink ?? "", (toast.dataset.count ?? "").replace("{n}", String(found)).replace("{total}", String(winks.length)).repeat(winks.length > 1 ? 1 : 0));
+      announce(
+        toast,
+        wink.dataset.wink ?? "",
+        (toast.dataset.count ?? "")
+          .replace("{n}", String(found))
+          .replace("{total}", String(winks.length))
+          .repeat(winks.length > 1 ? 1 : 0),
+      );
     });
   }
 }
@@ -69,7 +84,10 @@ function postCard() {
   if (card && status && posted) {
     const help = status.textContent;
     const button = card.querySelector<HTMLButtonElement>("[type=submit]")!;
-    const say = (text = "", failed = false) => { status.textContent = text; status.classList.toggle("failed", failed); };
+    const say = (text = "", failed = false) => {
+      status.textContent = text;
+      status.classList.toggle("failed", failed);
+    };
     card.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (button.disabled) return;
@@ -81,10 +99,16 @@ function postCard() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(fields),
         signal: AbortSignal.timeout(20_000),
-      }).then((response) => response.status, () => 0);
+      }).then(
+        (response) => response.status,
+        () => 0,
+      );
       button.disabled = false;
       if (code !== 204) {
-        say(code === 429 ? card.dataset.many : code === 400 ? card.dataset.refused : card.dataset.failed, true);
+        say(
+          code === 429 ? card.dataset.many : code === 400 ? card.dataset.refused : card.dataset.failed,
+          true,
+        );
         return;
       }
       posted.querySelector("[data-reply]")!.textContent = String(fields.email);
@@ -109,7 +133,9 @@ function postCard() {
 
 function openRooms() {
   addEventListener("pageswap", ({ viewTransition, activation }) => {
-    const slug = activation?.entry.url && new URL(activation.entry.url).pathname.match(/\/(?:projets|projects)\/([^/]+)\/$/)?.[1];
+    const slug =
+      activation?.entry.url &&
+      new URL(activation.entry.url).pathname.match(/\/(?:projets|projects)\/([^/]+)\/$/)?.[1];
     const cave = slug && document.querySelector<HTMLElement>(`[data-room="${slug}"] .cave`);
     if (!viewTransition || !cave) return;
     cave.style.setProperty("view-transition-name", "room");
@@ -129,4 +155,7 @@ followTheSky();
 wakeLostCat();
 riseSmoke();
 releaseSnitch();
-releaseAzrael((words) => { const toast = document.querySelector<HTMLElement>("[data-toast]"); if (toast && words) announce(toast, words, ""); });
+releaseAzrael((words) => {
+  const toast = document.querySelector<HTMLElement>("[data-toast]");
+  if (toast && words) announce(toast, words, "");
+});

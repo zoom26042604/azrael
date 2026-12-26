@@ -44,13 +44,16 @@ export function postOffice(send: Send, origins: string[]): Server {
 
   return createServer({ requestTimeout: 10_000, maxHeaderSize: 8_192 }, async (request, response) => {
     const status = await handle(request);
-    response.writeHead(status, { "Cache-Control": "no-store", ...(status >= 400 && { Connection: "close" }) }).end();
+    response
+      .writeHead(status, { "Cache-Control": "no-store", ...(status >= 400 && { Connection: "close" }) })
+      .end();
   });
 }
 
 function mailer(): Send {
   const { SMTP_HOST, SMTP_USER, SMTP_PASS, MAIL_TO = SMTP_USER } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) throw new Error("SMTP_HOST, SMTP_USER and SMTP_PASS are required");
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS)
+    throw new Error("SMTP_HOST, SMTP_USER and SMTP_PASS are required");
   const transport = nodemailer.createTransport({
     host: SMTP_HOST,
     port: 465,
@@ -60,18 +63,20 @@ function mailer(): Send {
     greetingTimeout: 8_000,
     socketTimeout: 12_000,
   });
-  return ({ name, email, message }) => transport.sendMail({
-    from: { name: "Portfolio", address: SMTP_USER },
-    to: MAIL_TO,
-    replyTo: { name, address: email },
-    subject: `Une carte de ${name}`,
-    text: `${message}\n\n${name}\n${email}`,
-    disableFileAccess: true,
-    disableUrlAccess: true,
-  });
+  return ({ name, email, message }) =>
+    transport.sendMail({
+      from: { name: "Portfolio", address: SMTP_USER },
+      to: MAIL_TO,
+      replyTo: { name, address: email },
+      subject: `Une carte de ${name}`,
+      text: `${message}\n\n${name}\n${email}`,
+      disableFileAccess: true,
+      disableUrlAccess: true,
+    });
 }
 
-const preview: Send = async ({ name, message }) => console.log(`preview only, nothing sent: ${name}, ${message.length} characters`);
+const preview: Send = async ({ name, message }) =>
+  console.log(`preview only, nothing sent: ${name}, ${message.length} characters`);
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const send = process.env.POST_PREVIEW ? preview : mailer();

@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "post": "POST_PREVIEW=1 ORIGINS=http://localhost:4321,http://127.0.0.1:4321 node post/server.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "nodemailer": "^11.2.0"
@@ -22,6 +23,8 @@
     "@types/node": "^26.6.12",
     "@types/nodemailer": "^8.0.2",
     "astro": "^7.5.3",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
