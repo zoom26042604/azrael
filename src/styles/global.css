@@ -365,13 +365,12 @@ figure { margin: 0; }
 .journey-head { position: relative; } .platform { right: -0.4rem; top: calc(100% + 2.4rem + 11.5rem - 13.2rem); width: 8.8rem; }
 .tools .niche { right: 0; top: -9.5rem; }
 .niche { position: absolute; right: var(--content-right); top: -2.6rem; width: clamp(12rem, 17vw, 17rem); } .niche > svg { display: block; width: 100%; } .niche .wall { fill: #123f45; }
-.niche .wink { left: 50%; bottom: 7.5%; width: 74%; transform: translateX(-50%); } .niche-eggs .wink { width: 82%; } .year { font-family: var(--title); font-weight: 400; } .niche.full .wink { width: 95%; bottom: 5%; } .niche.full .wink > svg { clip-path: polygon(0 17%, 13% 2%, 40% 0, 62% 2%, 85% 0, 100% 13%, 99% 46%, 100% 72%, 99% 100%, 0 100%, 1% 62%); }
-.landing .noodles { right: var(--content-right); top: -4.5rem; width: 13.5rem; }
+.niche .wink { left: 50%; bottom: 7.5%; width: 74%; transform: translateX(-50%); } .niche.full .wink { width: 95%; bottom: 5%; } .niche.full .wink > svg { clip-path: polygon(0 17%, 13% 2%, 40% 0, 62% 2%, 85% 0, 100% 13%, 99% 46%, 100% 72%, 99% 100%, 0 100%, 1% 62%); }
 .snitch { right: 13%; top: -1.2rem; width: 4.6rem; z-index: 3; }
 .moon, .night-stars { display: none; } .moon { position: absolute; right: 17%; top: 35%; width: clamp(13rem, min(21vw, 44vh), 27rem); transform: translateY(-50%); } .moon svg { display: block; width: 100%; overflow: visible; }
 .meteor { position: absolute; left: 34%; top: 5%; width: 9rem; opacity: 0; fill: #f6ecd9; } [data-light="day"] .meteor { display: none; }
 .moon-dark { fill: #1a3247; } .moon-lit { fill: #f3ead0; } .moon .light-ring { fill: #cfe0ea; opacity: 0.05; } .seas { fill: #e2d5b3; } .night-stars { fill: #f6ecd9; }
-[data-light="night"] :is(.moon, .night-stars) { display: block; } [data-light="night"] .sun, [data-light="day"] .stars { display: none; } [data-season="winter"]:not([data-light="night"]) .aurora { display: none; } .a0 { fill: #1b3563; } .a1 { fill: #1d5274; } .a2 { fill: #1f7c80; } .a3 { fill: #3db48c; } .a4 { fill: #c4f5cb; } .veil-0 .a0 { fill: #142a4e; } .veil-0 .a1 { fill: #173a5b; } .veil-0 .a2 { fill: #1a5067; } .veil-0 .a3 { fill: #226c70; } .veil-0 .a4 { fill: #48a088; }
+[data-light="night"] :is(.moon, .night-stars) { display: block; } [data-light="night"] .sun, [data-light="day"] .stars { display: none; } [data-season="winter"]:not([data-light="night"]) .aurora { display: none; } .aurora path { fill: #3fd19a; opacity: 0.085; } .aurora path:nth-child(-n+4) { fill: #5a6fd6; opacity: 0.06; } .aurora path:nth-child(n+5):nth-child(-n+8) { fill: #2fa9b5; opacity: 0.075; } .aurora path:nth-child(n+15) { fill: #b9f7cf; opacity: 0.3; } .aurora .veil-0 { opacity: 0.42; } .aurora .veil-0 path:nth-child(n+15) { fill: #3fd19a; opacity: 0.085; }
  [data-light="night"] .town { --b1: #7a3623; --b2: #91513a; --b3: #4a1a11; --b4: #a59c8b;  }  [data-light="day"] .town .lit { fill: #1d4a52; } [data-light="day"] .garland { opacity: 0.85; }
 .town { --t: transparent; --m: 0%; } [data-light="night"] .town { --t: #0b1a34; --m: 46%; }
 .town .brick { fill: color-mix(in srgb, #c9562f, var(--t) var(--m)); } .town .brick-2 { fill: color-mix(in srgb, #dd7848, var(--t) var(--m)); } .town .roof { fill: color-mix(in srgb, #8a3420, var(--t) var(--m)); } .town .stonework, .town .cream { fill: color-mix(in srgb, #f3e3c5, var(--t) var(--m)); } .plaster-1 { fill: color-mix(in srgb, #efc489, var(--t) var(--m)); } .spire { fill: color-mix(in srgb, #7d6a62, var(--t) var(--m)); } .spire-2 { fill: color-mix(in srgb, #a08c80, var(--t) var(--m)); }
@@ -444,11 +443,11 @@ figure { margin: 0; }
 }
 
 @media (max-width: 75rem) {
-  .landing p { max-width: 56%; } .niche { width: 12rem; } .landing .noodles { width: 9rem; } .platform { width: 7.5rem; }
+  .niche { width: 12rem; } .platform { width: 7.5rem; }
 }
 
 @media (max-width: 56rem) {
-  .burrow { left: -4.5rem; bottom: 3rem; width: 17rem; } .snitch { right: 38%; top: -4rem; width: 3.4rem; } .landing p { max-width: none; } .niche, .landing .noodles { position: relative; width: 11rem; top: 0; right: 0; margin: 1.2rem 0 0 auto; } .landing .noodles { width: 8rem; } .platform { position: relative; bottom: 0; width: 5.5rem; margin: 1rem 0 0 auto; } .tools .niche { top: 0; margin: 0 0 1.4rem auto; }
+  .burrow { left: -4.5rem; bottom: 3rem; width: 17rem; } .snitch { right: 38%; top: -4rem; width: 3.4rem; } .niche { position: relative; width: 11rem; top: 0; right: 0; margin: 1.2rem 0 0 auto; } .platform { position: relative; bottom: 0; width: 5.5rem; margin: 1rem 0 0 auto; } .tools .niche { top: 0; margin: 0 0 1.4rem auto; }
   .toast { bottom: 4.2rem; }
   :root { --shaft-left: 0.5rem; --shaft-width: 3.4rem; --content-left: 4.7rem; --content-right: 1.1rem; }
   body { font-size: 1.0625rem; }
