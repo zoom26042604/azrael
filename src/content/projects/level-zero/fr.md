@@ -8,7 +8,7 @@ role: "J’ai développé les objets : les armes, les potions et l’inventaire,
 
 Un jeu de rôle qui se joue dans un terminal. On choisit un guerrier, un mage ou un paladin, on part d’un village avec son auberge, son marchand et sa mine, on se bat et on s’équipe. Le but du cours était de pratiquer la programmation objet à plusieurs, avec des modèles de conception choisis pour une raison.
 
-## Ma partie : ce qu’on porte
+## Ma partie : les objets
 
 J’ai surtout fait les objets : les armes, les potions et l’inventaire. Les premières classes se répétaient d’une arme à l’autre. J’ai donc sorti la manière d’attaquer et celle de se défendre dans des morceaux à part. Une épée, un bâton ou un bouclier est alors un objet qui porte sa façon d’agir. Le combat n’a plus besoin de savoir de quelle arme il s’agit.
 

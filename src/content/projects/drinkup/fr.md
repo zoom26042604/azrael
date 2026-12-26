@@ -12,14 +12,14 @@ On cherche une recette par nom, par ingrédient ou par catégorie, on ouvre sa f
 
 On peut créer un compte avec une adresse ou avec Google, puis relier les deux.
 
-## Quatre jeux en attendant
+## Les jeux
 
 Le premier montre un cocktail et demande son nom. Un autre fait la même chose avec des alcools. Le troisième demande de glisser les bons ingrédients dans le verre. Le dernier fait travailler la mémoire, avec un nom qui dit bien le reste : « Is Your Memory Wasted ». Les quatre se servent des mêmes recettes que la recherche.
 
-## Trois étages par fonction
+## L’organisation du code
 
-Chaque fonction est découpée en trois : d’où viennent les données, ce que l’application en fait, ce qu’on voit. L’écran ne sait pas si une recette arrive d’Internet ou du téléphone. Une panne de réseau est traduite en route, et devient un message clair au lieu d’une erreur brute. Les favoris, eux, sont gardés sur l’appareil.
+Chaque fonction est découpée en trois : d’où viennent les données, ce que l’application en fait, ce qu’on voit. L’écran ne sait pas si une recette arrive d’Internet ou du téléphone. Une panne de réseau est transformée en message clair avant d’arriver à l’écran. Les favoris sont gardés sur l’appareil.
 
-## Livrer sans mon PC
+## La publication
 
-Quand on marque une nouvelle version, un robot construit l’application Android et la publie, avec un fichier plus léger pour chaque type de téléphone. Les clés de Firebase et la signature sont ajoutées à ce moment-là. Elles ne sont jamais dans le code.
+Quand on marque une nouvelle version, un robot construit l’application Android et la publie, avec un fichier plus léger pour chaque type de téléphone. Les clés de Firebase et la signature sont ajoutées à ce moment-là, pour ne pas les mettre dans le code.

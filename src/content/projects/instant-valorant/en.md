@@ -12,13 +12,13 @@ You keep your games in a library, with time played and date added. You can take 
 
 There are two roles. A player manages their library. An administrator also manages games, achievements and members, but cannot delete their own account.
 
-## No framework, and you feel it
+## PHP without a framework
 
-Working without a framework means writing yourself what you never see. Which page answers which address? Who is signed in? Are they allowed here? The application has one switch for pages and another for the API, controllers that do the work, and views that display.
+Without a framework, I had to write the link between addresses and pages, sign-in and permissions. The application has one switch for pages and another for the API, controllers that do the work, and views that display.
 
-You then understand what frameworks do for us, and why.
+It helped me understand what frameworks do for us.
 
-## The front door
+## Signing in
 
 Passwords are never stored, only a fingerprint computed with Argon2id, slow to guess. At sign-in the session changes number: a number planted in advance by someone else becomes useless.
 

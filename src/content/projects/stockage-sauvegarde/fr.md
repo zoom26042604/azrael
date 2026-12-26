@@ -12,15 +12,15 @@ On a virtualisé un NAS Synology et comparé les types de RAID avant d’en choi
 
 Le NAS a rejoint l’annuaire Windows. Les dossiers partagés suivent donc les mêmes comptes et les mêmes groupes que le reste, et deux utilisateurs ont servi à vérifier que chacun voit seulement ce qu’il doit voir.
 
-## Un disque par le réseau
+## Le disque iSCSI
 
 Le NAS prête aussi un disque entier à un serveur, avec le protocole iSCSI. Pour Windows, c’est un disque comme un autre : il le formate et y range ses sauvegardes. La liaison demande un secret, sinon n’importe quelle machine du réseau pourrait s’y brancher.
 
-## Détruire pour vérifier
+## Les sauvegardes et la restauration
 
-On a sauvegardé avec l’outil intégré à Windows, puis avec Veeam Agent. Le premier a rendu des fichiers sur une autre machine. Pour le second, je suis allé plus loin : reconstruire le serveur entier sur une machine vide. La première sauvegarde complète avait pris vingt minutes, la restauration en a pris moins de cinq.
+On a sauvegardé avec l’outil intégré à Windows, puis avec Veeam Agent. Le premier a rendu des fichiers sur une autre machine. Avec le second, j’ai reconstruit le serveur entier sur une machine vide. La première sauvegarde complète avait pris vingt minutes, la restauration en a pris moins de cinq.
 
-C’est la leçon du projet. Le RAID protège d’un disque qui casse, pas d’une erreur ni d’un virus. Et une sauvegarde jamais restaurée est seulement un espoir.
+J’en retiens qu’il faut tester la restauration, et que le RAID ne remplace pas une sauvegarde : il ne protège ni d’une erreur ni d’un virus.
 
 ## Le stockage objet
 

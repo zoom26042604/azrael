@@ -10,7 +10,7 @@ stack:
   - "Roblox"
   - "Luau"
 schemes:
-  - title: { fr: "Neuf dieux, neuf vies", en: "Nine gods, nine lives" }
+  - title: { fr: "Ce qui se passe quand on meurt", en: "What happens when you die" }
     nodes:
       - { id: a, figure: shield, tone: lamp, x: 0, y: 0, fr: "Neuf dieux|vous bénissent", en: "Nine gods|bless you" }
       - { id: b, figure: sword, tone: ember, x: 1.1, y: 0, fr: "On se bat,|on meurt", en: "You fight,|you die" }
@@ -20,7 +20,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
-  - title: { fr: "Un univers, deux jeux", en: "One world, two games" }
+  - title: { fr: "L’univers partagé avec Knephas", en: "The world shared with Knephas" }
     nodes:
       - { id: a, figure: books, tone: lamp, x: 0, y: 0.5, fr: "Un livre|des règles", en: "One rule|book" }
       - { id: b, figure: sword, tone: ember, x: 1.4, y: 0, fr: "Aelurion,|le combat", en: "Aelurion,|the fight" }
@@ -29,7 +29,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: a, to: c, step: 2 }
     after: 4
-  - title: { fr: "Le serveur a le dernier mot", en: "The server has the last word" }
+  - title: { fr: "Qui décide d’un coup d’épée", en: "Who decides on a sword hit" }
     nodes:
       - { id: a, figure: pad, tone: ember, x: 0, y: 0, fr: "Le joueur|demande à frapper", en: "The player|asks to strike" }
       - { id: b, figure: wall, tone: lamp, x: 1.1, y: 0, fr: "Le serveur|vérifie", en: "The server|checks" }

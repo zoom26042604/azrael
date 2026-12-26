@@ -13,7 +13,7 @@ stack:
   - "Veeam"
   - "Windows Server Backup"
 schemes:
-  - title: { fr: "Deux disques peuvent tomber", en: "Two disks can fail" }
+  - title: { fr: "Le RAID 6 quand deux disques lâchent", en: "RAID 6 when two disks fail" }
     nodes:
       - { id: a, figure: folders, tone: lamp, x: 0, y: 0.5, fr: "Les données", en: "The data" }
       - { id: b, figure: disks, tone: celadon, x: 1.3, y: 0.5, fr: "Réparties sur|le NAS, en RAID 6", en: "Spread over|the NAS, in RAID 6" }
@@ -23,7 +23,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: b, to: d, step: 3 }
-  - title: { fr: "Un disque qui voyage par le réseau", en: "A disk that travels over the network" }
+  - title: { fr: "Le disque prêté par iSCSI", en: "The disk lent over iSCSI" }
     nodes:
       - { id: a, figure: disks, tone: celadon, x: 0, y: 0, fr: "Le NAS|prête un disque", en: "The NAS|lends a disk" }
       - { id: b, figure: lock, tone: lamp, x: 1.2, y: 0, fr: "Avec un secret|partagé", en: "With a shared|secret" }
@@ -34,7 +34,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
     after: 2
-  - title: { fr: "Une sauvegarde ne vaut que si on l’a restaurée", en: "A backup only counts once it has been restored" }
+  - title: { fr: "Reconstruire le serveur depuis la sauvegarde", en: "Rebuilding the server from the backup" }
     nodes:
       - { id: a, figure: rack, tone: ember, x: 0, y: 0, fr: "Serveur|en service", en: "Server|running" }
       - { id: b, figure: safe, tone: lamp, x: 1.1, y: 0, fr: "Sauvegardé|en 20 minutes", en: "Backed up|in 20 minutes" }
@@ -45,7 +45,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
     after: 3
-  - title: { fr: "Ranger par seaux", en: "Storing in buckets" }
+  - title: { fr: "Le stockage objet", en: "Object storage" }
     nodes:
       - { id: a, figure: phone, tone: ember, x: 0, y: 0, fr: "Un client", en: "A client" }
       - { id: b, figure: key, tone: lamp, x: 1.1, y: 0, fr: "Une clé|et un secret", en: "A key|and a secret" }

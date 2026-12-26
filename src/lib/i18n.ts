@@ -60,7 +60,7 @@ const fr = {
   bedrockAbout: "Tout ce qui est au-dessus repose là-dessus, depuis 2024.",
   status: { ongoing: "En cours", done: "Terminé", stopped: "Arrêté" },
   open: "Ouvrir la salle",
-  homelabLead: "Vous êtes au fond. Cette page sort d’ici.",
+  homelabLead: "C’est le serveur qui héberge cette page.",
   homelabLink: "Comment il est monté",
   toolsTitle: "Ce que je sais utiliser",
   tools: [
@@ -249,7 +249,7 @@ const en: Dictionary = {
   bedrockAbout: "Everything above has rested on this since 2024.",
   status: { ongoing: "In progress", done: "Finished", stopped: "Stopped" },
   open: "Open the room",
-  homelabLead: "You have reached the bottom. This page comes out of this server.",
+  homelabLead: "This server hosts this page.",
   homelabLink: "How it is built",
   toolsTitle: "What I can work with",
   tools: [

@@ -8,20 +8,20 @@ role: "J’ai développé la connexion, les espaces de travail et leurs invitati
 
 RedPandaFlow est un tableau de tâches partagé, dans l’esprit de Trello. Une équipe a un espace de travail, avec des tableaux, des colonnes et des cartes. Une carte porte une description, une liste à cocher, des étiquettes, des commentaires et des personnes. On peut chercher, archiver et relire l’activité.
 
-Le plus intéressant est ce qui se passe à plusieurs. Quand quelqu’un déplace une carte, elle bouge aussi chez les autres, sans recharger la page. On voit qui est présent, et les notifications arrivent par le même chemin : une connexion qui reste ouverte entre le navigateur et le serveur, avec SignalR.
+Quand quelqu’un déplace une carte, elle bouge aussi chez les autres, sans recharger la page. On voit qui est présent, et les notifications arrivent par le même chemin : une connexion qui reste ouverte entre le navigateur et le serveur, avec SignalR.
 
-## Les règles d’abord
+## L’organisation du serveur
 
 Le serveur est découpé en quatre parties. Au centre, les règles du métier ne connaissent ni la base de données ni le web. Autour, une partie décrit ce qu’on peut demander, une autre parle à PostgreSQL, la dernière reçoit les demandes. Je peux donc tester une règle sans lancer de base, et changer un outil sans réécrire le reste.
 
-## La connexion, mon plus gros morceau
+## La connexion
 
 Le jeton d’accès dure quinze minutes. Celui qui le renouvelle dure sept jours et change à chaque usage. Si un ancien jeton réapparaît, c’est sans doute qu’il a été volé : on le repère et on refuse. Les deux sont rangés dans des cookies que le JavaScript de la page ne peut pas lire. Au-delà de cinq essais par minute, le serveur fait patienter.
 
-## Livrer sans surprise
+## Le déploiement
 
-Une seule commande lance l’ensemble. Il y a deux réseaux séparés : l’API est la seule à toucher les deux, donc la base n’est jamais exposée. Elle démarre aussi après la base, et pas avant, grâce à un contrôle de santé.
+Une seule commande lance l’ensemble. Il y a deux réseaux séparés : l’API est la seule à toucher les deux, donc la base n’est jamais exposée. Un contrôle de santé fait attendre l’API jusqu’à ce que la base soit prête.
 
 À chaque envoi de code, des contrôles cherchent un secret oublié, compilent, testent, puis publient l’image. Des scripts sauvegardent et restaurent la base.
 
-Il reste deux limites. Les tests couvrent la logique, pas encore l’API avec sa vraie base. Et la mise en ligne se fait encore à la main.
+Les tests ne couvrent pas encore l’API avec une base réelle, et la mise en ligne se fait encore à la main.

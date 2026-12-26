@@ -12,7 +12,7 @@ You look for a band, open its page and see its members, beginnings, first album 
 
 The look is inspired by Spotify.
 
-## Four sources at once
+## The data
 
 The data comes from an outside service, split in four: artists, places, dates, and what links them. Asking for them one after another would mean waiting four times. So the server asks for them together and goes on when the last one arrives. If one fails, the error is raised instead of leaving a half-empty page.
 

@@ -24,7 +24,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
-  - title: { fr: "D’une photo de 1887 à un chat", en: "From an 1887 photo to a cat" }
+  - title: { fr: "Comment la marche du chat a été réglée", en: "How the cat’s walk was set" }
     nodes:
       - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Des photos|d’un chat qui marche", en: "Photos of|a walking cat" }
       - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "Un squelette,|des articulations", en: "A skeleton,|with joints" }
@@ -46,7 +46,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: b, to: d, step: 3 }
     after: 3
-  - title: { fr: "Un projet, trois petits fichiers", en: "One project, three small files" }
+  - title: { fr: "Ajouter un projet", en: "Adding a project" }
     nodes:
       - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Les faits", en: "The facts" }
       - { id: b, figure: sheet, tone: ember, x: 0, y: 1, fr: "Le texte|en français", en: "The French|text" }

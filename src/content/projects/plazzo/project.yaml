@@ -35,7 +35,7 @@ schemes:
       - { from: w, to: s, step: 3 }
       - { from: w, to: h, step: 3 }
       - { from: w, to: d, step: 3 }
-  - title: { fr: "Trois copies, deux supports, une ailleurs", en: "Three copies, two media, one elsewhere" }
+  - title: { fr: "Où vont les sauvegardes", en: "Where the backups go" }
     nodes:
       - { id: a, figure: rack, tone: ember, x: 0, y: 0, fr: "Les serveurs", en: "The servers" }
       - { id: b, figure: safe, tone: celadon, x: 1.1, y: 0, fr: "Copie locale,|chaque nuit", en: "Local copy,|every night" }

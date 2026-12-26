@@ -10,12 +10,12 @@ You jump from platform to platform, ever higher, without falling. Some break, ot
 
 It is a Unity project made by two people.
 
-## A tower that never ends
+## The platforms
 
 Creating platforms without stopping would end up slowing the game. Those that leave at the bottom of the screen are taken back and placed at the top, with a new draw. Enemies work the same way: a small group waits and is woken when needed.
 
-## Small pieces
+## How the code is organised
 
-Each behaviour is separate: moving, bouncing, attacking, scrolling the scenery. An object in the game is an assembly of these pieces. Enemies and chests are described by sheets. Adding one means filling in a sheet, not writing code.
+Each behaviour is separate: moving, bouncing, attacking, scrolling the scenery. An object in the game is an assembly of these pieces. Enemies and chests are described by sheets: to add one, you fill in a new sheet.
 
 The same game plays with keyboard, gamepad or finger, and the picture keeps its proportions on a wide screen and on a phone.

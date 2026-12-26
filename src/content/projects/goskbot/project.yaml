@@ -12,7 +12,7 @@ stack:
 code:
   - https://github.com/zoom26042604/GoskBot
 schemes:
-  - title: { fr: "Une commande, une classe", en: "One command, one class" }
+  - title: { fr: "Du message à la réponse", en: "From the message to the reply" }
     nodes:
       - { id: a, figure: bubbles, tone: ember, x: 0, y: 1, fr: "Un message|commence par « ! »", en: "A message|starts with \"!\"" }
       - { id: b, figure: signpost, tone: lamp, x: 1.2, y: 1, fr: "L’aiguilleur|cherche le nom", en: "The dispatcher|looks up the name" }
