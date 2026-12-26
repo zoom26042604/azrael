@@ -26,6 +26,10 @@ export function releaseSnitch() {
   let caught = 0;
   let alarm = 0;
   let past: (Point & { t: number })[] = [];
+  const casket = document.querySelector<HTMLButtonElement>("[data-casket]");
+  let state = recall("casket");
+  let homing = false;
+  let shut = 0;
 
   const page = () => ({
     width: document.documentElement.clientWidth,
@@ -120,7 +124,67 @@ export function releaseSnitch() {
     }
     dash(goal());
   };
+  const mouth = (): Point => {
+    const { left, top, width, height } = casket!.getBoundingClientRect();
+    return { x: left + scrollX + width / 2, y: top + scrollY + height * 0.42 };
+  };
+  const mark = (next: "full" | "empty") => {
+    state = next;
+    remember("casket", next);
+    if (!casket) return;
+    casket.hidden = false;
+    casket.classList.toggle("full", next === "full");
+    casket.setAttribute("aria-label", casket.dataset[next] ?? "");
+  };
+  const lift = (time: number) => {
+    casket?.classList.add("open");
+    clearTimeout(shut);
+    shut = window.setTimeout(() => casket?.classList.remove("open"), time);
+  };
+  const keep = () => {
+    homing = false;
+    route = undefined;
+    past = [];
+    ball.style.visibility = "hidden";
+    casket?.classList.remove("open");
+    casket?.classList.add("full");
+  };
+  const comeHome = () => {
+    mark("full");
+    casket?.classList.remove("full");
+    if (!loose || still()) {
+      keep();
+      return;
+    }
+    if (away || !inView(at))
+      at = { x: at.x < page().width / 2 ? -60 : page().width + 60, y: scrollY + innerHeight * 0.35 };
+    away = false;
+    homing = true;
+    clearTimeout(shut);
+    casket?.classList.add("open");
+    dash(mouth());
+  };
+  const letGo = () => {
+    mark("empty");
+    lift(900);
+    if (still()) {
+      if (!loose) ball.style.visibility = "";
+      return;
+    }
+    if (!loose) leaveHome();
+    at = mouth();
+    away = false;
+    room = "";
+    nerve = 3;
+    hops = 2;
+    const { width } = page();
+    dash({ x: width * between(0.35, 0.65), y: scrollY + innerHeight * between(0.25, 0.45) });
+  };
   const land = () => {
+    if (homing) {
+      keep();
+      return;
+    }
     rest = away ? between(3, 9) : hops > 0 ? between(0.3, 0.9) : room ? between(3, 7) : between(2, 4.5);
     route = undefined;
   };
@@ -187,17 +251,41 @@ export function releaseSnitch() {
     rest = 0.3;
   });
   ball.addEventListener("click", () => {
-    if (!loose) return;
-    caught = clock + 1.7;
+    if (homing || caught) return;
+    if (!loose) {
+      if (casket && still()) comeHome();
+      return;
+    }
+    caught = clock + 0.8;
     route = undefined;
     alarm = 0;
     past = [];
     ball.classList.add("caught");
   });
-  addEventListener("stillness", leaveHome);
+  casket?.addEventListener("click", () => {
+    if (homing || caught) return;
+    if (state === "full") letGo();
+    else comeHome();
+  });
+  if (casket && (state === "full" || state === "empty")) mark(state);
+  if (casket && state === "full") ball.style.visibility = "hidden";
+  const end = document.querySelector("#contact");
+  if (casket && end)
+    new IntersectionObserver(([{ isIntersecting }]) =>
+      casket.classList.toggle("ajar", isIntersecting),
+    ).observe(end);
+  addEventListener("stillness", () => {
+    if (homing) keep();
+    if (state !== "full") leaveHome();
+  });
 
   animate((step) => {
     clock += step;
+    if (state === "full" && !homing) {
+      snitch.seen = false;
+      trail.setAttribute("d", "");
+      return;
+    }
     if (!loose) {
       if (clock > 2.2 || openRoom() || recall("snitch", "sessionStorage")) leaveHome();
       return;
@@ -207,10 +295,11 @@ export function releaseSnitch() {
       if (clock > caught) {
         caught = 0;
         ball.classList.remove("caught");
-        nerve = 3;
-        hops = 0;
-        away = true;
-        dash(outside());
+        if (casket) comeHome();
+        else {
+          away = true;
+          dash(outside());
+        }
       }
     } else if (!held) {
       if (alarm && clock > alarm) {
@@ -220,6 +309,7 @@ export function releaseSnitch() {
       }
       if (route) {
         route.time += step;
+        if (homing) route.to = mouth();
         const t = Math.min(1, route.time / route.span);
         const k = t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2;
         const { from, one, two, to } = route;
@@ -241,9 +331,11 @@ export function releaseSnitch() {
     const hoverX = calm * (Math.sin(clock * 2.6) * 6 + Math.sin(clock * 5.3) * 2);
     const hoverY = calm * (Math.cos(clock * 3.2) * 7 + Math.sin(clock * 6.1) * 2);
     const turn = Math.max(-26, Math.min(26, speed.x * 0.02));
+    const small = homing && route ? 1 - 0.5 * Math.min(1, route.time / route.span) : 1;
+    if (state === "full" && !homing) return;
     const visible = !away || Boolean(route);
     ball.style.visibility = visible ? "visible" : "hidden";
-    ball.style.transform = `translate(${(at.x + hoverX).toFixed(1)}px, ${(at.y + hoverY).toFixed(1)}px) translate(-50%, -68%) rotate(${turn.toFixed(1)}deg) scale(${(1 + fast * 0.35).toFixed(2)}, ${(1 - fast * 0.22).toFixed(2)})`;
+    ball.style.transform = `translate(${(at.x + hoverX).toFixed(1)}px, ${(at.y + hoverY).toFixed(1)}px) translate(-50%, -68%) rotate(${turn.toFixed(1)}deg) scale(${(small * (1 + fast * 0.35)).toFixed(2)}, ${(small * (1 - fast * 0.22)).toFixed(2)})`;
     Object.assign(snitch, { x: at.x, y: at.y, seen: visible && inView(at) });
 
     if (route) past.push({ ...at, t: clock });
