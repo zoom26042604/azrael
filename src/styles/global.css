@@ -2669,6 +2669,9 @@ figure {
 [data-still] *::after {
   animation-play-state: paused !important;
 }
+[data-still] :is(.hello h1 span, .sun, .postmark) {
+  animation: none !important;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .home .sun {
