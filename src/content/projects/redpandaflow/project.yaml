@@ -4,7 +4,7 @@ status: done
 featured: true
 team: duo
 context: school
-themes: [infra, dev]
+themes: [dev, infra]
 figure: panda
 scene: maple
 tone: ember

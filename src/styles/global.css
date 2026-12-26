@@ -542,7 +542,7 @@ button {
   padding: clamp(3.5rem, 8vh, 7rem) var(--content-right) 1rem var(--content-left);
 }
 .hello h1 {
-  font-size: clamp(4.6rem, min(13vw, 23vh), 15rem);
+  font-size: min(clamp(4.6rem, min(13vw, 23vh), 15rem), 19vw);
   line-height: 0.8;
   text-shadow: 0.028em 0.036em 0 var(--ink);
   letter-spacing: -0.015em;
@@ -1264,7 +1264,7 @@ button {
   text-decoration: none;
   font: 400 1.12rem/1 var(--title);
 }
-.panel a:hover {
+.panel a:not([aria-current]):hover {
   background: var(--petrol-light);
 }
 .panel [aria-current] {
@@ -1801,8 +1801,11 @@ ul.plank {
 .project:is(.soil-0, .office) :is(.opening, .bar) {
   color: var(--ink);
 }
+.opening .title {
+  container-type: inline-size;
+}
 .opening h1 {
-  font-size: clamp(3rem, 6vw, 7.4rem);
+  font-size: min(clamp(3rem, 6vw, 7.4rem), 14.5cqi);
   line-height: 0.88;
   overflow-wrap: break-word;
 }
@@ -2065,6 +2068,9 @@ figure {
 .list {
   background: var(--night);
 }
+.list .bar {
+  padding-inline: clamp(1.25rem, 5vw, 6rem);
+}
 .list main {
   padding-top: 6.5rem;
 }
@@ -2073,7 +2079,7 @@ figure {
   margin-inline: clamp(1.25rem, 5vw, 6rem);
 }
 .list h1 {
-  font-size: clamp(3.2rem, 9vw, 9rem);
+  font-size: min(clamp(3.2rem, 9vw, 9rem), 17vw);
 }
 .list main > .lead {
   margin-bottom: 3.5rem;
@@ -3135,7 +3141,7 @@ figure {
     top: 0.4rem;
   }
   .landing h2 {
-    font-size: clamp(3rem, 15vw, 6rem);
+    font-size: min(clamp(3rem, 15vw, 6rem), 15vw);
   }
   .landing p {
     font-size: 1.1rem;
@@ -3191,6 +3197,9 @@ figure {
     font-size: 1rem;
     line-height: 1.35;
   }
+  html {
+    scroll-padding-bottom: 4.5rem;
+  }
   .panel {
     top: auto;
     bottom: 0;
@@ -3206,8 +3215,8 @@ figure {
     flex: 1 1 auto;
     min-width: 0;
     height: 2.75rem;
-    padding: 0 0.3rem;
-    font-size: 1rem;
+    padding: 0 min(0.3rem, 1.2vw);
+    font-size: min(1rem, 4.1vw);
   }
   .homelab > .cave {
     aspect-ratio: 4 / 3;
@@ -3285,8 +3294,20 @@ figure {
     gap: 1rem;
     padding: 0.9rem;
   }
+  .leave,
+  .copy,
+  .card .address,
+  .choice button {
+    overflow-wrap: anywhere;
+  }
+  .choice button {
+    max-width: 100%;
+    height: auto;
+    min-height: 2.75rem;
+  }
   .choice {
     flex-basis: 100%;
+    min-width: 0;
     gap: 0.35rem;
   }
   .choice span {
@@ -3306,7 +3327,7 @@ figure {
     font-size: 1.4rem;
   }
   .plank a {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
   .controls {
     gap: 0.3rem;
@@ -3336,7 +3357,7 @@ figure {
     height: 3.4rem;
   }
   .train h3 {
-    font-size: 1.12rem;
+    font-size: 1.05rem;
     overflow-wrap: break-word;
   }
   .rooms .room:not(.large) {
@@ -3357,8 +3378,8 @@ figure {
     padding: 0.2rem;
   }
   .panel a {
-    padding: 0 0.08rem;
-    font-size: 0.79rem;
+    padding: 0 min(0.08rem, 0.4vw);
+    font-size: min(0.79rem, 3.95vw);
   }
 }
 @media (min-width: 56.01rem) and (max-height: 46rem) {
@@ -3421,5 +3442,11 @@ figure {
   }
   .hello .actions {
     margin-top: 0.8rem;
+  }
+}
+@media (max-width: 22rem) {
+  .hello .actions a:last-child {
+    padding: 0.2rem 0.5rem;
+    background: var(--ink);
   }
 }
