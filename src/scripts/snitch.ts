@@ -38,7 +38,7 @@ export function releaseSnitch() {
   let room = "";
   const goal = (): Point => {
     const { width, height } = page();
-    const reach = Math.random() < 0.12 ? 5200 : 1300;
+    const reach = Math.random() < 0.08 ? 1800 : 520;
     const near = rooms.filter(({ top, id }) => Math.abs(top - at.y) < reach && (id !== room || id === ""));
     if (near.length && Math.random() < 0.42) {
       const frame = near[Math.floor(Math.random() * near.length)];
@@ -60,16 +60,20 @@ export function releaseSnitch() {
     const [nx, ny] = [-(to.y - at.y) / (far || 1), (to.x - at.x) / (far || 1)];
     const [a, b] = [bend(), bend()];
     route = {
-      from: at, to, time: 0, span: Math.max(0.17, far / between(1900, 3300)),
+      from: at, to, time: 0, span: Math.max(0.8, far / between(380, 620)),
       one: { x: at.x + (to.x - at.x) * 0.3 + nx * a, y: at.y + (to.y - at.y) * 0.3 + ny * a },
       two: { x: at.x + (to.x - at.x) * 0.72 + nx * b, y: at.y + (to.y - at.y) * 0.72 + ny * b },
     };
   };
   const decide = () => {
     if (away) {
-      at = { x: Math.random() < 0.5 ? -140 : page().width + 140, y: Math.min(page().height - 200, Math.max(120, at.y + between(-900, 900))) };
+      at = { x: Math.random() < 0.5 ? -140 : page().width + 140, y: scrollY + innerHeight * between(0.15, 0.7) };
       past = [];
       away = false;
+      hops = Math.round(between(1, 3));
+    } else if (!inView(at) && Math.random() < 0.7) {
+      at = { x: Math.random() < 0.5 ? -120 : page().width + 120, y: scrollY + innerHeight * between(0.15, 0.7) };
+      past = [];
       hops = Math.round(between(1, 3));
     } else if (hops > 0) hops--;
     else if (Math.random() < 0.08) { away = true; room = ""; dash(outside()); return; }
@@ -77,7 +81,7 @@ export function releaseSnitch() {
     dash(goal());
   };
   const land = () => {
-    rest = away ? between(3, 9) : hops > 0 ? between(0.05, 0.24) : room ? between(1.8, 4.6) : between(0.8, 2.4);
+    rest = away ? between(3, 9) : hops > 0 ? between(0.3, 0.9) : room ? between(3, 7) : between(2, 4.5);
     route = undefined;
   };
 
@@ -101,7 +105,7 @@ export function releaseSnitch() {
 
   addEventListener("pointermove", ({ clientX, clientY, pointerType }) => {
     if (pointerType !== "mouse" || route || held || caught || alarm || nerve <= 0 || !loose) return;
-    if (Math.hypot(clientX + scrollX - at.x, clientY + scrollY - at.y) < 105) { alarm = clock + 0.17; nerve--; }
+    if (Math.hypot(clientX + scrollX - at.x, clientY + scrollY - at.y) < 105) { alarm = clock + 0.4; nerve--; }
   }, { passive: true });
   ball.addEventListener("focus", () => { if (ball.matches(":focus-visible")) { held = true; route = undefined; } });
   ball.addEventListener("blur", () => { held = false; rest = 0.3; });
@@ -137,18 +141,18 @@ export function releaseSnitch() {
       }
     }
     speed = { x: (at.x - before.x) / Math.max(step, 0.001), y: (at.y - before.y) / Math.max(step, 0.001) };
-    const fast = Math.min(1, Math.hypot(speed.x, speed.y) / 2600);
+    const fast = Math.min(1, Math.hypot(speed.x, speed.y) / 2200);
     const calm = route || caught ? 0 : 1;
-    const hoverX = calm * (Math.sin(clock * 5.3) * 5 + Math.sin(clock * 11.7) * 2.5);
-    const hoverY = calm * (Math.cos(clock * 6.9) * 6 + Math.sin(clock * 13.1) * 2);
-    const turn = Math.max(-26, Math.min(26, speed.x * 0.013));
+    const hoverX = calm * (Math.sin(clock * 2.6) * 6 + Math.sin(clock * 5.3) * 2);
+    const hoverY = calm * (Math.cos(clock * 3.2) * 7 + Math.sin(clock * 6.1) * 2);
+    const turn = Math.max(-26, Math.min(26, speed.x * 0.02));
     const visible = !away || Boolean(route);
     ball.style.visibility = visible ? "visible" : "hidden";
     ball.style.transform = `translate(${(at.x + hoverX).toFixed(1)}px, ${(at.y + hoverY).toFixed(1)}px) translate(-50%, -68%) rotate(${turn.toFixed(1)}deg) scale(${(1 + fast * 0.35).toFixed(2)}, ${(1 - fast * 0.22).toFixed(2)})`;
     Object.assign(snitch, { x: at.x, y: at.y, seen: visible && inView(at) });
 
     if (route) past.push({ ...at, t: clock });
-    past = past.filter(({ t }) => clock - t < 0.13);
+    past = past.filter(({ t }) => clock - t < 0.2);
     if (past.length > 2) {
       const sides = past.map((point, i) => {
         const next = past[Math.min(past.length - 1, i + 1)];
