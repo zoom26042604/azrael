@@ -1603,61 +1603,64 @@ button {
 .stamp {
   position: relative;
   align-self: flex-end;
-  width: 7.4rem;
-  height: 8.88rem;
-  padding: 0.55rem;
-  background: radial-gradient(
-      circle at 0.37rem 0.37rem,
-      var(--ivory) 0.21rem,
-      #fffaf0 0.23rem
-    ) -0.37rem -0.37rem /
-    0.74rem 0.74rem;
+  width: 8.8rem;
+  transform: rotate(2.4deg);
 }
 .vista {
-  position: absolute;
-  inset: 0.6rem;
-  width: calc(100% - 1.2rem);
-  height: calc(100% - 1.2rem);
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.paper {
+  fill: #fffaf0;
+}
+.paper-shade {
+  fill: #d9c49a;
 }
 .vista .air {
-  fill: #1c6166;
+  fill: var(--sky);
 }
-.vista .day {
-  fill: #f2a33c;
+[data-light="day"] .by-night,
+[data-light="night"] .by-day {
+  display: none;
 }
-.vista .peak {
-  fill: #15484d;
+.by-night .light-ring {
+  fill: #cfe0ea;
+  opacity: 0.08;
 }
-.vista .snowy {
-  fill: #f6ecd9;
-}
-.vista .soil {
-  fill: #db5421;
-}
-.vista path.mast {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-}
-.vista circle.mast {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.6;
+.vista .range {
+  --stone: var(--far);
+  --glint: var(--far-lit);
 }
 .postmark {
   position: absolute;
   z-index: 3;
-  right: 86%;
-  top: 1.4rem;
-  width: 8.4rem;
-  transform: rotate(-13deg);
+  left: -3.6rem;
+  bottom: -1.5rem;
+  width: 6.4rem;
+  transform: rotate(-16deg);
   fill: none;
-  stroke: #13494f;
+  stroke: #a83c1a;
   stroke-width: 2.6;
-  opacity: 0.85;
+}
+.postmark text {
+  fill: #a83c1a;
+  stroke: none;
+  font-family: var(--title);
+  text-anchor: middle;
+}
+.postmark #around {
+  stroke: none;
+}
+.postmark .place {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+.postmark .number {
+  font-size: 30px;
 }
 .to {
-  margin: 1.3rem 0 1.2rem;
+  margin: 2.2rem 0 1.2rem;
   line-height: 1.7;
 }
 .honey {
