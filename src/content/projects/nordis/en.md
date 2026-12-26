@@ -1,14 +1,14 @@
 ---
 title: "Nordis Distribution"
 summary: "The full information system of a fictional company, built with virtual machines."
-role: "A team of two, third-year project."
+role: "Third-year project, set for two. I did all of it: the network, the directory, the permissions, the Debian server and the scripts."
 ---
 
 ## The project
 
-Nordis Distribution is a fictional company with five departments. We had to build its information system from nothing, in virtual machines, then prove it works, with a command, a result and a screenshot for every step.
+Nordis Distribution is a fictional company with five departments. I had to build its information system from nothing, in virtual machines, then prove it works, with a command, a result and a screenshot for every step.
 
-The network is split in six, and a pfSense firewall decides what goes from one to another. We started there: as long as the network is not safe, nothing you put on it is.
+The network is split in six, and a pfSense firewall decides what goes from one to another. I started there: as long as the network is not safe, nothing you put on it is.
 
 ## The accounts
 
@@ -22,6 +22,6 @@ A Debian server joined the same domain: you sign in with the same account. It ga
 
 ## The incidents
 
-The final report describes twenty-five incidents, with cause and fix. For example, one server was an hour late and the directory refused to talk to it, with no message mentioning the clock. From then on, we checked the time at every start.
+The final report describes twenty-five incidents, with cause and fix. For example, one server was an hour late and the directory refused to talk to it, with no message mentioning the clock. From then on, I checked the time at every start.
 
-What we had no time to do is in there too: the second domain controller, the public zone and the backup.
+What I had no time to do is in there too: the second domain controller, the public zone and the backup.

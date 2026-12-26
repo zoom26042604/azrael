@@ -1,14 +1,14 @@
 ---
 title: "Nordis Distribution"
 summary: "Le système d’information complet d’une entreprise fictive, monté en machines virtuelles."
-role: "À deux, projet de Bachelor 3."
+role: "Projet de Bachelor 3 à rendre à deux. J’ai tout réalisé : le réseau, l’annuaire, les droits, le serveur Debian et les scripts."
 ---
 
 ## Le projet
 
 Nordis Distribution est une entreprise fictive de cinq services. Il fallait construire son système d’information à partir de rien, en machines virtuelles, puis prouver qu’il fonctionne, avec une commande, un résultat et une capture pour chaque étape.
 
-Le réseau est découpé en six, et un pare-feu pfSense décide de ce qui passe de l’un à l’autre. Nous avons commencé par là : tant que le réseau n’est pas sûr, rien de ce qu’on pose dessus ne l’est.
+Le réseau est découpé en six, et un pare-feu pfSense décide de ce qui passe de l’un à l’autre. J’ai commencé par là : tant que le réseau n’est pas sûr, rien de ce qu’on pose dessus ne l’est.
 
 ## Les comptes
 
@@ -22,6 +22,6 @@ Un serveur Debian a rejoint le même domaine : on s’y connecte avec le même 
 
 ## Les incidents
 
-Le dossier final décrit vingt-cinq incidents, avec la cause et la solution. Par exemple, un serveur avait une heure de retard et l’annuaire refusait de lui parler, sans qu’aucun message ne parle de l’horloge. Depuis, on vérifiait l’heure à chaque reprise.
+Le dossier final décrit vingt-cinq incidents, avec la cause et la solution. Par exemple, un serveur avait une heure de retard et l’annuaire refusait de lui parler, sans qu’aucun message ne parle de l’horloge. Depuis, j’ai vérifié l’heure à chaque reprise.
 
-Ce que nous n’avons pas eu le temps de faire y est aussi : le second contrôleur de domaine, la zone publique et la sauvegarde.
+Ce que je n’ai pas eu le temps de faire y est aussi : le second contrôleur de domaine, la zone publique et la sauvegarde.
