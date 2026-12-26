@@ -1,4 +1,4 @@
-import { recall, remember } from "./memory";
+import { recall, recallObject, remember } from "./memory";
 import { animate } from "./rig";
 import { still } from "./still";
 import { onPage, openRoom, texts, type Box } from "./world";
@@ -128,12 +128,12 @@ export function releaseSnitch() {
   const leaveHome = () => {
     if (loose || still()) return;
     learn();
-    const saved = JSON.parse(recall("snitch", "sessionStorage") ?? "null") as {
+    const saved = recallObject<{
       path: string;
       room: string;
       x: number;
       y: number;
-    } | null;
+    }>("snitch");
     const { left, top, width, height } = ball.getBoundingClientRect();
     at = { x: left + scrollX + width / 2, y: top + scrollY + height * 0.68 };
     const frame = saved?.room ? rooms.find(({ id }) => id === saved.room) : undefined;

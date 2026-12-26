@@ -1,4 +1,4 @@
-import { recall, remember } from "./memory";
+import { recallObject, remember } from "./memory";
 import { Body } from "../lib/body";
 import { poses, type PoseName } from "../lib/cat";
 import { animate, Rig } from "./rig";
@@ -478,7 +478,7 @@ export function releaseAzrael(announce: (text: string) => void) {
   };
 
   const begin = () => {
-    const saved = JSON.parse(recall("azrael", "sessionStorage") ?? "null") as Memory | null;
+    const saved = recallObject<Memory>("azrael");
     const fresh = saved && Date.now() - saved.at < 1_800_000 ? saved : undefined;
     const known =
       fresh &&
