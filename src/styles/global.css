@@ -3069,7 +3069,7 @@ figure {
   :root {
     --shaft-left: 0.5rem;
     --shaft-width: 3.4rem;
-    --content-left: 4.7rem;
+    --content-left: 5.1rem;
     --content-right: 1.1rem;
   }
   body {
@@ -3136,8 +3136,8 @@ figure {
     width: 3px;
   }
   .landing::before {
-    width: 1rem;
-    height: 3rem;
+    width: 0.5rem;
+    height: 2.6rem;
     top: 0.4rem;
   }
   .landing h2 {
@@ -3147,17 +3147,20 @@ figure {
     font-size: 1.1rem;
   }
   .rooms {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.4rem 1.1rem;
   }
   .room.large,
   .room.left,
   .room.right {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: auto;
   }
   .train {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .plank a {
+    font-size: min(1.35rem, 5vw);
   }
   ul.plank {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3185,17 +3188,33 @@ figure {
     left: calc(var(--content-left) * -1);
   }
   .rooms .room:not(.large) {
-    display: grid;
-    grid-template-columns: 42% minmax(0, 1fr);
-    align-items: center;
-    gap: 0.9rem;
+    display: block;
+    grid-area: auto;
   }
   .rooms .room:not(.large) .sign {
-    margin: 0;
+    margin: 0.7rem 0 0;
+  }
+  .rooms .room:not(.large) .sign h3 {
+    font-size: min(1.4rem, 5.1vw);
   }
   .rooms .room:not(.large) .sign p {
-    font-size: 1rem;
+    font-size: 0.95rem;
     line-height: 1.35;
+  }
+  .rooms .room:not(.large) :is(.techs, .tags) {
+    display: none;
+  }
+  .sorted .rooms:not(:has(.room:not(.large, [hidden]) ~ .room:not(.large, [hidden]))) .room {
+    grid-column: 1 / -1;
+  }
+  .sorted .rooms:not(:has(.room:not(.large, [hidden]) ~ .room:not(.large, [hidden]))) .room.small > .cave {
+    aspect-ratio: 620 / 372;
+  }
+  .sorted .rooms:not(:has(.room:not(.large, [hidden]) ~ .room:not(.large, [hidden]))) .room .sign h3 {
+    font-size: 1.95rem;
+  }
+  .sorted .rooms:not(:has(.room:not(.large, [hidden]) ~ .room:not(.large, [hidden]))) .room .sign p {
+    font-size: 1.1rem;
   }
   html {
     scroll-padding-bottom: 4.5rem;
@@ -3327,7 +3346,7 @@ figure {
     font-size: 1.4rem;
   }
   .plank a {
-    font-size: 1rem;
+    font-size: min(1rem, 4.6vw);
   }
   .controls {
     gap: 0.3rem;
@@ -3359,12 +3378,6 @@ figure {
   .train h3 {
     font-size: 1.05rem;
     overflow-wrap: break-word;
-  }
-  .rooms .room:not(.large) {
-    grid-template-columns: 34% minmax(0, 1fr);
-  }
-  .rooms .room:not(.large) h3 {
-    font-size: 1.14rem;
   }
   .landing h2,
   .homelab .sign h3 {
