@@ -244,7 +244,7 @@ const fr = {
     ["Qui l’héberge", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. RCS Lille Métropole 424 761 419."],
     [
       "La carte postale",
-      "Votre nom, votre adresse mail et votre message sont obligatoires : sans eux, je ne peux pas vous répondre. Ils me sont envoyés par mail et ne servent qu’à cela, sur la base de mon intérêt légitime à répondre aux personnes qui m’écrivent. Moi seul les lis, et OVH héberge ma boîte mail. Le site n’en garde pas de copie, et j’efface les échanges au plus tard un an après le dernier message. Votre adresse IP reste quelques minutes en mémoire, pour bloquer les envois en série.",
+      "Votre nom, votre adresse mail et votre message sont obligatoires : sans eux, je ne peux pas vous répondre. Ils me sont envoyés par mail et ne servent qu’à cela, sur la base de mon intérêt légitime à répondre aux personnes qui m’écrivent. Moi seul les lis, et OVH héberge ma boîte mail. Le site n’en garde pas de copie, et j’efface les échanges au plus tard six mois après le dernier message. Votre adresse IP reste quelques minutes en mémoire, pour bloquer les envois en série.",
     ],
     [
       "Vos droits",
@@ -479,7 +479,7 @@ const en: Dictionary = {
     ["Who hosts it", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. RCS Lille Métropole 424 761 419."],
     [
       "The postcard",
-      "Your name, email address and message are required: without them, I cannot reply. They are sent to me by email and used for nothing else, on the basis of my legitimate interest in answering the people who write to me. Only I read them, and OVH hosts my mailbox. The site keeps no copy, and I delete our messages at the latest one year after the last one. Your IP address stays in memory for a few minutes, to block repeated sending.",
+      "Your name, email address and message are required: without them, I cannot reply. They are sent to me by email and used for nothing else, on the basis of my legitimate interest in answering the people who write to me. Only I read them, and OVH hosts my mailbox. The site keeps no copy, and I delete our messages at the latest six months after the last one. Your IP address stays in memory for a few minutes, to block repeated sending.",
     ],
     [
       "Your rights",
