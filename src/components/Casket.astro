@@ -1,0 +1,33 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary } from "../lib/i18n";
+import { relic } from "../lib/relics";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { full, empty, motto } = dictionary[lang].casket;
+const { art } = relic("snitch");
+---
+
+<button type="button" class="casket" data-casket data-full={full} data-empty={empty} aria-label={full} hidden>
+  <span class="motto" aria-hidden="true">
+    {motto}
+  </span>
+  <svg viewBox="0 0 120 118" aria-hidden="true">
+    <path class="hollow" d="M14 56L22 44H98L106 56V76H14Z" />
+    <path class="lining" d="M22 58L28 49H92L98 58V72H22Z" />
+    <svg class="guest" x="24" y="16" width="72" height="43.2" viewBox="0 0 200 120" set:html={art} />
+    <path class="chest" d="M10 58L110 57L107 108L13 109Z" />
+    <path class="shade" d="M13 96L107.6 95L107 108L13 109Z" />
+    <path class="strap" d="M24 58L34 58L35 109L25 109ZM86 57.4L96 57.4L95 108.4L85 108.4Z" />
+    <g class="lid">
+      <path class="chest" d="M8 59L10 38Q14 22 30 21L90 20Q106 21 110 37L112 58Z" />
+      <path class="shine" d="M16 38Q19 28 31 27L88 26Q98 27 102 34Q90 31 60 32T16 38Z" />
+      <path class="strap" d="M24 59L25 22L34 21L34 59ZM86 58L86 20L95 21L96 58Z" />
+      <path class="lock" d="M51 48H69V66L60 72L51 66Z" />
+      <path class="hole" d="M60 54a4 4 0 0 1 2 7.4V66H58V61.4a4 4 0 0 1 2-7.4Z" />
+    </g>
+  </svg>
+</button>
