@@ -2,6 +2,7 @@ start: "2025-10"
 status: stopped
 team: duo
 context: school
+themes: [dev]
 figure: ash
 scene: roots
 tone: celadon

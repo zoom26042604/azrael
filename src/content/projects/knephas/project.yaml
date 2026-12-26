@@ -2,6 +2,7 @@ start: "2026-12"
 status: ongoing
 team: solo
 context: personal
+themes: [games]
 figure: lighthouse
 scene: sea
 tone: celadon

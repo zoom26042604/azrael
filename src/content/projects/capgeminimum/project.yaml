@@ -3,6 +3,7 @@ status: done
 featured: true
 team: team
 context: school
+themes: [infra]
 figure: foosball
 scene: stadium
 tone: celadon

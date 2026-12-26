@@ -5,6 +5,7 @@ status: done
 featured: true
 team: team
 context: work
+themes: [dev]
 figure: shop
 scene: office
 tone: ember

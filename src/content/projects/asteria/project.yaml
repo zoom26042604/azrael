@@ -3,6 +3,7 @@ status: ongoing
 featured: true
 team: team
 context: school
+themes: [infra, dev]
 figure: castle
 scene: stars
 tone: ember

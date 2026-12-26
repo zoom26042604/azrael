@@ -2,6 +2,7 @@ start: "2026-01"
 status: done
 team: solo
 context: personal
+themes: [games]
 figure: tiles2048
 scene: mosaic
 tone: lamp

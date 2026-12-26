@@ -2,6 +2,7 @@ start: "2026-06"
 status: done
 team: duo
 context: school
+themes: [games]
 figure: bamboo
 scene: bamboo
 tone: celadon

@@ -3,6 +3,7 @@ status: done
 featured: true
 team: team
 context: school
+themes: [dev, games]
 figure: slot
 scene: curtain
 tone: lamp

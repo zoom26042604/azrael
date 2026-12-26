@@ -3,6 +3,7 @@ status: ongoing
 featured: true
 team: solo
 context: personal
+themes: [dev, tools]
 figure: potion
 scene: lab
 tone: ember

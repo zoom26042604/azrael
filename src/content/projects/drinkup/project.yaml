@@ -3,6 +3,7 @@ status: done
 featured: true
 team: duo
 context: school
+themes: [dev]
 figure: cocktail
 scene: bar
 tone: lamp

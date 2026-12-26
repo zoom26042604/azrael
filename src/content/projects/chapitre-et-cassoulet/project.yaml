@@ -2,6 +2,7 @@ start: "2025-03"
 status: done
 team: solo
 context: school
+themes: [dev]
 figure: book
 scene: kitchen
 tone: ember
