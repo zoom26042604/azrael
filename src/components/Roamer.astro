@@ -25,4 +25,11 @@ const t = dictionary[lang];
   {visitor && <Wink lang={lang} name="snitch" />}
 </div>
 <Casket lang={lang} />
-<p class="toast" data-toast data-count={t.winkCount} role="status"></p>
+<div class="toast" data-toast data-count={t.winkCount}>
+  <p role="status"></p>
+  <button type="button" aria-label={t.closeWords}>
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M4 4L16 16M16 4L4 16" />
+    </svg>
+  </button>
+</div>

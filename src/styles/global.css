@@ -2586,7 +2586,10 @@ figure {
   bottom: 2.2rem;
   width: max-content;
   max-width: min(34rem, 90vw);
-  padding: 1rem 1.5rem 1.1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem 0.7rem 1.5rem;
   background: var(--ivory);
   color: var(--ink);
   font-weight: 600;
@@ -2601,6 +2604,30 @@ figure {
 .toast.up {
   transform: translate(-50%, 0);
   visibility: visible;
+}
+.toast p {
+  margin: 0;
+  padding: 0.55rem 0;
+}
+.toast button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .toast button:hover {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+}
+.toast button svg {
+  width: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
 }
 .toast span {
   display: block;
