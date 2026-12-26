@@ -15,7 +15,7 @@ USER node
 EXPOSE 3001
 CMD ["node", "post/server.ts"]
 
-FROM nginxinc/nginx-unprivileged:1.29-alpine AS web
+FROM nginxinc/nginx-unprivileged:1.30-alpine AS web
 COPY nginx/site.conf /etc/nginx/conf.d/default.conf
 COPY nginx/headers.conf /etc/nginx/snippets/headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html
