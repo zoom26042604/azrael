@@ -1,6 +1,6 @@
 ---
 title: "Groupie Tracker"
-summary: "Un site pour découvrir des groupes de musique : leurs membres, leurs albums et leurs concerts sur une carte."
+summary: "Un site pour découvrir des groupes de musique : leurs membres, leurs albums et leurs concerts sur une carte."
 role: "J’ai développé la recherche avec ses suggestions, les filtres, et une bonne part de la mise en page et de la navigation."
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Toolbox"
-summary: "Une boîte à outils en ligne de commande : créer un projet, ranger mes fichiers, sauvegarder mon travail."
+summary: "Une boîte à outils en ligne de commande : créer un projet, ranger mes fichiers, sauvegarder mon travail."
 role: "J’ai tout fait : chaque commande, l’installation et la tâche du dimanche."
 ---
 

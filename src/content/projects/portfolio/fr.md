@@ -1,6 +1,6 @@
 ---
 title: "Ce portfolio"
-summary: "Ce site : une descente sous terre, année par année, à travers tout ce que j’ai fabriqué."
+summary: "Ce site : une descente sous terre, année par année, à travers tout ce que j’ai fabriqué."
 role: "J’ai imaginé le site et tout ce qu’il raconte, et je l’héberge sur mon propre serveur."
 ---
 

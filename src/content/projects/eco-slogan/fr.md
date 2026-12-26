@@ -1,6 +1,6 @@
 ---
 title: "Éco-slogan"
-summary: "Un petit jeu contre le gaspillage : soixante secondes pour décider quel aliment on sauve et lequel on jette."
+summary: "Un petit jeu contre le gaspillage : soixante secondes pour décider quel aliment on sauve et lequel on jette."
 role: "J’ai choisi et décrit les aliments, puis repris à la main l’interface que l’outil avait générée."
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Level Zero"
-summary: "Un jeu de rôle dans le terminal : on choisit son héros, on part du village, on se bat et on s’équipe."
+summary: "Un jeu de rôle dans le terminal : on choisit son héros, on part du village, on se bat et on s’équipe."
 role: "J’ai développé les objets : les armes, les potions et l’inventaire, avec leur documentation."
 ---
 

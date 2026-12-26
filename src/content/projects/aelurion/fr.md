@@ -1,6 +1,6 @@
 ---
 title: "Aelurion"
-summary: "Un jeu de rôle et d’action sur Roblox : neuf dieux chats vous donnent neuf vies, et chaque mort vous en retire une."
+summary: "Un jeu de rôle et d’action sur Roblox : neuf dieux chats vous donnent neuf vies, et chaque mort vous en retire une."
 role: "Je le développe seul : l’univers, les déplacements, le combat, les animations et l’inventaire."
 ---
 

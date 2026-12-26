@@ -1,6 +1,6 @@
 ---
 title: "Mon CV"
-summary: "Mon CV et son site : un seul texte, qui fabrique la version stage et la version alternance."
+summary: "Mon CV et son site : un seul texte, qui fabrique la version stage et la version alternance."
 role: "J’ai tout fait : la mise en page du CV, sa fabrication en deux versions, le contrôle du PDF et le site."
 ---
 

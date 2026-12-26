@@ -1,6 +1,6 @@
 ---
 title: "Village"
-summary: "Un jeu de rôle en C++ : on choisit son héros, on s’équipe au village et on descend se battre à la mine."
+summary: "Un jeu de rôle en C++ : on choisit son héros, on s’équipe au village et on descend se battre à la mine."
 role: "J’ai développé la fenêtre du jeu et ses écrans : le menu, le choix de la classe, la boutique avec son inventaire, la pause et la mine."
 ---
 
