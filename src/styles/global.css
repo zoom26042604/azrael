@@ -3041,7 +3041,7 @@ figure {
     display: none;
   }
   .burrow {
-    left: -4.5rem;
+    left: 4.6rem;
     bottom: 3.6rem;
     width: 17rem;
   }
@@ -3110,7 +3110,7 @@ figure {
     height: 40%;
   }
   .town {
-    right: -16%;
+    right: 0.5rem;
     bottom: 3.75rem;
     height: calc(112% - 0.35rem);
     max-width: none;
@@ -3597,5 +3597,38 @@ figure {
   }
   .motto {
     display: none;
+  }
+}
+@media (max-width: 48rem) {
+  .hello .actions .plain {
+    padding: 0.3rem 0.5rem 0.4rem;
+    background: var(--ink);
+    color: var(--ivory);
+  }
+  .outskirts {
+    display: none;
+  }
+  .town {
+    right: -6.1rem;
+    pointer-events: none;
+  }
+  .tower {
+    bottom: 3.4rem;
+    height: 6.6rem;
+  }
+  .burrow {
+    left: 3.5rem;
+    width: min(17rem, calc(100vw - 14.2rem));
+  }
+}
+@media (max-width: 23.9rem) {
+  .capitol {
+    display: none;
+  }
+  .town {
+    right: -10.5rem;
+  }
+  .burrow {
+    width: calc(100vw - 9.8rem);
   }
 }

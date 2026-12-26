@@ -431,20 +431,18 @@ const bike = (x: number) =>
       `H${x}M${x + 13} 386L${x + 6} 368M${x + 2} 368H${x + 10}M${x + 27} 386L${x + 20} 366H${x + 26}`,
     );
 
-export const town =
-  basilica() +
-  cottage() +
-  cafe() +
-  hall() +
-  mirande() +
+const [church, timbered, terrace, capitol, tall] = [basilica(), cottage(), cafe(), hall(), mirande()];
+const outskirts =
+  timbered +
+  terrace +
+  tall +
   bike(827) +
   broad("platane", 938, floor, 190, 128) +
   p(
     "ink",
     "M960 380H1003V385H960ZM962 366H1001V371H962ZM962 373H1001V377H962ZM966 385H970V396H966ZM993 385H997V396H993Z",
   ) +
-  lantern(321) +
-  lantern(563) +
   lantern(878) +
   lantern(1014);
+export const town = `${church}<g class="outskirts">${outskirts}</g><g class="capitol">${capitol}</g>${lantern(321)}${lantern(563)}`;
 export const townBox = "0 -34 1030 430";
