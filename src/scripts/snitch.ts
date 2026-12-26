@@ -25,7 +25,7 @@ export function releaseSnitch() {
   let held = false;
   let caught = 0;
   let alarm = 0;
-  let past: (Point & { t: number })[] = [];
+  let dust: (Point & { t: number; size: number })[] = [];
   const casket = document.querySelector<HTMLButtonElement>("[data-casket]");
   let state = recall("casket");
   let homing = false;
@@ -102,7 +102,7 @@ export function releaseSnitch() {
         x: Math.random() < 0.5 ? -140 : page().width + 140,
         y: scrollY + innerHeight * between(0.15, 0.7),
       };
-      past = [];
+      dust = [];
       away = false;
       hops = Math.round(between(1, 3));
     } else if (!inView(at) && Math.random() < 0.7) {
@@ -110,7 +110,7 @@ export function releaseSnitch() {
         x: Math.random() < 0.5 ? -120 : page().width + 120,
         y: scrollY + innerHeight * between(0.15, 0.7),
       };
-      past = [];
+      dust = [];
       hops = Math.round(between(1, 3));
     } else if (hops > 0) hops--;
     else if (Math.random() < 0.08) {
@@ -144,7 +144,7 @@ export function releaseSnitch() {
   const keep = () => {
     homing = false;
     route = undefined;
-    past = [];
+    dust = [];
     ball.style.visibility = "hidden";
     casket?.classList.remove("open");
     casket?.classList.add("full");
@@ -259,7 +259,7 @@ export function releaseSnitch() {
     caught = clock + 0.8;
     route = undefined;
     alarm = 0;
-    past = [];
+    dust = [];
     ball.classList.add("caught");
   });
   casket?.addEventListener("click", () => {
@@ -338,27 +338,20 @@ export function releaseSnitch() {
     ball.style.transform = `translate(${(at.x + hoverX).toFixed(1)}px, ${(at.y + hoverY).toFixed(1)}px) translate(-50%, -68%) rotate(${turn.toFixed(1)}deg) scale(${(small * (1 + fast * 0.35)).toFixed(2)}, ${(small * (1 - fast * 0.22)).toFixed(2)})`;
     Object.assign(snitch, { x: at.x, y: at.y, seen: visible && inView(at) });
 
-    if (route) past.push({ ...at, t: clock });
-    past = past.filter(({ t }) => clock - t < 0.2);
-    if (past.length > 2) {
-      const sides = past.map((point, i) => {
-        const next = past[Math.min(past.length - 1, i + 1)];
-        const last = past[Math.max(0, i - 1)];
-        const long = Math.hypot(next.x - last.x, next.y - last.y) || 1;
-        const wide = (i / (past.length - 1)) * 7;
-        const [nx, ny] = [(-(next.y - last.y) / long) * wide, ((next.x - last.x) / long) * wide];
-        return [
-          `${(point.x + nx).toFixed(1)} ${(point.y + ny).toFixed(1)}`,
-          `${(point.x - nx).toFixed(1)} ${(point.y - ny).toFixed(1)}`,
-        ];
-      });
-      trail.setAttribute(
-        "d",
-        `M${sides.map(([one]) => one).join("L")}L${sides
-          .map(([, two]) => two)
-          .reverse()
-          .join("L")}Z`,
-      );
-    } else trail.setAttribute("d", "");
+    const latest = dust[dust.length - 1];
+    if (route && (!latest || Math.hypot(at.x - latest.x, at.y - latest.y) > 17))
+      dust.push({ x: at.x + between(-5, 5), y: at.y + between(-5, 5), t: clock, size: between(1.6, 3.6) });
+    dust = dust.filter(({ t }) => clock - t < 0.7);
+    trail.setAttribute(
+      "d",
+      dust
+        .map(({ x, y, t, size }) => {
+          const age = (clock - t) / 0.7;
+          const wide = size * (1 - age);
+          const tall = wide * 1.35;
+          return `M${x.toFixed(1)} ${(y + 20 * age * age - tall).toFixed(1)}l${wide.toFixed(1)} ${tall.toFixed(1)}l${(-wide).toFixed(1)} ${tall.toFixed(1)}l${(-wide).toFixed(1)} ${(-tall).toFixed(1)}Z`;
+        })
+        .join(""),
+    );
   });
 }
