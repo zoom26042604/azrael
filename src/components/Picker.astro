@@ -5,10 +5,10 @@ import { themeNames, type Theme } from "../lib/themes";
 
 interface Props {
   lang: Lang;
-  years: string[];
+  years?: string[];
   theme?: Theme;
 }
-const { lang, years, theme = "" } = Astro.props;
+const { lang, years = [], theme = "" } = Astro.props;
 const t = dictionary[lang];
 const groups = [
   {
@@ -17,8 +17,13 @@ const groups = [
     first: theme,
     options: [["", t.allThemes], ...themeNames.map((name) => [name, t.themes[name]])],
   },
-  { key: "year", name: t.year, first: "", options: [["", t.allYears], ...years.map((year) => [year, year])] },
-];
+  {
+    key: "year",
+    name: t.year,
+    first: "",
+    options: years.length ? [["", t.allYears], ...years.map((year) => [year, year])] : [],
+  },
+].filter(({ options }) => options.length);
 ---
 
 <div

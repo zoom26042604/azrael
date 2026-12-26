@@ -44,7 +44,7 @@ const fr = {
     "Étudiant en infrastructure et réseaux à Ynov Toulouse. En surface, des sites, des jeux et des applications. En dessous, ce qui les fait tourner.",
   looking: "Je cherche un stage dès maintenant, puis une alternance de deux ans à partir de septembre 2027.",
   seeCv: "Voir mon CV",
-  goDown: "Descendre",
+  goDown: "Voir mon infrastructure",
   otherLang: "English",
   lift: "Ascenseur",
   surface: "Surface",
@@ -54,7 +54,7 @@ const fr = {
   listLink: "Tous les projets en liste",
   projectsFloor: "Projets",
   galleryTitle: "Mes projets",
-  galleryIntro: "L’infrastructure d’abord. Changez le thème ou l’année pour voir le reste.",
+  galleryIntro: "Ils sont rangés par année, juste en dessous. Choisissez un thème pour ne garder que lui.",
   filters: "Filtrer les projets",
   theme: "Thème",
   year: "Année",
@@ -113,7 +113,7 @@ const fr = {
     },
     snitch: {
       label: "Le Vif d’or, une petite balle dorée avec des ailes",
-      text: "Clin d’œil à Harry Potter. Cent cinquante points si vous l’attrapez. Ah, c’est fait.",
+      text: "Clin d’œil à Harry Potter. Attrapé, cent cinquante points. Il reste dans sa boîte, en bas de l’écran : ouvrez-la pour le relâcher.",
     },
     platform: {
       label: "Un panneau 9¾ et un chariot à moitié rentré dans le mur, avec une chouette",
@@ -229,21 +229,30 @@ const fr = {
   listIntro: "Tous mes projets au même endroit, du plus récent au plus ancien.",
   lostTitle: "Cette galerie est bouchée",
   lostText: "La page demandée n’existe pas, ou plus.",
+  casket: {
+    full: "Ouvrir la boîte et relâcher le Vif d’or",
+    empty: "Rappeler le Vif d’or dans sa boîte",
+    motto: "Je m’ouvre au terme.",
+  },
   legalTitle: "Mentions légales",
   legalIntro: "Qui publie ce site, qui l’héberge, et ce que deviennent vos messages.",
   legal: [
     [
       "Qui publie ce site",
-      "Ce site est personnel et non professionnel. Il est publié par Nathan Ferre, joignable à l’adresse contact@nathan-ferre.fr.",
+      "Ce site est personnel et non professionnel. Nathan Ferre en est l’éditeur et le directeur de la publication. Pour le joindre : contact@nathan-ferre.fr.",
     ],
-    ["Qui l’héberge", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France."],
+    ["Qui l’héberge", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. RCS Lille Métropole 424 761 419."],
     [
       "La carte postale",
-      "Votre nom, votre adresse mail et votre message me sont envoyés par mail, seulement pour que je puisse vous répondre. Le site n’en garde pas de copie. Votre adresse IP reste quelques minutes en mémoire pour bloquer les envois en série. Pour lire, corriger ou faire supprimer ce que vous m’avez envoyé, écrivez-moi. Vous pouvez aussi vous adresser à la CNIL.",
+      "Votre nom, votre adresse mail et votre message sont obligatoires : sans eux, je ne peux pas vous répondre. Ils me sont envoyés par mail et ne servent qu’à cela, sur la base de mon intérêt légitime à répondre aux personnes qui m’écrivent. Moi seul les lis, et OVH héberge ma boîte mail. Le site n’en garde pas de copie, et j’efface les échanges au plus tard un an après le dernier message. Votre adresse IP reste quelques minutes en mémoire, pour bloquer les envois en série.",
+    ],
+    [
+      "Vos droits",
+      "Vous pouvez me demander de voir, corriger ou effacer ces données, d’en limiter l’usage ou de ne plus m’en servir : écrivez à contact@nathan-ferre.fr. Si ma réponse ne vous convient pas, vous pouvez adresser une réclamation à la CNIL, sur cnil.fr.",
     ],
     [
       "Les cookies",
-      "Il n’y en a pas, et aucune mesure d’audience. La saison, la lumière et la pause que vous choisissez restent dans votre navigateur. La place du chat et du Vif d’or aussi, jusqu’à la fermeture de l’onglet.",
+      "Il n’y en a pas, et aucune mesure d’audience. La saison, la lumière et la pause que vous choisissez restent dans votre navigateur. Il retient aussi si vous avez attrapé le Vif d’or et, jusqu’à la fermeture de l’onglet, où sont le chat et lui.",
     ],
   ],
 };
@@ -270,7 +279,7 @@ const en: Dictionary = {
     "Infrastructure and networks student at Ynov Toulouse, France. On the surface, sites, games and applications. Underneath, what keeps them running.",
   looking: "I am looking for an internship now, then a two-year apprenticeship from September 2027.",
   seeCv: "See my CV",
-  goDown: "Go down",
+  goDown: "See my infrastructure",
   otherLang: "Français",
   lift: "Lift",
   surface: "Surface",
@@ -280,7 +289,7 @@ const en: Dictionary = {
   listLink: "All projects as a list",
   projectsFloor: "Projects",
   galleryTitle: "My projects",
-  galleryIntro: "Infrastructure first. Change the theme or the year to see the rest.",
+  galleryIntro: "They are sorted by year, just below. Pick a theme to keep only that one.",
   filters: "Filter the projects",
   theme: "Theme",
   year: "Year",
@@ -339,7 +348,7 @@ const en: Dictionary = {
     },
     snitch: {
       label: "The Golden Snitch, a small golden ball with wings",
-      text: "A nod to Harry Potter. One hundred and fifty points if you catch it. Oh, you did.",
+      text: "A nod to Harry Potter. Caught, one hundred and fifty points. It stays in its box, at the bottom of the screen: open it to let it go.",
     },
     platform: {
       label: "A 9¾ sign and a trolley halfway into the wall, with an owl",
@@ -455,21 +464,30 @@ const en: Dictionary = {
   listIntro: "The same as the shaft, without the ride. From newest to oldest.",
   lostTitle: "This tunnel is blocked",
   lostText: "The page you asked for does not exist, or no longer does.",
+  casket: {
+    full: "Open the box and let the Snitch go",
+    empty: "Call the Snitch back to its box",
+    motto: "I open at the close.",
+  },
   legalTitle: "Legal notice",
   legalIntro: "Who publishes this site, who hosts it, and what happens to your messages.",
   legal: [
     [
       "Who publishes this site",
-      "This is a personal, non-professional site. It is published by Nathan Ferre, who can be reached at contact@nathan-ferre.fr.",
+      "This is a personal, non-professional site. Nathan Ferre is its publisher and publication director. To reach him: contact@nathan-ferre.fr.",
     ],
-    ["Who hosts it", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France."],
+    ["Who hosts it", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. RCS Lille Métropole 424 761 419."],
     [
       "The postcard",
-      "Your name, email address and message are sent to me by email, only so that I can reply. The site keeps no copy. Your IP address stays in memory for a few minutes to block repeated sending. To read, correct or delete what you sent me, write to me. You can also contact the CNIL, the French data protection authority.",
+      "Your name, email address and message are required: without them, I cannot reply. They are sent to me by email and used for nothing else, on the basis of my legitimate interest in answering the people who write to me. Only I read them, and OVH hosts my mailbox. The site keeps no copy, and I delete our messages at the latest one year after the last one. Your IP address stays in memory for a few minutes, to block repeated sending.",
+    ],
+    [
+      "Your rights",
+      "You can ask me to show, correct or erase this data, to limit how I use it or to stop using it: write to contact@nathan-ferre.fr. If my answer does not satisfy you, you can file a complaint with the CNIL, the French data protection authority, at cnil.fr.",
     ],
     [
       "Cookies",
-      "There are none, and no audience tracking. The season, light and pause you choose stay in your browser. So does the place of the cat and the Snitch, until you close the tab.",
+      "There are none, and no audience tracking. The season, light and pause you choose stay in your browser. It also remembers whether you caught the Snitch and, until you close the tab, where it and the cat are.",
     ],
   ],
 };

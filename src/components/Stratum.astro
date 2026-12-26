@@ -21,7 +21,13 @@ const middle = rooms.length > 12 ? rooms.findIndex(({ shape }, i) => i >= 10 && 
 const parts = middle > 0 ? [rooms.slice(0, middle), rooms.slice(middle)] : [rooms];
 ---
 
-<section class:list={["stratum", soil]} id={`annee-${year}`} data-floor aria-labelledby={`nom-${year}`}>
+<section
+  class:list={["stratum", soil]}
+  id={`annee-${year}`}
+  data-floor
+  data-shelf
+  aria-labelledby={`nom-${year}`}
+>
   <Soil name={year} soil={soil} pebbles={projects.length * 4 + 8} />
   <div class="inside">
     <header class="landing">
@@ -30,7 +36,7 @@ const parts = middle > 0 ? [rooms.slice(0, middle), rooms.slice(middle)] : [room
       {year === "2025" && <Niche lang={lang} name="helmet" />}
     </header>
     {parts.map((part, i) => (
-      <div class:list={["rooms", i > 0 && "deeper"]}>
+      <div class:list={["rooms", i > 0 && "deeper"]} data-shelf>
         {i > 0 && (
           <svg class="seam" viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true">
             <path d={ridge(`${year}-seam`, 2400, 90, 66)} />

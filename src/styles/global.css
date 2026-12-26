@@ -3450,3 +3450,139 @@ figure {
     background: var(--ink);
   }
 }
+.underground [hidden] {
+  display: none !important;
+}
+.gallery .inside {
+  padding-bottom: 0;
+}
+.gallery .picker {
+  margin-bottom: 0;
+}
+@media (min-width: 56.01rem) {
+  .sorted [id^="annee"] > .inside {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3rem 1.6rem;
+  }
+  .sorted [id^="annee"] .landing {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+  .sorted .rooms {
+    display: contents;
+  }
+  .sorted .deeper::before,
+  .sorted .rooms > .seam {
+    display: none;
+  }
+  .sorted .room {
+    grid-area: auto / span 2;
+    display: grid;
+    grid-template-columns: 46% minmax(0, 1fr);
+    align-items: center;
+    gap: 1.4rem;
+  }
+  .sorted .large > .sign h3 {
+    font-size: 1.8rem;
+  }
+}
+.casket {
+  position: fixed;
+  z-index: 6;
+  right: clamp(0.8rem, 1.8vw, 1.9rem);
+  bottom: 1.2rem;
+  width: 4.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.casket[hidden] {
+  display: none;
+}
+.casket > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.casket > svg > path,
+.casket .lid path {
+  stroke-linejoin: round;
+}
+.casket .hollow {
+  fill: var(--ink);
+}
+.casket .lining {
+  fill: #7d2418;
+}
+.casket .chest {
+  fill: #8c5418;
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.casket > svg > .shade {
+  fill: #6b3d10;
+}
+.casket .shine {
+  fill: #b0712a;
+}
+.casket .strap,
+.casket .lock {
+  fill: var(--lamp);
+}
+.casket .lock {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.casket .hole {
+  fill: var(--ink);
+}
+.casket .lid {
+  transform-origin: 12px 58px;
+  transition: transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.casket.open .lid {
+  transform: rotate(-68deg);
+}
+.casket .guest {
+  opacity: 0;
+}
+.casket.full .guest {
+  opacity: 1;
+}
+.casket.full:is(:hover, :focus-visible, .ajar) .lid {
+  transform: rotate(-38deg);
+}
+.casket.full.open .lid {
+  transform: rotate(-68deg);
+}
+.motto {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 1.4rem);
+  width: max-content;
+  padding: 0.35rem 0.7rem 0.45rem;
+  background: var(--ink);
+  color: var(--lamp);
+  font: 400 1.05rem/1.1 var(--title);
+  visibility: hidden;
+}
+.casket.full.ajar .motto {
+  visibility: visible;
+}
+@media (max-width: 56rem) {
+  .casket {
+    bottom: 1rem;
+    width: 3.6rem;
+  }
+  .home .casket {
+    right: auto;
+    left: 0.45rem;
+    bottom: 4.2rem;
+    width: 3rem;
+  }
+  .motto {
+    display: none;
+  }
+}
