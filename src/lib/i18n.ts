@@ -28,9 +28,10 @@ export function formatPeriod(lang: Lang, start: string, end?: string, ongoing = 
   if (ongoing) return lang === "fr" ? `depuis ${format(start)}` : `since ${format(start)}`;
   if (!end) return format(start);
   const sameYear = start.slice(0, 4) === end.slice(0, 4);
+  const from = format(start, !sameYear);
   return lang === "fr"
-    ? `de ${format(start, !sameYear)} à ${format(end)}`
-    : `${format(start, !sameYear)} to ${format(end)}`;
+    ? `${/^[ao]/.test(from) ? "d’" : "de "}${from} à ${format(end)}`
+    : `${from} to ${format(end)}`;
 }
 
 const fr = {
@@ -225,7 +226,7 @@ const fr = {
   above: "Salle au-dessus",
   below: "Salle en dessous",
   listTitle: "Tous les projets",
-  listIntro: "La même chose que la coupe, sans la descente. Du plus récent au plus ancien.",
+  listIntro: "Tous mes projets au même endroit, du plus récent au plus ancien.",
   lostTitle: "Cette galerie est bouchée",
   lostText: "La page demandée n’existe pas, ou plus.",
   legalTitle: "Mentions légales",
@@ -242,7 +243,7 @@ const fr = {
     ],
     [
       "Les cookies",
-      "Il n’y en a pas, et aucune mesure d’audience. La saison, la lumière et la pause que vous choisissez restent dans votre navigateur.",
+      "Il n’y en a pas, et aucune mesure d’audience. La saison, la lumière et la pause que vous choisissez restent dans votre navigateur. La place du chat et du Vif d’or aussi, jusqu’à la fermeture de l’onglet.",
     ],
   ],
 };
@@ -468,7 +469,7 @@ const en: Dictionary = {
     ],
     [
       "Cookies",
-      "There are none, and no audience tracking. The season, light and pause you choose stay in your browser.",
+      "There are none, and no audience tracking. The season, light and pause you choose stay in your browser. So does the place of the cat and the Snitch, until you close the tab.",
     ],
   ],
 };
