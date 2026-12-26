@@ -1,4 +1,8 @@
-export interface Card { name: string; email: string; message: string }
+export interface Card {
+  name: string;
+  email: string;
+  message: string;
+}
 
 const limits = { name: 80, email: 160, message: 3000 };
 const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
@@ -10,7 +14,8 @@ export function readCard(input: unknown): Card | null {
   const card = { name: oneLine(name), email: email.trim(), message: message.trim() };
   if (!card.name || card.name.length > limits.name) return null;
   if (card.message.length < 2 || card.message.length > limits.message) return null;
-  if (card.email.length > limits.email || !/^[^\s@<>",;:]+@[^\s@<>",;:]+\.[^\s@<>",;:]{2,}$/.test(card.email)) return null;
+  if (card.email.length > limits.email || !/^[^\s@<>",;:]+@[^\s@<>",;:]+\.[^\s@<>",;:]{2,}$/.test(card.email))
+    return null;
   return card;
 }
 

@@ -3,7 +3,10 @@ import type { Lang } from "../lib/i18n";
 import { dictionary } from "../lib/i18n";
 import head from "../assets/drawings/nathan.svg?url";
 
-interface Props { lang: Lang; years: string[] }
+interface Props {
+  lang: Lang;
+  years: string[];
+}
 const { lang, years } = Astro.props;
 const t = dictionary[lang];
 const floors = [
@@ -14,6 +17,7 @@ const floors = [
   { id: "contact", name: t.contactFloor },
 ];
 ---
+
 <div class="shaft" aria-hidden="true">
   <div class="cabin">
     <svg viewBox="0 0 120 170">
@@ -28,5 +32,9 @@ const floors = [
   </div>
 </div>
 <nav class="panel" aria-label={t.lift}>
-  {floors.map(({ id, name }) => <a href={`#${id}`} data-to={id}>{name}</a>)}
+  {floors.map(({ id, name }) => (
+    <a href={`#${id}`} data-to={id}>
+      {name}
+    </a>
+  ))}
 </nav>

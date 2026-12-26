@@ -2,7 +2,12 @@
 import type { PoseName } from "../lib/cat";
 import Azrael from "./Azrael.astro";
 
-interface Props { pose: PoseName }
+interface Props {
+  pose: PoseName;
+}
 const { pose } = Astro.props;
 ---
-<span class={`cat ${pose}`} aria-hidden="true"><Azrael pose={pose} /></span>
+
+<span class={`cat ${pose}`} aria-hidden="true">
+  <Azrael pose={pose} />
+</span>

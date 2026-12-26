@@ -7,22 +7,30 @@ export interface Project {
   story: CollectionEntry<"stories">;
 }
 
-export interface Year { year: string; soil: string; projects: Project[] }
+export interface Year {
+  year: string;
+  soil: string;
+  projects: Project[];
+}
 
 const soils = 4;
 const yearOf = ({ data }: Project) => data.start.slice(0, 4);
 
 export async function loadProjects(lang: Lang): Promise<Project[]> {
   const entries = await getCollection("projects");
-  const projects = await Promise.all(entries.map(async ({ id, data }) => {
-    const story = await getEntry("stories", `${id}/${lang}`);
-    if (!story) throw new Error(`Missing ${lang}.md for ${id}`);
-    return { slug: id, data, story };
-  }));
-  return projects.sort((a, b) =>
-    Number(a.data.bedrock) - Number(b.data.bedrock) ||
-    b.data.start.localeCompare(a.data.start) ||
-    a.slug.localeCompare(b.slug));
+  const projects = await Promise.all(
+    entries.map(async ({ id, data }) => {
+      const story = await getEntry("stories", `${id}/${lang}`);
+      if (!story) throw new Error(`Missing ${lang}.md for ${id}`);
+      return { slug: id, data, story };
+    }),
+  );
+  return projects.sort(
+    (a, b) =>
+      Number(a.data.bedrock) - Number(b.data.bedrock) ||
+      b.data.start.localeCompare(a.data.start) ||
+      a.slug.localeCompare(b.slug),
+  );
 }
 
 export function byYear(projects: Project[]): Year[] {

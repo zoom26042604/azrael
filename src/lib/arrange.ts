@@ -1,5 +1,9 @@
 export type Shape = "large" | "wide" | "small";
-export interface Placed<T> { item: T; shape: Shape; side?: "left" | "right" }
+export interface Placed<T> {
+  item: T;
+  shape: Shape;
+  side?: "left" | "right";
+}
 
 export function arrange<T>(items: T[], isLarge: (item: T) => boolean): Placed<T>[] {
   const large = items.filter(isLarge);
@@ -11,7 +15,12 @@ export function arrange<T>(items: T[], isLarge: (item: T) => boolean): Placed<T>
     placed.push({ item: large.shift()!, shape: "large", side: block % 2 ? "right" : "left" });
     placed.push(...small.splice(0, 4).map((item) => ({ item, shape: "small" as const })));
   }
-  const halves = [...large.map((item) => ({ item, shape: "large" as const })), ...small.map((item) => ({ item, shape: "wide" as const }))];
-  placed.push(...halves.map((half, i) => ({ ...half, side: i % 2 ? "right" as const : "left" as const })));
+  const halves = [
+    ...large.map((item) => ({ item, shape: "large" as const })),
+    ...small.map((item) => ({ item, shape: "wide" as const })),
+  ];
+  placed.push(
+    ...halves.map((half, i) => ({ ...half, side: i % 2 ? ("right" as const) : ("left" as const) })),
+  );
   return placed;
 }

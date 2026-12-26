@@ -6,7 +6,10 @@ export class Rig {
   private last = new Map<string, string>();
 
   constructor(svg: SVGSVGElement) {
-    this.parts = [...svg.querySelectorAll<SVGPathElement>("[data-part]")].map((path) => [path.dataset.part as keyof Drawing, path]);
+    this.parts = [...svg.querySelectorAll<SVGPathElement>("[data-part]")].map((path) => [
+      path.dataset.part as keyof Drawing,
+      path,
+    ]);
   }
 
   paint(drawing: Drawing) {

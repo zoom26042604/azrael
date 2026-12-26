@@ -1,0 +1,7 @@
+dist
+.astro
+package-lock.json
+src/content
+tests/originals
+public
+*.md

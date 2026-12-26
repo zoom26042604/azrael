@@ -49,11 +49,13 @@ export function ridge(seed: string, width: number, height: number, step: number)
 export function stone(seed: string, size: number) {
   const next = random(seed);
   const sides = 5 + Math.floor(next() * 3);
-  return draw(Array.from({ length: sides }, (_, i) => {
-    const angle = ((i + next() * 0.5) / sides) * Math.PI * 2;
-    const reach = size * (0.65 + next() * 0.35);
-    return [Math.cos(angle) * reach * 1.35, Math.sin(angle) * reach] as const;
-  }));
+  return draw(
+    Array.from({ length: sides }, (_, i) => {
+      const angle = ((i + next() * 0.5) / sides) * Math.PI * 2;
+      const reach = size * (0.65 + next() * 0.35);
+      return [Math.cos(angle) * reach * 1.35, Math.sin(angle) * reach] as const;
+    }),
+  );
 }
 
 export function scatter(seed: string, count: number) {

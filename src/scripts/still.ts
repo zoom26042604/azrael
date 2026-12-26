@@ -6,7 +6,8 @@ export const still = () => reduced.matches || root.dataset.still !== undefined;
 function apply() {
   const stopped = root.dataset.still !== undefined;
   document.querySelector("[data-pause]")?.setAttribute("aria-pressed", String(stopped));
-  for (const drawing of document.querySelectorAll<SVGSVGElement>(".scheme > svg")) stopped ? drawing.pauseAnimations() : drawing.unpauseAnimations();
+  for (const drawing of document.querySelectorAll<SVGSVGElement>(".scheme > svg"))
+    stopped ? drawing.pauseAnimations() : drawing.unpauseAnimations();
   dispatchEvent(new Event("stillness"));
 }
 

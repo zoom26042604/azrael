@@ -10,17 +10,22 @@ import Me from "./Me.astro";
 import Stratum from "./Stratum.astro";
 import Surface from "./Surface.astro";
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const years = byYear(await loadProjects(lang));
 ---
+
 <Base lang={lang} paths={routes.home} body="home">
   <main id="main">
     <Surface lang={lang} />
     <div class="underground">
       <Lift lang={lang} years={years.map(({ year }) => year)} />
       <Me lang={lang} />
-      {years.map((year) => <Stratum lang={lang} year={year} />)}
+      {years.map((year) => (
+        <Stratum lang={lang} year={year} />
+      ))}
       <Bottom lang={lang} />
     </div>
   </main>

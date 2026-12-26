@@ -15,14 +15,20 @@ export default defineConfig({
       cssVariable: "--font-title",
       provider: fontProviders.local(),
       fallbacks: ["Impact", "sans-serif"],
-      options: { variants: [{ src: ["./src/assets/fonts/protest-strike.woff2"], weight: "400", style: "normal" }] },
+      options: {
+        variants: [{ src: ["./src/assets/fonts/protest-strike.woff2"], weight: "400", style: "normal" }],
+      },
     },
     {
       name: "Familjen Grotesk",
       cssVariable: "--font-text",
       provider: fontProviders.local(),
       fallbacks: ["sans-serif"],
-      options: { variants: [{ src: ["./src/assets/fonts/familjen-grotesk.woff2"], weight: "400 700", style: "normal" }] },
+      options: {
+        variants: [
+          { src: ["./src/assets/fonts/familjen-grotesk.woff2"], weight: "400 700", style: "normal" },
+        ],
+      },
     },
   ],
   security: {

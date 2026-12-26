@@ -8,16 +8,33 @@ import Figure from "./Figure.astro";
 import Tags from "./Tags.astro";
 import Workshop from "./Workshop.astro";
 
-interface Props { lang: Lang; project: Project; shape: Shape; side?: "left" | "right" }
-const { lang, project: { slug, data, story }, shape, side } = Astro.props;
+interface Props {
+  lang: Lang;
+  project: Project;
+  shape: Shape;
+  side?: "left" | "right";
+}
+const {
+  lang,
+  project: { slug, data, story },
+  shape,
+  side,
+} = Astro.props;
 ---
+
 <article class:list={["room", shape, `tone-${data.tone}`, side, data.company && "pro"]} data-room={slug}>
   <div class="cave">
-    {data.company ? <Workshop seed={slug} wide={shape === "large"} company={data.company} /> : <Cave seed={slug} scene={data.scene} wide={shape === "large"} />}
+    {data.company ? (
+      <Workshop seed={slug} wide={shape === "large"} company={data.company} />
+    ) : (
+      <Cave seed={slug} scene={data.scene} wide={shape === "large"} />
+    )}
     <Figure name={data.figure} standing />
   </div>
   <div class="sign">
-    <h3><a href={projectPath(lang, slug)}>{story.data.title}</a></h3>
+    <h3>
+      <a href={projectPath(lang, slug)}>{story.data.title}</a>
+    </h3>
     <p>{story.data.summary}</p>
     <p class="techs">{data.stack.slice(0, shape === "large" ? 5 : 3).join(", ")}</p>
     <Tags lang={lang} data={data} />

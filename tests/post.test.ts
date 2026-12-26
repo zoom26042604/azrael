@@ -14,7 +14,11 @@ async function office(send: Send) {
   await new Promise((ready) => server.once("listening", ready));
   const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/carte/`;
   return (body: unknown, headers: Record<string, string> = {}) =>
-    fetch(url, { method: "POST", headers: { origin: site, "content-type": "application/json", ...headers }, body: JSON.stringify(body) }).then(({ status }) => status);
+    fetch(url, {
+      method: "POST",
+      headers: { origin: site, "content-type": "application/json", ...headers },
+      body: JSON.stringify(body),
+    }).then(({ status }) => status);
 }
 
 describe("a postcard", () => {
@@ -41,12 +45,20 @@ describe("a postcard", () => {
   });
 
   it("says so when the mail cannot leave", async () => {
-    expect(await (await office(async () => { throw new Error("down"); }))(good)).toBe(502);
+    expect(
+      await (
+        await office(async () => {
+          throw new Error("down");
+        })
+      )(good),
+    ).toBe(502);
   });
 
   it("stops after three cards from the same visitor", async () => {
     const post = await office(async () => {});
-    expect([await post(good), await post(good), await post(good), await post(good)]).toEqual([204, 204, 204, 429]);
+    expect([await post(good), await post(good), await post(good), await post(good)]).toEqual([
+      204, 204, 204, 429,
+    ]);
   });
 });
 

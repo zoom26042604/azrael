@@ -4,9 +4,13 @@ import { loadProjects, placeOf } from "../../../lib/projects";
 
 export async function getStaticPaths() {
   const projects = await loadProjects("en");
-  return projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, ...placeOf(projects, project), above: projects[i - 1], below: projects[i + 1] } }));
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, ...placeOf(projects, project), above: projects[i - 1], below: projects[i + 1] },
+  }));
 }
 
 const { project, soil, floor, above, below } = Astro.props;
 ---
+
 <ProjectPage lang="en" project={project} soil={soil} floor={floor} above={above} below={below} />
