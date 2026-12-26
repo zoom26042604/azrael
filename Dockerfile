@@ -17,11 +17,13 @@ USER node
 EXPOSE 3001
 CMD ["node", "post/server.ts"]
 
-FROM nginxinc/nginx-unprivileged:1.30-alpine-slim AS web
-USER root
-RUN apk upgrade --no-cache
-USER 101
-COPY nginx/site.conf /etc/nginx/conf.d/default.conf
+FROM alpine:3.25 AS web
+RUN apk upgrade --no-cache && apk add --no-cache nginx
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
+COPY nginx/site.conf /etc/nginx/http.d/default.conf
 COPY nginx/headers.conf /etc/nginx/snippets/headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html
+USER 101:101
 EXPOSE 3000
+STOPSIGNAL SIGQUIT
+CMD ["nginx", "-e", "stderr", "-g", "daemon off;"]
