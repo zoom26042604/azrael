@@ -3,7 +3,6 @@ import type { Lang } from "../lib/i18n";
 import { dictionary, links, projectPath, routes } from "../lib/i18n";
 import { cave } from "../lib/rough";
 import Figure from "./Figure.astro";
-import Niche from "./Niche.astro";
 import Soil from "./Soil.astro";
 
 interface Props { lang: Lang }
@@ -48,7 +47,6 @@ const shelf = [
   <div class="sign"><h3><a href={projectPath(lang, "homelab")}>Homelab</a></h3><p>{t.homelabLead} <span class="more">{t.homelabLink}</span></p></div>
 </article>
 <section class="tools">
-  <Niche lang={lang} name="ring" />
   <h3>{t.toolsTitle}</h3>
   <dl>{t.tools.map(([name, list]) => <div><dt>{name}</dt><dd>{list}</dd></div>)}</dl>
 </section>
