@@ -166,23 +166,21 @@ export function moonArt() {
   return path("seas", `${seas}M118 -52C140 -58 152 -36 146 -14C140 6 116 8 108 -10C102 -26 104 -46 118 -52ZM40 24C62 16 88 26 90 46C92 66 66 76 48 66C30 56 24 32 40 24Z`);
 }
 
-const wave = (x: number, seed: number) => Math.sin(x + seed) * 0.5 + Math.sin(x * 2.17 + seed * 1.9) * 0.3 + Math.sin(x * 4.61 + seed * 3.1) * 0.2;
-const steps = [1, 0.7, 0.43, 0.2, 0.05];
-const ray = (x: number, sharp: number) => Math.abs(Math.sin(x)) ** sharp;
-export const veils = [{ seed: 5.6, low: 170, swing: 60, tall: 230, span: 1 }, { seed: 0.4, low: 290, swing: 100, tall: 430, span: 1.06 }];
-export function veil({ seed, low, swing, tall, span }: (typeof veils)[number], time: number) {
-  const count = 300;
+export const layers = 16;
+export const veils = [{ seed: 5.2, low: 190, swing: 46, tall: 210 }, { seed: 0.7, low: 318, swing: 88, tall: 330 }];
+export function veil({ seed, low, swing, tall }: (typeof veils)[number], time: number) {
+  const count = 220;
   const points = Array.from({ length: count + 1 }, (_, i) => {
     const t = i / count;
-    const x = (t * 1.14 - 0.07) * 1900 * span + Math.sin(t * 9 + seed + time * 0.05) * 80;
-    const foot = low + Math.sin(t * 4.6 + seed - time * 0.035) * swing + Math.sin(t * 9 + seed + 1.35 + time * 0.05) * 20;
-    const body = 0.52 + 0.3 * Math.sin(t * 6.2 + seed * 2.1 + time * 0.08);
-    const rays = 0.46 + 0.5 * ray(t * 15 + seed + time * 0.045, 4) + 0.3 * ray(t * 26 + seed * 2 - time * 0.06, 5);
-    return { x, foot, high: tall * Math.max(0.1, body) * rays };
+    const x = (t * 1.1 - 0.05) * 1900;
+    const foot = low + Math.sin(t * 5.2 + seed + time * 0.03) * swing + Math.sin(t * 11 + seed * 2 - time * 0.05) * swing * 0.24;
+    const body = 0.72 + 0.2 * Math.sin(t * 6.8 + seed * 2.1 + time * 0.07);
+    const rays = 0.09 * Math.sin(t * 58 + seed + time * 0.16) + 0.07 * Math.sin(t * 93 - time * 0.11) + 0.05 * Math.sin(t * 151 + seed + time * 0.2);
+    return { x, foot, high: tall * body, rays };
   });
-  return steps.map((step) => {
-    const top = points.map(({ x, foot, high }) => [x, foot - high * step] as [number, number]);
-    const edge = points.map(({ x, foot }) => [x, foot] as [number, number]).reverse();
-    return poly([...top, ...edge]);
+  const edge = points.map(({ x, foot }) => [x, foot] as Point).reverse();
+  return Array.from({ length: layers }, (_, n) => {
+    const step = (1 - n / layers) ** 1.5;
+    return poly([...points.map(({ x, foot, high, rays }) => [x, foot - 5 - high * step * (1 + rays * 1.6)] as Point), ...edge]);
   });
 }
