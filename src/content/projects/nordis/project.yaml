@@ -35,7 +35,7 @@ schemes:
       - { from: f, to: g, step: 3 }
     zones:
       - { x: [2.3, 3.5], y: [0, 2], fr: "À l’intérieur", en: "Inside" }
-  - title: { fr: "Un fichier, seize comptes", en: "One file, sixteen accounts" }
+  - title: { fr: "La création des comptes", en: "Creating the accounts" }
     nodes:
       - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "La liste|du personnel", en: "The staff|list" }
       - { id: b, figure: clipboard, tone: ember, x: 1.1, y: 0, fr: "Contrôle|à blanc", en: "Dry|run" }
@@ -46,7 +46,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
     after: 2
-  - title: { fr: "Donner un droit sans nommer personne", en: "Giving access without naming anyone" }
+  - title: { fr: "Donner un droit à un service", en: "Giving a department access" }
     nodes:
       - { id: a, figure: badge, tone: lamp, x: 0, y: 0, fr: "Une personne", en: "A person" }
       - { id: b, figure: bubbles, tone: celadon, x: 1.1, y: 0, fr: "Son service", en: "Their department" }
@@ -57,7 +57,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
     after: 3
-  - title: { fr: "Une heure de retard bloque tout", en: "One hour late blocks everything" }
+  - title: { fr: "L’incident de l’horloge", en: "The clock incident" }
     nodes:
       - { id: a, figure: rack, tone: ember, x: 0, y: 0, fr: "Un serveur retarde|d’une heure", en: "One server is|an hour late" }
       - { id: b, figure: lock, tone: lamp, x: 1.1, y: 0, fr: "L’annuaire refuse|son ticket", en: "The directory|refuses its ticket" }

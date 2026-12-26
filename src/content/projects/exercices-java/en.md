@@ -10,8 +10,8 @@ These are my Java course exercises, gathered in one repository. Each is a small 
 
 The first lays the basics with animals and their owners: what is shared, what changes? The second takes the five SOLID principles, one folder each, from quotes and invoices to notifications. The third applies seven design patterns to a burger restaurant.
 
-## Why a restaurant
+## The burger restaurant
 
-A design pattern learned alone looks like vocabulary. In a restaurant, each one answers a real need. A factory makes the burgers, a builder puts a sandwich together step by step. There is only one payment terminal, so only one object. Delivery changes method without changing the order. Subscribed customers hear about promotions. An adapter reads old sales in another format, and a facade hides all this behind one button: confirm.
+The restaurant gives a concrete example for each pattern. A factory makes the burgers, a builder puts a sandwich together step by step. There is only one payment terminal, so only one object. Delivery changes method without changing the order. Subscribed customers hear about promotions. An adapter reads old sales in another format, and a facade hides all this behind one button: confirm.
 
 I used them again afterwards. In Wishtris a factory creates the pieces, and in GoskBot each command is an object.

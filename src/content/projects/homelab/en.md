@@ -4,24 +4,24 @@ summary: "My own server, which I set up and look after alone. It hosts this site
 role: "I did all of it, from installation to upkeep: the server, the deployments, the metrics and the backups."
 ---
 
-## A single source of truth
+## The server
 
-My homelab is a rented server where I host what I make myself, instead of handing it to a ready-made service. It holds this portfolio, my CV site, a game and my personal tools. It is where I practise my trade for real: installing, updating, watching, repairing.
+My homelab is a rented server where I host what I make myself, instead of handing it to a ready-made service. It holds this portfolio, my CV site, a game and my personal tools. I also use it to learn how to install, update, monitor and repair a server.
 
 Everything running on this server is described in a Git repository: every site, every tool, its memory, its health checks. I change nothing by hand. I write the state I want, a robot compares it with the real one and closes the gap.
 
-The benefit shows the day something breaks: the history says what changed and when, and going back means restoring the version before.
+When something breaks, the history says what changed and when, and going back means restoring the version before.
 
-## Sites you can throw away
+## Sites and databases
 
-A site like this one keeps nothing. It can be stopped, deleted and recreated identically in seconds. A database is the opposite: it has an identity, and a disk that must outlive it. Telling these two families apart is the most useful thing this project taught me.
+A site like this one keeps nothing. It can be stopped, deleted and recreated identically in seconds. A database needs to keep its name and its disk, even when it restarts. Learning to treat the two differently is what helped me most in this project.
 
 Each application also states what it consumes and how to check it is well. If it stops answering, it is restarted without me.
 
-## Seeing it coming
+## Monitoring
 
-Measurements are taken all the time and shown on dashboards. Another tool checks that the sites really answer, seen from outside. The two do not say the same thing: a program can be perfectly well on the server and still be out of reach for a visitor.
+Measurements are taken all the time and shown on dashboards. Another tool checks from outside that the sites answer. Both are needed, because a program can be perfectly well on the server and still be out of reach for a visitor.
 
-## What I keep to myself
+## What I leave out
 
-The details of the setup are kept vague here on purpose: it is a real server, not a mock-up. Saying which tools run it and how to get in would teach a recruiter nothing useful, and someone else a lot. I am happy to talk about it in person.
+This server is in use, so I do not say here which tools run it or how to get in. I can talk about it in person.

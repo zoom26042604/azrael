@@ -22,7 +22,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
-  - title: { fr: "Trois potions, une fabrique", en: "Three potions, one factory" }
+  - title: { fr: "La création des potions", en: "Creating the potions" }
     nodes:
       - { id: a, figure: clipboard, tone: lamp, x: 0, y: 1, fr: "Une taille|demandée", en: "A size|is asked for" }
       - { id: b, figure: gears, tone: ember, x: 1.2, y: 1, fr: "La fabrique", en: "The factory" }

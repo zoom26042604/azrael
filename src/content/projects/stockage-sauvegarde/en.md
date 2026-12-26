@@ -12,15 +12,15 @@ We virtualised a Synology NAS and compared RAID types before choosing one: capac
 
 The NAS joined the Windows directory. Shared folders therefore follow the same accounts and groups as everything else, and two users served to check that each one only sees what they should.
 
-## A disk over the network
+## The iSCSI disk
 
 The NAS also lends a whole disk to a server, using iSCSI. For Windows it is a disk like any other: it formats it and keeps its backups there. The link asks for a secret, otherwise any machine on the network could plug into it.
 
-## Destroying to be sure
+## Backups and restore
 
-We backed up with the tool built into Windows, then with Veeam Agent. The first one gave files back on another machine. With the second I went further: rebuilding the whole server on an empty machine. The first full backup had taken twenty minutes, the restore took under five.
+We backed up with the tool built into Windows, then with Veeam Agent. The first one gave files back on another machine. With the second I rebuilt the whole server on an empty machine. The first full backup had taken twenty minutes, the restore took under five.
 
-That is the lesson of the project. RAID protects you from a broken disk, not from a mistake or a virus. And a backup never restored is only a hope.
+I learned that restores have to be tested, and that RAID does not replace a backup: it protects from neither a mistake nor a virus.
 
 ## Object storage
 

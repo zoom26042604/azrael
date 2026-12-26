@@ -12,16 +12,16 @@ J’écris mes cours, mes décisions et mes procédures dans de simples fichiers
 
 La scène est dessinée directement par la carte graphique, sans bibliothèque. Quand un appareil ne le permet pas, un mur d’affiches prend sa place.
 
-## Une réponse, ou rien
+## La recherche
 
-On peut lui poser une question. Il n’y a pas d’intelligence artificielle derrière : la page cherche le passage de mes notes qui répond le mieux et le recopie, avec sa source. Quand elle ne trouve pas, elle le dit. Je préfère une page qui se tait à une page qui invente. Une question qui commence par « et » ou « sinon » complète la précédente, comme dans une conversation.
+On peut lui poser une question. Il n’y a pas d’intelligence artificielle derrière : la page cherche le passage de mes notes qui répond le mieux et le recopie, avec sa source. Quand elle ne trouve rien, elle le dit. Une question qui commence par « et » ou « sinon » complète la précédente, comme dans une conversation.
 
-## Mettre une note en scène
+## L’affichage des notes
 
-Les notes restent du texte. C’est la page qui reconnaît leur forme : un tableau devient un générique ou une série d’affiches, une liste à cocher met en avant ce qui reste à faire, un schéma écrit en quelques lignes devient un dessin. Une partie « Me tester » pose ses questions une par une.
+Les notes restent de simples fichiers texte, et la page s’adapte à leur contenu : un tableau devient un générique ou une série d’affiches, une liste à cocher met en avant ce qui reste à faire, un schéma écrit en quelques lignes devient un dessin. Une partie « Me tester » pose ses questions une par une.
 
-## Les fichiers d’abord
+## Les fichiers et les tests
 
 J’écris donc sans penser à l’affichage, et rien dans mes fichiers ne dépend de cette page. Si elle disparaît un jour, il me reste toutes mes notes.
 
-Elle est vérifiée par des tests automatiques, de la recherche jusqu’au rendu. L’un d’eux compare même deux copies du moteur de recherche, pour qu’elles ne s’éloignent jamais.
+Elle est vérifiée par des tests automatiques, de la recherche jusqu’au rendu. Le moteur de recherche existe en deux copies, et un test vérifie qu’elles donnent la même chose.

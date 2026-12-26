@@ -12,7 +12,7 @@ code:
   - https://github.com/zoom26042604/cv
 site: https://cv.nathan-ferre.fr
 schemes:
-  - title: { fr: "Un seul texte, deux versions", en: "One text, two versions" }
+  - title: { fr: "Du texte aux deux PDF", en: "From the text to both PDFs" }
     nodes:
       - { id: a, figure: terminal, tone: ember, x: 0, y: 0.5, fr: "Un fichier texte", en: "One text file" }
       - { id: b, figure: gears, tone: lamp, x: 1.2, y: 0.5, fr: "Un réglage", en: "One setting" }
@@ -22,7 +22,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: b, to: d, step: 3 }
-  - title: { fr: "Lisible par une machine", en: "Readable by a machine" }
+  - title: { fr: "Vérifier que le PDF reste lisible", en: "Checking that the PDF stays readable" }
     nodes:
       - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Le PDF|est fabriqué", en: "The PDF|is built" }
       - { id: b, figure: robot, tone: celadon, x: 1.1, y: 0, fr: "Un contrôle|relit le texte", en: "A check reads|the text back" }

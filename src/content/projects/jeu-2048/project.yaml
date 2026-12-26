@@ -14,7 +14,7 @@ code:
   - https://github.com/zoom26042604/game-2048
 site: https://2048.zoom2604.dev
 schemes:
-  - title: { fr: "Une seule règle pour quatre directions", en: "One rule for four directions" }
+  - title: { fr: "Tourner le plateau pour réutiliser la règle", en: "Turning the board to reuse the rule" }
     nodes:
       - { id: a, figure: tiles2048, tone: lamp, x: 0, y: 0, fr: "Vers le haut", en: "Upwards" }
       - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "On tourne|le plateau", en: "The board|is turned" }

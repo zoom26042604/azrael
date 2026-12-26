@@ -20,7 +20,7 @@ schemes:
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
-  - title: { fr: "La même règle, deux fois", en: "The same rule, twice" }
+  - title: { fr: "La vérification des formulaires", en: "Checking the forms" }
     nodes:
       - { id: a, figure: clipboard, tone: ember, x: 0, y: 0.5, fr: "Un formulaire", en: "A form" }
       - { id: b, figure: browser, tone: lamp, x: 1.2, y: 0, fr: "Vérifié dans|le navigateur", en: "Checked in|the browser" }

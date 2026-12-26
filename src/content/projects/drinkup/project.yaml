@@ -22,7 +22,7 @@ schemes:
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
-  - title: { fr: "Une panne devient une phrase", en: "A failure becomes a sentence" }
+  - title: { fr: "Ce qui se passe sans réseau", en: "What happens with no network" }
     nodes:
       - { id: a, figure: tower, tone: ember, x: 0, y: 0, fr: "Le réseau|tombe", en: "The network|goes down" }
       - { id: b, figure: clipboard, tone: lamp, x: 1.2, y: 0, fr: "L’erreur|est traduite", en: "The error|is translated" }
@@ -33,7 +33,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: b, to: d, step: 3, bend: down }
     after: 3
-  - title: { fr: "Du code au téléphone", en: "From code to phone" }
+  - title: { fr: "Publier une nouvelle version", en: "Publishing a new version" }
     nodes:
       - { id: a, figure: terminal, tone: ember, x: 0, y: 0, fr: "Une version|est marquée", en: "A version|is tagged" }
       - { id: b, figure: key, tone: lamp, x: 1.1, y: 0, fr: "Les clés sont|ajoutées", en: "Keys are|added" }

@@ -18,7 +18,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
-  - title: { fr: "Chaque geste a un prix", en: "Every gesture has a price" }
+  - title: { fr: "Ce que coûte chaque action", en: "What each action costs" }
     nodes:
       - { id: a, figure: palm, tone: celadon, x: 0, y: 0, fr: "Pêcher", en: "Fishing" }
       - { id: b, figure: leaf, tone: ember, x: 1.3, y: 0, fr: "Moins faim,|plus fatigué", en: "Less hungry,|more tired" }

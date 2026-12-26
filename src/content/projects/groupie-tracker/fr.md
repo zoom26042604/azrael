@@ -12,7 +12,7 @@ On cherche un groupe, on ouvre sa page et on voit ses membres, ses débuts, son 
 
 L’allure s’inspire de Spotify.
 
-## Quatre sources à la fois
+## Les données
 
 Les données viennent d’un service extérieur, découpé en quatre : artistes, lieux, dates, et ce qui les relie. Les demander l’une après l’autre ferait attendre quatre fois. Le serveur les demande donc en même temps et continue quand la dernière est arrivée. Si l’une échoue, l’erreur remonte au lieu de laisser une page à moitié vide.
 

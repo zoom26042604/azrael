@@ -25,7 +25,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
       - { from: d, to: e, step: 4 }
-  - title: { fr: "Entrer sans se faire voler sa place", en: "Getting in without losing your seat" }
+  - title: { fr: "Ce qui se passe à la connexion", en: "What happens at sign-in" }
     nodes:
       - { id: a, figure: key, tone: lamp, x: 0, y: 0, fr: "Mot de passe", en: "Password" }
       - { id: b, figure: lock, tone: ember, x: 1.1, y: 0, fr: "Comparé|à son empreinte", en: "Compared with|its fingerprint" }

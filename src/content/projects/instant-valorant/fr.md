@@ -12,13 +12,13 @@ On range ses jeux dans une bibliothèque, avec le temps passé et la date d’aj
 
 Deux rôles existent. Un joueur gère sa bibliothèque. Un administrateur gère aussi les jeux, les succès et les membres, mais ne peut pas supprimer son propre compte.
 
-## Sans framework, et on le sent
+## Du PHP sans framework
 
-Travailler sans framework oblige à écrire soi-même ce qu’on ne voit jamais. Quelle page répond à quelle adresse ? Qui est connecté ? A-t-il le droit d’être là ? L’application a un aiguillage pour les pages et un autre pour l’API, des contrôleurs qui font le travail et des vues qui affichent.
+Sans framework, j’ai dû écrire le lien entre les adresses et les pages, la connexion et la gestion des droits. L’application a un aiguillage pour les pages et un autre pour l’API, des contrôleurs qui font le travail et des vues qui affichent.
 
-On comprend ensuite ce que les frameworks font à notre place, et pourquoi.
+Ça m’a aidé à comprendre ce que les frameworks font à notre place.
 
-## La porte d’entrée
+## La connexion
 
 Les mots de passe ne sont jamais enregistrés, seulement une empreinte calculée avec Argon2id, lente à deviner. À la connexion, la session change de numéro : un numéro posé d’avance par quelqu’un d’autre ne sert plus à rien.
 

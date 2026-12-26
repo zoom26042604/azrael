@@ -26,7 +26,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
       - { from: d, to: e, step: 4 }
-  - title: { fr: "Deux familles, deux façons de les traiter", en: "Two families, two ways to treat them" }
+  - title: { fr: "Supprimer un site, garder une base", en: "Deleting a site, keeping a database" }
     nodes:
       - { id: a, figure: browser, tone: ember, x: 0, y: 0, fr: "Un site", en: "A site" }
       - { id: b, figure: leaf, tone: lamp, x: 1.3, y: 0, fr: "On le supprime", en: "It is deleted" }
@@ -40,7 +40,7 @@ schemes:
       - { from: d, to: e, step: 1 }
       - { from: e, to: f, step: 2 }
     after: 2
-  - title: { fr: "Qui regarde quoi", en: "Who watches what" }
+  - title: { fr: "Les deux surveillances", en: "The two kinds of monitoring" }
     nodes:
       - { id: a, figure: browser, tone: celadon, x: 0, y: 0, fr: "Chaque site", en: "Every site" }
       - { id: b, figure: monitor, tone: lamp, x: 1.2, y: 0, fr: "Des mesures,|tout le temps", en: "Measurements,|all the time" }

@@ -14,7 +14,7 @@ stack:
 code:
   - https://github.com/AlexandreRiv/LeForum
 schemes:
-  - title: { fr: "Trois couches et un trousseau de clés", en: "Three layers and a set of keys" }
+  - title: { fr: "L’organisation du serveur", en: "How the server is organised" }
     nodes:
       - { id: a, figure: browser, tone: ember, x: 0, y: 0, fr: "Navigateur", en: "Browser" }
       - { id: b, figure: gopher, tone: celadon, x: 1.3, y: 0, fr: "Serveur en Go", en: "Go server" }

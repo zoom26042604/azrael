@@ -12,16 +12,16 @@ I write my lessons, decisions and procedures in plain text files, linked togethe
 
 The scene is drawn directly by the graphics card, with no library. When a device cannot do it, a wall of posters takes its place.
 
-## An answer, or nothing
+## Search
 
-You can ask it a question. There is no artificial intelligence behind it: the page looks for the passage of my notes that answers best and copies it out, with its source. When it does not find one, it says so. I prefer a page that stays quiet to a page that makes things up. A question starting with "and" or "otherwise" completes the previous one, as in a conversation.
+You can ask it a question. There is no artificial intelligence behind it: the page looks for the passage of my notes that answers best and copies it out, with its source. When it finds nothing, it says so. A question starting with "and" or "otherwise" completes the previous one, as in a conversation.
 
-## Putting a note on stage
+## How notes are displayed
 
-Notes stay plain text. The page recognises their shape: a table becomes end credits or a row of posters, a checklist brings forward what is left to do, a diagram written in a few lines becomes a drawing. A "Test me" part asks its questions one by one.
+Notes stay plain text files, and the page adapts to what they contain: a table becomes end credits or a row of posters, a checklist brings forward what is left to do, a diagram written in a few lines becomes a drawing. A "Test me" part asks its questions one by one.
 
-## Files first
+## Files and tests
 
 So I write without thinking about display, and nothing in my files depends on this page. If it goes away one day, I still have all my notes.
 
-Automatic tests check it, from search to rendering. One of them even compares two copies of the search engine, so that they never drift apart.
+Automatic tests check it, from search to rendering. The search engine exists in two copies, and a test checks that they give the same thing.

@@ -19,7 +19,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
-  - title: { fr: "Un principe par dossier", en: "One principle per folder" }
+  - title: { fr: "Les cinq principes SOLID", en: "The five SOLID principles" }
     nodes:
       - { id: a, figure: sheet, tone: ember, x: 0, y: 0, fr: "Devis|et factures", en: "Quotes|and invoices" }
       - { id: b, figure: chart, tone: lamp, x: 1, y: 0, fr: "Remises|par client", en: "Discounts|per client" }

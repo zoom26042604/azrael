@@ -12,7 +12,7 @@ stack:
   - "SFML"
   - "CMake"
 schemes:
-  - title: { fr: "Toujours plus d’ennemis", en: "Always more enemies" }
+  - title: { fr: "Le nombre d’ennemis", en: "The number of enemies" }
     nodes:
       - { id: a, figure: badge, tone: lamp, x: 0, y: 0, fr: "Une classe", en: "A class" }
       - { id: b, figure: coffee, tone: celadon, x: 1.1, y: 0, fr: "Le village|pour se préparer", en: "The village|to get ready" }
@@ -22,7 +22,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
-  - title: { fr: "Quatre écrans, un seul allumé", en: "Four screens, only one lit" }
+  - title: { fr: "Passer d’un écran à l’autre", en: "Going from one screen to another" }
     nodes:
       - { id: a, figure: clipboard, tone: lamp, x: 0, y: 0, fr: "Le menu", en: "The menu" }
       - { id: b, figure: house, tone: celadon, x: 1.1, y: 0, fr: "Le village", en: "The village" }

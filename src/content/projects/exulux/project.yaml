@@ -14,7 +14,7 @@ stack:
 code:
   - https://github.com/zoom26042604/exulux
 schemes:
-  - title: { fr: "D’un objet trouvé à une réponse", en: "From an item to an answer" }
+  - title: { fr: "Comparer un objet", en: "Comparing an item" }
     nodes:
       - { id: a, figure: clipboard, tone: lamp, x: 0, y: 0, fr: "Objet copié|du jeu", en: "Item copied|from the game" }
       - { id: b, figure: snake, tone: celadon, x: 1.1, y: 0, fr: "Exulux,|en Python", en: "Exulux,|in Python" }
@@ -24,7 +24,7 @@ schemes:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
-  - title: { fr: "Le jeu change, le code reste", en: "The game changes, the code stays" }
+  - title: { fr: "Quand le jeu est mis à jour", en: "When the game is updated" }
     nodes:
       - { id: a, figure: potion, tone: ember, x: 0, y: 0, fr: "Le jeu reçoit|une mise à jour", en: "The game|gets a patch" }
       - { id: b, figure: folders, tone: lamp, x: 1.2, y: 0, fr: "On remplace|les données", en: "The data|is replaced" }
@@ -35,7 +35,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
     after: 3
-  - title: { fr: "Une mise à jour qui sait revenir en arrière", en: "An update that can step back" }
+  - title: { fr: "Une mise à jour de l’application", en: "Updating the application" }
     nodes:
       - { id: a, figure: terminal, tone: lamp, x: 0, y: 0, fr: "Nouvelle|version", en: "New|version" }
       - { id: b, figure: clipboard, tone: ember, x: 1.1, y: 0, fr: "Les tests|passent", en: "Tests|pass" }

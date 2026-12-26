@@ -9,7 +9,7 @@ stack:
   - "Unity"
   - "C#"
 schemes:
-  - title: { fr: "Une fiche, un nouvel ennemi", en: "One sheet, a new enemy" }
+  - title: { fr: "Ajouter un ennemi", en: "Adding an enemy" }
     nodes:
       - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Une fiche|à remplir", en: "A sheet|to fill in" }
       - { id: b, figure: gears, tone: ember, x: 1.1, y: 0, fr: "Le même code|pour tous", en: "The same code|for all" }
@@ -17,7 +17,7 @@ schemes:
     links:
       - { from: a, to: b, step: 1 }
       - { from: b, to: c, step: 2 }
-  - title: { fr: "Une tour sans fin", en: "An endless tower" }
+  - title: { fr: "Comment les plateformes reviennent", en: "How platforms come back" }
     nodes:
       - { id: a, figure: leaf, tone: celadon, x: 0, y: 0, fr: "Une plateforme|sort par le bas", en: "A platform leaves|at the bottom" }
       - { id: b, figure: gears, tone: lamp, x: 1.1, y: 0, fr: "On la reprend", en: "It is taken|back" }
@@ -28,7 +28,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
     after: 2
-  - title: { fr: "Trois façons de jouer", en: "Three ways to play" }
+  - title: { fr: "Clavier, manette et tactile", en: "Keyboard, gamepad and touch" }
     nodes:
       - { id: a, figure: pad, tone: ember, x: 0, y: 0, fr: "Manette", en: "Gamepad" }
       - { id: b, figure: terminal, tone: lamp, x: 0, y: 1, fr: "Clavier", en: "Keyboard" }

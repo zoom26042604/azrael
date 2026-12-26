@@ -38,7 +38,7 @@ schemes:
       - { from: b, to: c, step: 2 }
       - { from: c, to: d, step: 3 }
     after: 2
-  - title: { fr: "Deux sortes de pages", en: "Two kinds of pages" }
+  - title: { fr: "Pages publiques et pages du joueur", en: "Public pages and player pages" }
     nodes:
       - { id: a, figure: sheet, tone: lamp, x: 0, y: 0, fr: "Page publique", en: "Public page" }
       - { id: b, figure: gears, tone: ember, x: 1.2, y: 0, fr: "Préparée|à l’avance", en: "Prepared|in advance" }
