@@ -3,6 +3,7 @@ import type { Lang } from "../lib/i18n";
 import { dictionary, links } from "../lib/i18n";
 import { random } from "../lib/rough";
 import { cloud, fir, massif, moonArt, sunArt, wood, type Peak } from "../lib/land";
+import { headframe } from "../lib/headframe";
 import { bank } from "../lib/scenery";
 import { moonPath } from "../lib/sky";
 import { town, townBox } from "../lib/town";
@@ -147,19 +148,7 @@ const near: Peak[] = [
     <Wink lang={lang} name="snitch" />
     <svg class="town" aria-hidden="true" viewBox={townBox} set:html={town} />
     <div class="tower">
-      <svg viewBox="0 0 200 380" aria-hidden="true">
-        <path class="frame-back" d="M100 60L176 380M100 60L24 380" />
-        <path
-          class="frame"
-          d="M66 380L92 70M134 380L108 70M74 300H126M80 220H120M86 140H114M74 300L120 220M126 300L80 220M80 220L114 140M120 220L86 140"
-        />
-        <g class="wheel">
-          <circle cx="100" cy="56" r="40" />
-          <path d="M100 16V96M60 56H140M72 28L128 84M128 28L72 84" />
-          <circle class="hub" cx="100" cy="56" r="8" />
-        </g>
-        <path class="roof" d="M58 380V338H142V380Z" />
-      </svg>
+      <svg viewBox="0 0 200 380" aria-hidden="true" set:html={headframe} />
     </div>
     <svg class="turf" viewBox="0 0 1900 60" preserveAspectRatio="none" aria-hidden="true">
       <path class="grass" d={bank("turf", 1900, 60, 90, 11)} />

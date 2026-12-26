@@ -654,7 +654,7 @@ button {
   position: absolute;
   z-index: 1;
   left: calc(var(--shaft-left) + var(--shaft-width) / 2);
-  bottom: 0.6rem;
+  bottom: 1.55rem;
   height: 118%;
   aspect-ratio: 200 / 380;
   transform: translateX(-50%);
@@ -715,8 +715,6 @@ button {
   display: none;
 }
 .net,
-.frame,
-.frame-back,
 .tail,
 .face,
 .legs {
@@ -736,25 +734,83 @@ button {
   stroke-width: 6;
   stroke-linecap: round;
 }
-.frame {
-  stroke: var(--ink);
-  stroke-width: 9;
+.tower {
+  --t: transparent;
+  --m: 0%;
 }
-.frame-back {
-  stroke: #08222a;
-  stroke-width: 12;
+[data-light="night"] .tower {
+  --t: #0b1a34;
+  --m: 38%;
 }
-.wheel {
-  transform-origin: 100px 56px;
+.tower .timber {
+  fill: color-mix(in srgb, #8f5a34, var(--t) var(--m));
+}
+.tower .timber-lit {
+  fill: color-mix(in srgb, #b97a48, var(--t) var(--m));
+}
+.tower .timber-low {
+  fill: color-mix(in srgb, #5f3a24, var(--t) var(--m));
+}
+.tower .wall {
+  fill: color-mix(in srgb, #c9562f, var(--t) var(--m));
+}
+.tower .courses {
+  fill: none;
+  stroke: #7c2c18;
+  stroke-width: 2;
+  opacity: 0.6;
+}
+.tower .tiles {
+  fill: color-mix(in srgb, #8a3420, var(--t) var(--m));
+}
+.tower .tiles-lit {
+  fill: color-mix(in srgb, #ab4a2c, var(--t) var(--m));
+}
+.tower .sill {
+  fill: color-mix(in srgb, #f3e3c5, var(--t) var(--m));
+}
+.tower .mouth,
+.tower .lamp-body {
+  fill: var(--ink);
+}
+.tower .bars,
+.tower .bracket {
+  fill: none;
   stroke: var(--ink);
-  stroke-width: 6;
+  stroke-width: 2.4;
+}
+.tower .rope {
+  fill: none;
+  stroke: #6f9a99;
+  stroke-width: 2.6;
+}
+.tower .pool {
+  fill: #ffd28a;
+  opacity: 0.12;
+}
+[data-light="night"] .tower .pool {
+  opacity: 0.55;
+}
+.tower .wheel {
+  transform-origin: 100px 62px;
   fill: none;
 }
-.wheel circle {
-  stroke-width: 9;
+.tower .rim-out {
+  stroke: var(--ink);
+  stroke-width: 13;
 }
-.hub {
+.tower .rim {
+  stroke: var(--lamp);
+  stroke-width: 6;
+}
+.tower .spokes {
+  stroke: var(--ink);
+  stroke-width: 4.5;
+}
+.tower .hub {
   fill: var(--lamp);
+  stroke: var(--ink);
+  stroke-width: 3;
 }
 
 .underground {
@@ -1169,7 +1225,12 @@ button {
   top: -1.4rem;
   bottom: 0;
   width: var(--shaft-width);
-  background: var(--ink);
+  background: repeating-linear-gradient(
+    var(--ink) 0 5.6rem,
+    #6b4228 5.6rem 5.75rem,
+    #3f2718 5.75rem 6.1rem,
+    #03100f 6.1rem 6.25rem
+  );
   pointer-events: none;
   overflow: clip;
 }
@@ -1211,21 +1272,38 @@ button {
 .cage-back {
   fill: #113f45;
 }
+.cage-planks {
+  stroke: #0c3238;
+  stroke-width: 3;
+}
 .glow {
-  fill: #2f7577;
+  fill: #ffd28a;
+  opacity: 0.2;
+}
+.bulb-cap {
+  fill: var(--ink);
+}
+.bulb-light {
+  fill: #fff0c4;
+}
+.mesh {
+  fill: none;
+  stroke: #c37a2b;
+  stroke-width: 2.4;
 }
 .cage {
-  fill: none;
-  stroke: var(--lamp);
-  stroke-width: 5;
-}
-.cage-roof,
-.cage-floor {
   fill: var(--lamp);
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
 }
-.hook {
-  stroke: var(--lamp);
-  stroke-width: 6;
+.cage-shade {
+  fill: #c37a2b;
+}
+.rivets {
+  stroke: #7a4615;
+  stroke-width: 4;
+  stroke-linecap: round;
 }
 .hair {
   fill: #5a3521;
@@ -3643,7 +3721,7 @@ figure {
     pointer-events: none;
   }
   .tower {
-    bottom: 3.4rem;
+    bottom: 3.75rem;
     height: 6.6rem;
   }
   .burrow {
