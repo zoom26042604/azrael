@@ -114,17 +114,27 @@ const balcony = (x: number, y: number, w: number) =>
         (_, i) => `M${f(x + 3.5 + i * 14)} ${f(y - 9)}a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0`,
       ).join(""),
   );
+const garland = (x: number, y: number, w: number) => {
+  const middle = w * 0.5;
+  const height = (at: number) => {
+    const side = (at % middle) / middle;
+    return y + 40 * side * (1 - side);
+  };
+  const flags = (spots: number[]) =>
+    spots.map((spot) => box(x + w * spot - 3.5, height(w * spot), 7, 9)).join("");
+  return `<g class="garland"><path d="M${x} ${y}Q${x + middle / 2} ${y + 20} ${x + middle} ${y}Q${x + middle * 1.5} ${y + 20} ${x + w} ${y}"/>${p("g1", flags([0.14, 0.62]))}${p("g2", flags([0.36, 0.86]))}</g>`;
+};
 const lantern = (x: number) =>
   `<g class="lamp">${p("pool", `M${x - 34} ${floor}L${x - 8} 312H${x + 8}L${x + 34} ${floor}Z`)}${p("ink", `M${x - 3} ${floor}V318H${x + 3}V${floor}ZM${x - 8} ${floor - 5}H${x + 8}V${floor}H${x - 8}ZM${x - 5} 348H${x + 5}V353H${x - 5}ZM${x - 12} 318L${x - 9} 294H${x + 9}L${x + 12} 318ZM${x - 14} 295L${x} 281L${x + 14} 295ZM${x - 2} 274H${x + 2}V284H${x - 2}Z`)}${p("glass", `M${x - 8} 314L${x - 6} 298H${x + 6}L${x + 8} 314Z`)}</g>`;
 
 function cottage() {
   const [x, w, top] = [22, 104, 232];
-  const beams = `M${x} 262H${x + w}M${x} 318H${x + w}M${x + 4} 232V${floor}M${x + w - 4} 232V${floor}M${x + w / 2} 176V${floor}M${x + 4} 318L${x + 26} 262M${x + w - 4} 318L${x + w - 26} 262M${x + 20} 232L${x + w / 2} 196L${x + w - 20} 232`;
+  const beams = `M${x} 262H${x + w}M${x} 318H${x + w}M${x + 4} 232V${floor}M${x + w - 4} 232V${floor}M${x + w / 2} 176V${floor}M${x + 4} 318L${x + 26} 262M${x + w - 4} 318L${x + w - 26} 262M${x + 6} 236H${x + w - 6}M${x + 20} 236L${x + w / 2} 196L${x + w - 20} 236`;
   return (
     p("plaster-1 inked", `M${x} ${floor}V${top}L${x + w / 2} 166L${x + w} ${top}V${floor}Z`) +
     p("shade-1", `M${x} ${floor}V${top}L${x + 14} ${top - 18}V${floor}Z`) +
     p("beam-line", beams) +
-    chimney(x + 74, 164, 44) +
+    chimney(x + 74, 164, 36) +
     p(
       "roof inked",
       `M${x - 14} ${top + 5}L${x + w / 2} 152L${x + w + 14} ${top + 5}L${x + w + 4} ${top + 14}L${x + w / 2} 174L${x - 4} ${top + 14}Z`,
@@ -201,7 +211,7 @@ function cafe() {
     p("ink", box(x + 1, 312, w - 2, 5)) +
     snowRow(x - 8, 172 + 32, w + 16, 6) +
     snowRow(x + 12, 172, w - 24, 8) +
-    `<g class="garland"><path d="M${x} 216Q${x + 40} 238 ${x + 78} 218T${x + w} 216"/><path class="g1" d="M${x + 20} 225h7v9h-7zM${x + 92} 222h7v9h-7z"/><path class="g2" d="M${x + 48} 226h7v9h-7zM${x + 126} 227h7v9h-7z"/></g>` +
+    garland(x, 214, w) +
     [x + 28, x + 128]
       .map(
         (at) =>
@@ -329,7 +339,7 @@ function hall() {
     p("shade-1", box(x, top, 9, floor - top)) +
     p(
       "stonework",
-      [...bays, x + w - 11].map((at) => box(at - 7, top + 8, 5, 88)).join("") + box(x - 2, 326, w + 4, 6),
+      [...bays, x + 169].map((at) => box(at - 7, top + 8, 5, 88)).join("") + box(x - 2, 326, w + 4, 6),
     ) +
     cornice(x, top - 4, w) +
     p(
@@ -370,7 +380,7 @@ function hall() {
       "snow",
       `M${x + 44} ${top - 20}L${x + w / 2} ${top - 60}L${x + w - 44} ${top - 20}L${x + w / 2} ${top - 48}Z`,
     ) +
-    `<g class="garland"><path d="M${x} ${top + 100}Q${x + 44} ${top + 122} ${x + 86} ${top + 102}T${x + w} ${top + 100}"/><path class="g1" d="M${x + 24} ${top + 109}h7v9h-7zM${x + 112} ${top + 108}h7v9h-7z"/><path class="g2" d="M${x + 58} ${top + 108}h7v9h-7zM${x + 142} ${top + 109}h7v9h-7z"/></g>`
+    garland(x, top + 101, w)
   );
 }
 function mirande() {
@@ -427,14 +437,14 @@ export const town =
   cafe() +
   hall() +
   mirande() +
-  bike(316) +
+  bike(827) +
   broad("platane", 938, floor, 190, 128) +
   p(
     "ink",
-    "M880 380H926V385H880ZM882 366H924V371H882ZM882 373H924V377H882ZM886 385H890V396H886ZM916 385H920V396H916Z",
+    "M960 380H1003V385H960ZM962 366H1001V371H962ZM962 373H1001V377H962ZM966 385H970V396H966ZM993 385H997V396H993Z",
   ) +
-  lantern(312) +
-  lantern(560) +
-  lantern(872) +
-  lantern(1010);
+  lantern(321) +
+  lantern(563) +
+  lantern(878) +
+  lantern(1014);
 export const townBox = "0 -34 1030 430";

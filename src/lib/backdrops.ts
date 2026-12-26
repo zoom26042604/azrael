@@ -66,18 +66,34 @@ const stars = (w: number, next: Next, count: number, fill = "#f6ecd9") =>
       return `M${f(x - s)} ${f(y)}L${f(x)} ${f(y - s)}L${f(x + s)} ${f(y)}L${f(x)} ${f(y + s)}Z`;
     }),
   );
-const stones = (a: string, z: string, w: number, next: Next, tall = 28) =>
-  r(a, 0, 0, w, ground) +
-  l(
-    z,
-    3,
-    many(
-      Math.ceil(ground / tall),
-      (y) =>
-        `M0 ${y * tall}H${w}` +
-        many(Math.ceil(w / 58) + 1, (i) => `M${f(i * 58 + (y % 2) * 29 + next() * 8)} ${y * tall}v${tall}`),
-    ),
+const stones = (a: string, z: string, w: number, next: Next, tall = 28, light = "") => {
+  const rows = Array.from({ length: Math.ceil(ground / tall) }, (_, y) =>
+    Array.from({ length: Math.ceil(w / 58) + 1 }, (_, i) => i * 58 + (y % 2) * 29 + next() * 8),
   );
+  return (
+    r(a, 0, 0, w, ground) +
+    (light
+      ? q(
+          light,
+          rows
+            .map((joints, y) => {
+              const at = (y * 3 + 1) % (joints.length - 2);
+              return b(joints[at], y * tall, joints[at + 1] - joints[at], tall);
+            })
+            .join(""),
+        )
+      : "") +
+    l(
+      z,
+      3,
+      rows
+        .map(
+          (joints, y) => `M0 ${y * tall}H${w}` + joints.map((x) => `M${f(x)} ${y * tall}v${tall}`).join(""),
+        )
+        .join(""),
+    )
+  );
+};
 const torch = (x: number) =>
   c("#ff9a3c", x, 112, 34, ' opacity=".18"') +
   c("#ff9a3c", x, 112, 21, ' opacity=".24"') +
@@ -105,11 +121,14 @@ const scenes = {
       stars(w, n, 22) +
       crags("#36223f", w, 206, 84, n) +
       crags("#281a32", w, 236, 44, n) +
-      [0.1, 0.19, 0.82, 0.92]
+      [0.1, 0.19, 0.8, 0.89]
         .map(
           (x, i) =>
-            r("#5d4560", w * x, [120, 168, 104, 150][i], 21, 140) +
-            r("#7a5c78", w * x + 13, [120, 168, 104, 150][i], 8, 140) +
+            q(
+              "#5d4560",
+              `M${w * x} 262V${[120, 176, 116, 150][i]}l8 ${i % 3 ? -9 : 0}l5 ${i % 3 ? 5 : 0}V262Z`,
+            ) +
+            q("#7a5c78", `M${w * x + 13} 262V${[120, 172, 112, 150][i]}l8 ${i % 3 ? -8 : 0}V262Z`) +
             (i % 3 ? "" : r("#7a5c78", w * x - 6, [112, 0, 0, 142][i], 33, 9)),
         )
         .join("") +
@@ -128,6 +147,15 @@ const scenes = {
         `M${w * 0.6} 40L${w * 0.68} 62L${w * 0.78} 48L${w * 0.86} 84L${w * 0.77} 98`,
         ' opacity=".7"',
       ) +
+      [
+        [0.6, 40],
+        [0.68, 62],
+        [0.78, 48],
+        [0.86, 84],
+        [0.77, 98],
+      ]
+        .map(([x, y]) => c("#f6ecd9", w * x, y, 2.8))
+        .join("") +
       hills("#162049", w, 210, 26, 0) +
       hills("#101838", w, 236, 18, 1) +
       soil("#0a1029", w, "#2f5a6a"),
@@ -147,7 +175,7 @@ const scenes = {
         "#7a1d3a",
         `M0 0H${w}V34${many(Math.ceil(w / 50), (i) => `Q${w - i * 50 - 25} 66 ${w - i * 50 - 50} 34`)}Z`,
       ) +
-      many(Math.ceil(w / 25), (i) => c(i % 2 ? "#fff3c4" : "#59e3d2", i * 25 + 12, 20, 5)) +
+      many(Math.ceil(w / 25), (i) => c(i % 2 ? "#fff3c4" : "#59e3d2", i * 25 + 12, 27, 5)) +
       slabs("#5a2a6e", "#ff7ab0", w),
   },
   bamboo: {
@@ -286,10 +314,10 @@ const scenes = {
           26 + (i % 3) * 6,
         ),
       ) +
-      q("#13494f", `M${w * 0.9 - 14} 226h28l-5 30h-18Z`) +
+      q("#13494f", `M${w * 0.86 - 14} 226h28l-5 30h-18Z`) +
       q(
         "#2f8f5b",
-        `M${w * 0.9} 226q-34 -14 -30 -46q22 6 27 32q-8 -34 7 -52q16 18 2 54q8 -24 27 -26q0 28 -33 38Z`,
+        `M${w * 0.86} 226q-34 -14 -30 -46q22 6 27 32q-8 -34 7 -52q16 18 2 54q8 -24 27 -26q0 28 -33 38Z`,
       ) +
       boards("#8a4a2c", "#5a2a1c", w),
   },
@@ -341,7 +369,7 @@ const scenes = {
             i % 2 ? "#2f8f5b" : "#4fae5c",
             `M${x} 194q${f(-22 * s)} -12 ${f(-15 * s)} ${f(-36 * s)}q14 6 15 26q-2 -28 ${f(10 * s)} ${f(-38 * s)}q12 18 -4 38q8 -10 17 -8q-4 18 -23 18Z`,
           ) +
-          (i % 3 === 0 ? c("#ff7a5c", x + 4, 152, 5) : "")
+          (i % 3 === 0 ? c("#ff7a5c", x + 15 - 5 * s, 220 - 74 * s, 5) : "")
         );
       }) +
       soil("#4a3220", w, "#5fae5a"),
@@ -505,6 +533,7 @@ const scenes = {
   arcade: {
     art: (w, n) =>
       r("#1f0f45", 0, 0, w, 300) +
+      stars(w, n, 14, "#8fb6ff") +
       c("#ff5f8f", w * 0.5, 150, 74) +
       many(5, (i) => r("#1f0f45", w * 0.5 - 80, 144 + i * 15, 160, 3 + i * 1.6)) +
       [0.04, 0.19, 0.78, 0.91]
@@ -515,7 +544,6 @@ const scenes = {
             r(["#ffd76e", "#ff7ab0", "#59e3d2", "#ffd76e"][i], w * x + 13, 92, 30, 9),
         )
         .join("") +
-      stars(w, n, 14, "#8fb6ff") +
       r("#120733", 0, ground, w, 44) +
       l(
         "#ff4f9a",
@@ -593,18 +621,17 @@ const scenes = {
   },
   dungeon: {
     art: (w, n) =>
-      stones("#43525c", "#2c3943", w, n) +
-      r("#1a242c", w * 0.82, 104, 58, 154) +
-      c("#1a242c", w * 0.82 + 29, 106, 29) +
+      stones("#43525c", "#2c3943", w, n, 28, "#4c5b65") +
+      r("#1a242c", w * 0.79, 104, 58, 154) +
+      c("#1a242c", w * 0.79 + 29, 106, 29) +
       l(
         "#6d7f8a",
         4,
-        many(4, (i) => `M${w * 0.82 + 8 + i * 14} 84v174`),
+        many(4, (i) => `M${f(w * 0.79 + 8 + i * 14)} ${i % 3 ? 82 : 91}V258`),
       ) +
       torch(w * 0.17) +
       torch(w * 0.7) +
       l("#1a242c", 5, `M${w * 0.33} 0v26m0 8v14m0 8v14`) +
-      many(7, () => r("#54646e", n() * w, Math.floor(n() * 8) * 28 + 6, 34, 16)) +
       slabs("#232e37", "#33424c", w),
   },
   north: {
@@ -679,7 +706,10 @@ const scenes = {
         );
       }) +
       many(7, (i) => {
-        const [x, y] = [w * [0.24, 0.29, 0.86, 0.9, 0.2, 0.62, 0.81][i], [70, 82, 118, 132, 176, 60, 182][i]];
+        const [x, y] = [
+          w * [0.24, 0.29, 0.83, 0.88, 0.2, 0.48, 0.81][i],
+          [70, 82, 118, 132, 176, 60, 182][i],
+        ];
         const tone = ["#59e3d2", "#a4e8cf", "#ff9fb0"][i % 3];
         return (
           q(tone, `M${f(x)} ${y}l7 -22l7 22l-7 9Z`) +
@@ -771,7 +801,7 @@ const scenes = {
       many(8, (y) => many(Math.ceil(w / 26), (x) => c("#a8702f", x * 26 + 12, 26 + y * 26, 2.6))) +
       l("#13494f", 9, `M${w * 0.1} 70v62`) +
       q("#13494f", `M${w * 0.1 - 22} 56h44v20h-44Z`) +
-      q("#f6ecd9", `M${w * 0.24} 60h26v64l-26 -10Z`) +
+      q("#f6ecd9", `M${w * 0.24 + 7} 60h19v63h-26Z`) +
       r("#7a2f22", w * 0.24 + 1, 122, 24, 26) +
       l("#13494f", 8, `M${w * 0.8} 64v70`) +
       `<circle cx="${f(w * 0.8)}" cy="58" r="13" fill="none" stroke="#13494f" stroke-width="8"/>` +
@@ -844,7 +874,7 @@ const scenes = {
         "#d9c08f",
         2,
         many(
-          8,
+          10,
           (y) =>
             `M0 ${y * 22 + 40}H${w}` +
             many(Math.ceil(w / 44) + 1, (x) => `M${x * 44 + (y % 2) * 22} ${y * 22 + 40}v22`),
