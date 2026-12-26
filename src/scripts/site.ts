@@ -114,6 +114,7 @@ function postCard() {
           code === 429 ? card.dataset.many : code === 400 ? card.dataset.refused : card.dataset.failed,
           true,
         );
+        status.scrollIntoView({ block: "nearest" });
         return;
       }
       posted.querySelector("[data-reply]")!.textContent = String(fields.email);

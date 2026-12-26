@@ -34,11 +34,38 @@ describe("sky", () => {
       runInNewContext(code, {
         document: { documentElement },
         localStorage: { getItem: () => null },
+        location: { hash: "" },
+        addEventListener: () => undefined,
         Date: Clock,
         Math,
       });
       expect(documentElement.dataset.light).toBe(isDay(moment) ? "day" : "night");
     }
+  });
+
+  it("brings the season and the light from the other site, and nothing else", () => {
+    const code = readFileSync(new URL("../public/saison.js", import.meta.url), "utf8");
+    const arrive = (hash: string) => {
+      const documentElement = { dataset: {} as Record<string, string> };
+      const kept = new Map<string, string>();
+      runInNewContext(code, {
+        document: { documentElement },
+        localStorage: {
+          getItem: (key: string) => kept.get(key) ?? null,
+          setItem: (key: string, value: string) => kept.set(key, value),
+        },
+        location: { hash, pathname: "/", search: "" },
+        history: { state: null, replaceState: () => undefined },
+        addEventListener: () => undefined,
+        Date,
+        Math,
+      });
+      return { ...documentElement.dataset, kept: kept.size };
+    };
+    expect(arrive("#decor=spring-day")).toMatchObject({ season: "spring", light: "day", kept: 2 });
+    expect(arrive("#decor=-night")).toMatchObject({ light: "night", kept: 1 });
+    expect(arrive("#decor=lava-noon")).toMatchObject({ kept: 0 });
+    expect(arrive("#contact")).toMatchObject({ kept: 0 });
   });
 
   it("lights the right side while the moon grows", () => {
