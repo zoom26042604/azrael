@@ -22,10 +22,10 @@ const years = byYear(projects);
 <Base lang={lang} paths={routes.home} body="home">
   <main id="main">
     <Surface lang={lang} />
-    <div class="underground">
+    <div class="underground" data-filtered>
       <Lift lang={lang} years={years.map(({ year }) => year)} />
-      <Gallery lang={lang} projects={projects} />
       <Me lang={lang} />
+      <Gallery lang={lang} />
       {years.map((year) => (
         <Stratum lang={lang} year={year} />
       ))}

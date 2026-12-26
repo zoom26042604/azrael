@@ -22,7 +22,13 @@ const {
 } = Astro.props;
 ---
 
-<article class:list={["room", shape, `tone-${data.tone}`, side, data.company && "pro"]} data-room={slug}>
+<article
+  class:list={["room", shape, `tone-${data.tone}`, side, data.company && "pro"]}
+  data-room={slug}
+  data-entry
+  data-themes={data.themes.join(" ")}
+  data-year={data.start.slice(0, 4)}
+>
   <div class="cave">
     {data.company ? (
       <Workshop seed={slug} wide={shape === "large"} company={data.company} />

@@ -1,3 +1,5 @@
+import { still } from "./still";
+
 const keys = ["theme", "year"] as const;
 const everything = "all";
 type Key = (typeof keys)[number];
@@ -12,6 +14,7 @@ export function filterProjects() {
     const count = picker.querySelector<HTMLElement>("[data-count]")!;
     const reset = picker.querySelector<HTMLButtonElement>("[data-reset]")!;
     const languages = document.querySelectorAll<HTMLAnchorElement>("a[hreflang]");
+    const floors = [...document.querySelectorAll<HTMLElement>("[data-to]")];
     const chosen = { theme: "", year: "" };
     const usual = { theme: "", year: "" };
     for (const button of buttons)
@@ -38,6 +41,9 @@ export function filterProjects() {
           (chosen.year !== "" && entry.dataset.year !== chosen.year);
       }
       for (const shelf of shelves) shelf.hidden = !shelf.querySelector("[data-entry]:not([hidden])");
+      zone.classList.toggle("sorted", chosen.theme !== "" || chosen.year !== "");
+      for (const floor of floors)
+        floor.hidden = Boolean(document.getElementById(floor.dataset.to ?? "")?.hidden);
       const total = entries.filter(({ hidden }) => !hidden).length;
       const { none = "", one = "", many = "" } = picker.dataset;
       count.textContent = total === 0 ? none : total === 1 ? one : many.replace("{n}", String(total));
@@ -53,11 +59,33 @@ export function filterProjects() {
       history.replaceState(history.state, "", url);
     };
 
+    const settle = () => {
+      if (still()) return;
+      const rooms = entries.filter(({ hidden, className }) => !hidden && className.includes("room"));
+      rooms.slice(0, 12).forEach((room, i) =>
+        room.animate(
+          [
+            { transform: "translateY(2.4rem)", opacity: 0 },
+            { transform: "none", opacity: 1 },
+          ],
+          { duration: 380, delay: i * 45, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "backwards" },
+        ),
+      );
+    };
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-only]"))
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        chosen.theme = link.dataset.only ?? "";
+        remember();
+        show();
+        document.getElementById("projets")?.scrollIntoView();
+      });
     for (const button of buttons)
       button.addEventListener("click", () => {
         chosen[button.dataset.key as Key] = button.dataset.value ?? "";
         remember();
         show();
+        settle();
       });
     reset.addEventListener("click", () => {
       chosen.theme = chosen.year = "";
