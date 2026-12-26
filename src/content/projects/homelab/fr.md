@@ -8,6 +8,8 @@ role: "J’ai tout fait, de l’installation à l’entretien : le serveur, les 
 
 Mon homelab est un serveur loué, où j’héberge moi-même ce que je fabrique au lieu de le confier à un service tout prêt. On y trouve ce portfolio, le site de mon CV, un jeu et mes outils personnels. Je m’en sers aussi pour apprendre à installer, mettre à jour, surveiller et réparer un serveur.
 
+J’ai commencé en janvier 2024 avec Docker et Docker Compose. Tout est passé sur Kubernetes en 2026.
+
 Tout ce qui tourne sur ce serveur est décrit dans un dépôt Git : chaque site, chaque outil, sa mémoire, ses contrôles de santé. Je ne change rien à la main. J’écris l’état que je veux, un robot le compare à l’état réel et corrige l’écart.
 
 Quand quelque chose casse, l’historique dit ce qui a changé et quand, et revenir en arrière consiste à remettre la version d’avant.
