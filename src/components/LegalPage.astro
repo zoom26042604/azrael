@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import type { Lang } from "../lib/i18n";
+import { dictionary, routes } from "../lib/i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dictionary[lang];
+const other: Lang = lang === "fr" ? "en" : "fr";
+---
+
+<Base lang={lang} title={t.legalTitle} description={t.legalIntro} paths={routes.legal} body="list legal">
+  <header class="bar">
+    <a href={routes.home[lang]}>{t.back}</a>
+    <a href={routes.legal[other]} hreflang={other} lang={other}>
+      {t.otherLang}
+    </a>
+  </header>
+  <main id="main">
+    <h1>{t.legalTitle}</h1>
+    <p class="lead">{t.legalIntro}</p>
+    <div class="clauses">
+      {t.legal.map(([title, text]) => (
+        <section>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+    </div>
+  </main>
+</Base>

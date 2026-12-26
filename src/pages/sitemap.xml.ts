@@ -9,6 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const pages = languages.flatMap((lang) => [
     routes.home[lang],
     routes.list[lang],
+    routes.legal[lang],
     ...projects.map(({ slug }) => projectPath(lang, slug)),
   ]);
   const urls = pages.map((page) => `<url><loc>${new URL(page, site).href}</loc></url>`).join("");
