@@ -240,7 +240,7 @@ const fr = {
   legal: [
     [
       "Qui publie ce site",
-      "Ce site est personnel et non professionnel. Nathan Ferre en est l’éditeur et le directeur de la publication. Pour le joindre : contact@nathan-ferre.fr.",
+      "Ce site et cv.nathan-ferre.fr sont personnels et non professionnels. Nathan Ferre en est l’éditeur et le directeur de la publication. Pour le joindre : contact@nathan-ferre.fr.",
     ],
     ["Qui l’héberge", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. RCS Lille Métropole 424 761 419."],
     [
@@ -476,7 +476,7 @@ const en: Dictionary = {
   legal: [
     [
       "Who publishes this site",
-      "This is a personal, non-professional site. Nathan Ferre is its publisher and publication director. To reach him: contact@nathan-ferre.fr.",
+      "This site and cv.nathan-ferre.fr are personal and non-professional. Nathan Ferre is its publisher and publication director. To reach him: contact@nathan-ferre.fr.",
     ],
     ["Who hosts it", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. RCS Lille Métropole 424 761 419."],
     [
