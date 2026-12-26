@@ -7,12 +7,11 @@ export interface Box {
 export interface Ledge {
   id: string;
   room: string;
-  kind: "ground" | "top" | "floor" | "wall" | "rails" | "year";
+  kind: "ground" | "top" | "floor" | "rails" | "year";
   left: number;
   right: number;
   y: number;
   size: number;
-  friend?: number;
 }
 export interface Hop {
   from: number;
@@ -23,7 +22,7 @@ export interface Hop {
 }
 
 const words =
-  "main :is(p, h1, h2, h3, dt, dd, label, input, textarea, .button, .plate, .plank a, .bar a), .controls, .hello .actions";
+  "main :is(p, h1, h2, h3, dt, dd, label, input, textarea, .button, .plate, .choice button, .plank a, .bar a), .controls, .hello .actions";
 
 export const onPage = (element: Element | Range): Box => {
   const { left, top, right, bottom } = element.getBoundingClientRect();
@@ -102,31 +101,6 @@ export function survey(): Ledge[] {
       size: small ? 0.5 : 0.66,
     });
   }
-  const den = document.querySelector(".den");
-  if (den) {
-    const box = onPage(den);
-    const wide = box.right - box.left;
-    const high = box.bottom - box.top;
-    add({
-      id: "den/top",
-      room: "",
-      kind: "top",
-      left: box.left + wide * 0.12,
-      right: box.right - wide * 0.14,
-      y: box.top + high * 0.022,
-      size: small ? 0.42 : 0.56,
-    });
-    ledges.push({
-      id: "den/wall",
-      room: "",
-      kind: "wall",
-      left: box.left + wide * 0.8,
-      right: box.left + wide * 0.82,
-      y: box.top + high * 0.703,
-      size: (wide / 600) * 0.98,
-      friend: box.left + wide * 0.5,
-    });
-  }
   const train = document.querySelector<HTMLElement>(".train");
   if (train && getComputedStyle(train, "::before").display !== "none") {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -183,7 +157,9 @@ export function survey(): Ledge[] {
     });
   }
   let frames = 0;
-  for (const frame of document.querySelectorAll(".niche > svg, .scheme > svg, .screen, .contact .card")) {
+  for (const frame of document.querySelectorAll(
+    ".niche > svg, .scheme > svg, .screen, .contact .card, .notice, .picker",
+  )) {
     const box = onPage(frame);
     const [wide, high] = [box.right - box.left, box.bottom - box.top];
     if (wide < 90) continue;

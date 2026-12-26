@@ -1,4 +1,5 @@
 import { isDay, moon, moonPath } from "../lib/sky";
+import { recall, remember } from "./memory";
 import { still } from "./still";
 
 type Season = "spring" | "summer" | "autumn" | "winter";
@@ -39,8 +40,7 @@ export function changeSeasons() {
     button.addEventListener("click", () => {
       const pick = button.dataset.pick as Season;
       root.dataset.season = pick;
-      if (pick === root.dataset.today) localStorage.removeItem("season");
-      else localStorage.setItem("season", pick);
+      remember("season", pick === root.dataset.today ? null : pick);
       mark();
     });
   }
@@ -64,12 +64,11 @@ export function followTheSky() {
   button.addEventListener("click", () => {
     const light = root.dataset.light === "night" ? "day" : "night";
     root.dataset.light = light;
-    if (light === now()) localStorage.removeItem("light");
-    else localStorage.setItem("light", light);
+    remember("light", light === now() ? null : light);
     mark();
   });
   setInterval(() => {
-    if (!localStorage.getItem("light")) {
+    if (!recall("light")) {
       root.dataset.light = now();
       mark();
     }
@@ -86,7 +85,8 @@ export function letItFall() {
     height = 0,
     frame = 0,
     last = 0,
-    visible = false;
+    visible = false,
+    calm: DOMRect[] = [];
   const pieces = Array.from({ length: 90 }, () => ({
     x: Math.random(),
     y: Math.random(),
@@ -94,6 +94,12 @@ export function letItFall() {
     phase: Math.random() * 6.28,
     speed: 0.6 + Math.random() * 0.8,
   }));
+
+  const clear = (x: number, y: number) =>
+    calm.reduce((least, { left, right, top, bottom }) => {
+      const far = Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom));
+      return Math.min(least, Math.max(0, far - 8) / 40);
+    }, 1);
 
   const paint = (now: number) => {
     const step = Math.min(0.05, (now - last) / 1000);
@@ -109,7 +115,8 @@ export function letItFall() {
       pen.save();
       pen.translate(piece.x * width, piece.y * height);
       pen.rotate(season === "winter" ? piece.phase * 0.4 : Math.sin(piece.phase) * 1.4 + i);
-      pen.globalAlpha = season === "summer" ? 0.35 + 0.65 * Math.abs(Math.sin(piece.phase * 1.3)) : 1;
+      const glow = season === "summer" ? 0.35 + 0.65 * Math.abs(Math.sin(piece.phase * 1.3)) : 1;
+      pen.globalAlpha = glow * clear(piece.x * width, piece.y * height);
       pen.fillStyle = colors[i % colors.length];
       pen.beginPath();
       shapes[season](pen, piece.size);
@@ -130,6 +137,11 @@ export function letItFall() {
     canvas.width = width * sharp;
     canvas.height = height * sharp;
     pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+    const { left, top } = scene.getBoundingClientRect();
+    calm = [...scene.querySelectorAll(".intro, .looking, .hello .actions")].map((words) => {
+      const box = words.getBoundingClientRect();
+      return new DOMRect(box.left - left, box.top - top, box.width, box.height);
+    });
   }).observe(scene);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

@@ -1,3 +1,5 @@
+import { remember } from "./memory";
+
 const root = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -15,10 +17,10 @@ export function watchPause() {
   document.querySelector("[data-pause]")?.addEventListener("click", () => {
     if (root.dataset.still === undefined) {
       root.dataset.still = "";
-      localStorage.setItem("still", "1");
+      remember("still", "1");
     } else {
       delete root.dataset.still;
-      localStorage.removeItem("still");
+      remember("still", null);
     }
     apply();
   });

@@ -1,3 +1,4 @@
+import { recall, remember } from "./memory";
 import { animate } from "./rig";
 import { still } from "./still";
 import { onPage, openRoom, texts, type Box } from "./world";
@@ -37,7 +38,7 @@ export function releaseSnitch() {
   const learn = () => {
     words = texts();
     rooms = [
-      ...document.querySelectorAll<HTMLElement>(".room > .cave, .homelab > .cave, .opening .cave, .den"),
+      ...document.querySelectorAll<HTMLElement>(".room > .cave, .homelab > .cave, .opening .cave, .notice"),
     ]
       .map((frame) => ({
         ...onPage(frame),
@@ -127,7 +128,7 @@ export function releaseSnitch() {
   const leaveHome = () => {
     if (loose || still()) return;
     learn();
-    const saved = JSON.parse(sessionStorage.getItem("snitch") ?? "null") as {
+    const saved = JSON.parse(recall("snitch", "sessionStorage") ?? "null") as {
       path: string;
       room: string;
       x: number;
@@ -152,9 +153,10 @@ export function releaseSnitch() {
   };
   addEventListener("pagehide", () => {
     if (loose)
-      sessionStorage.setItem(
+      remember(
         "snitch",
         JSON.stringify({ path: location.pathname, room: route ? "" : room, ...at }),
+        "sessionStorage",
       );
   });
   let settled = 0;
@@ -197,7 +199,7 @@ export function releaseSnitch() {
   animate((step) => {
     clock += step;
     if (!loose) {
-      if (clock > 2.2 || openRoom() || sessionStorage.getItem("snitch")) leaveHome();
+      if (clock > 2.2 || openRoom() || recall("snitch", "sessionStorage")) leaveHome();
       return;
     }
     const before = at;
