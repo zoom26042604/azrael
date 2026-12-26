@@ -1,3 +1,4 @@
+import { recall, remember } from "./memory";
 import { Body } from "../lib/body";
 import { poses, type PoseName } from "../lib/cat";
 import { animate, Rig } from "./rig";
@@ -313,7 +314,7 @@ export function releaseAzrael(announce: (text: string) => void) {
         : 0;
     const { to } = range();
     const roomy = to > 70 ? 1 : 0;
-    const cosy = here.kind === "floor" || here.kind === "wall" ? 1.6 : 1;
+    const cosy = here.kind === "floor" ? 1.6 : 1;
     return draw([
       [actions.wander, roomy * 1.4],
       [actions.sniff, roomy * 0.8 * standing],
@@ -326,7 +327,7 @@ export function releaseAzrael(announce: (text: string) => void) {
       [actions.swat, playful + snow],
     ]);
   };
-  const appeal = { ground: 1.6, top: 0.5, floor: 3, wall: 7, rails: 2.2, year: 1.6 } as const;
+  const appeal = { ground: 1.6, top: 0.5, floor: 3, rails: 2.2, year: 1.6 } as const;
   const chooseGoal = () => {
     const y = here.y;
     const whole = document.documentElement.scrollHeight;
@@ -354,15 +355,6 @@ export function releaseAzrael(announce: (text: string) => void) {
       await hop(step);
       if (Math.random() < 0.22) await body.wait(between(0.6, 2.2));
       need.sleep = Math.min(1, need.sleep + 0.02);
-    }
-    if (here.friend !== undefined) {
-      if (body.facing !== 180) {
-        body.face(180);
-        await body.wait(0.6);
-      }
-      await body.settle("sit");
-      body.show("sit", { yaw: 4, pitch: 8 });
-      await body.wait(3);
     }
   };
   const stay = async () => {
@@ -486,7 +478,7 @@ export function releaseAzrael(announce: (text: string) => void) {
   };
 
   const begin = () => {
-    const saved = JSON.parse(sessionStorage.getItem("azrael") ?? "null") as Memory | null;
+    const saved = JSON.parse(recall("azrael", "sessionStorage") ?? "null") as Memory | null;
     const fresh = saved && Date.now() - saved.at < 1_800_000 ? saved : undefined;
     const known =
       fresh &&
@@ -498,7 +490,7 @@ export function releaseAzrael(announce: (text: string) => void) {
     const x = known && fresh ? wide * fresh.part : wide * 0.46;
     if (known && fresh) need.sleep = fresh.sleep;
     stand(ledge, ledge.left);
-    body.place(x, ledge.friend === undefined ? pick([0, 180]) : 180, known && fresh ? fresh.rest : "sit");
+    body.place(x, pick([0, 180]), known && fresh ? fresh.rest : "sit");
     away = false;
     show();
   };
@@ -513,7 +505,7 @@ export function releaseAzrael(announce: (text: string) => void) {
       sleep: need.sleep,
       at: Date.now(),
     };
-    sessionStorage.setItem("azrael", JSON.stringify(memory));
+    remember("azrael", JSON.stringify(memory), "sessionStorage");
   });
 
   cat.addEventListener("click", () => {
