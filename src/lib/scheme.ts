@@ -59,10 +59,10 @@ export function layout({ nodes, links, zones }: SchemeData, lang: Lang, down: bo
       const start = place(zone.x[0], zone.y[0]);
       const end = place(zone.x[1], zone.y[1]);
       return {
-        x: start.x - 108,
-        y: start.y - 98,
-        w: end.x - start.x + 216,
-        h: end.y - start.y + 218,
+        x: start.x - 100,
+        y: start.y - 90,
+        w: end.x - start.x + 200,
+        h: end.y - start.y + 210,
         label: zone[lang],
       };
     }),

@@ -34,12 +34,9 @@ const seconds = (step: number) => step * 1.5;
       >
         <path class="rim" d={cave(`${seed}-rim-${name}`, width, height, 5)} />
         <path class="wall" d={cave(`${seed}-${name}`, width, height, 14)} />
-        {zones.map(({ x, y, w, h, label }) => (
+        {zones.map(({ x, y, w, h }) => (
           <g class="zone">
-            <path d={`M${x} ${y + 3}L${x + w - 4} ${y}L${x + w} ${y + h - 4}L${x + 5} ${y + h}Z`} />
-            <text x={x + 18} y={y + 31}>
-              {label}
-            </text>
+            <path d={`M${x} ${y + 18}L${x + 24} ${y}H${x + w - 36}L${x + w} ${y + 20}V${y + h}H${x}Z`} />
           </g>
         ))}
         {links.map(({ d, planned }) => (
@@ -71,10 +68,24 @@ const seconds = (step: number) => step * 1.5;
               </path>
             );
           })}
+        {zones.map(({ x, y, label }) => (
+          <text class="zone-name" x={x + 26} y={y + 27}>
+            {label}
+          </text>
+        ))}
         {nodes.map(({ x, y, figure, tone, lines }) => (
           <g class={`tone-${tone}`}>
             <Figure name={figure} x={x - 56} y={y - 66} width={112} height={120} />
-            <text class="name" x={x} y={y + 80}>
+            <text
+              class:list={[
+                "name",
+                zones.some(
+                  (zone) => x > zone.x && x < zone.x + zone.w && y > zone.y && y < zone.y + zone.h,
+                ) && "inside",
+              ]}
+              x={x}
+              y={y + 80}
+            >
               {lines.map((line, i) => (
                 <tspan x={x} dy={i ? 25 : 0}>
                   {line}
