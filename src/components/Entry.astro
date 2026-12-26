@@ -1,0 +1,39 @@
+---
+import type { Lang } from "../lib/i18n";
+import { dictionary, formatPeriod, projectPath } from "../lib/i18n";
+import type { Project } from "../lib/projects";
+import Figure from "./Figure.astro";
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  hidden?: boolean;
+}
+const {
+  lang,
+  project: { slug, data, story },
+  hidden = false,
+} = Astro.props;
+const t = dictionary[lang];
+---
+
+<li
+  class={`tone-${data.tone}`}
+  data-entry
+  data-themes={data.themes.join(" ")}
+  data-year={data.start.slice(0, 4)}
+  hidden={hidden}
+>
+  <Figure name={data.figure} />
+  <div>
+    <h3>
+      <a href={projectPath(lang, slug)}>{story.data.title}</a>
+    </h3>
+    <p>{story.data.summary}</p>
+    <p class="small">
+      {data.stack.slice(0, 4).join(", ")}
+      <br />
+      {t.status[data.status]}, {formatPeriod(lang, data.start, data.end, data.status === "ongoing")}
+    </p>
+  </div>
+</li>

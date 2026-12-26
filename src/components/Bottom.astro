@@ -157,7 +157,13 @@ const shelf = [
             <button class="button" type="submit">
               {t.cardSend}
             </button>
-            <button class="copy" type="button" data-copy={links.mail} data-done={t.copied}>
+            <button
+              class="copy"
+              type="button"
+              data-copy={links.mail}
+              data-done={t.copied}
+              data-refused={t.copyFailed}
+            >
               {t.copy}
             </button>
           </div>
@@ -188,6 +194,7 @@ const shelf = [
       <p class="leave">
         <a href="#surface">{t.goUp}</a>
         <a href={routes.list[lang]}>{t.listLink}</a>
+        <a href={routes.legal[lang]}>{t.legalTitle}</a>
       </p>
     </section>
   </div>

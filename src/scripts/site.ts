@@ -1,4 +1,5 @@
 import { releaseAzrael, wakeLostCat } from "./azrael";
+import { filterProjects } from "./filter";
 import { riseSmoke } from "./sky";
 import { releaseSnitch } from "./snitch";
 import { changeSeasons, followTheSky, letItFall } from "./season";
@@ -105,23 +106,31 @@ function postCard() {
   }
   const copy = document.querySelector<HTMLButtonElement>("[data-copy]");
   copy?.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(copy.dataset.copy ?? "");
-    copy.textContent = copy.dataset.done ?? "";
+    const copied = await navigator.clipboard?.writeText(copy.dataset.copy ?? "").then(
+      () => true,
+      () => false,
+    );
+    copy.textContent = (copied ? copy.dataset.done : copy.dataset.refused) ?? "";
   });
 }
 
 function openRooms() {
+  const ignore = () => {};
+  addEventListener("pagereveal", ({ viewTransition }) => viewTransition?.ready.catch(ignore));
   addEventListener("pageswap", ({ viewTransition, activation }) => {
     const slug =
       activation?.entry.url &&
       new URL(activation.entry.url).pathname.match(/\/(?:projets|projects)\/([^/]+)\/$/)?.[1];
     const cave = slug && document.querySelector<HTMLElement>(`[data-room="${slug}"] .cave`);
+    viewTransition?.ready.catch(ignore);
     if (!viewTransition || !cave) return;
     cave.style.setProperty("view-transition-name", "room");
-    viewTransition.finished.finally(() => cave.style.removeProperty("view-transition-name"));
+    const tidy = () => cave.style.removeProperty("view-transition-name");
+    viewTransition.finished.then(tidy, tidy);
   });
 }
 
+filterProjects();
 openRooms();
 followFloors();
 postCard();

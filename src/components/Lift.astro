@@ -11,6 +11,7 @@ const { lang, years } = Astro.props;
 const t = dictionary[lang];
 const floors = [
   { id: "surface", name: t.top },
+  { id: "projets", name: t.projectsFloor },
   { id: "moi", name: t.meFloor },
   ...years.map((year) => ({ id: `annee-${year}`, name: year })),
   { id: "socle", name: t.bedrockShort },
