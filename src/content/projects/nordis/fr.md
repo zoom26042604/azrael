@@ -1,7 +1,7 @@
 ---
 title: "Nordis Distribution"
 summary: "Le système d’information complet d’une entreprise fictive, monté en machines virtuelles."
-role: "Projet de Bachelor 3 à rendre à deux. J’ai tout réalisé : le réseau, l’annuaire, les droits, le serveur Debian et les scripts."
+role: "Projet de Bachelor 3. J’ai tout réalisé : le réseau, l’annuaire, les droits, le serveur Debian et les scripts."
 ---
 
 ## Le projet

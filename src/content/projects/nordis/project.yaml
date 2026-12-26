@@ -2,7 +2,7 @@ start: "2026-10"
 end: "2026-11"
 status: done
 featured: true
-team: duo
+team: solo
 context: school
 themes: [infra]
 figure: tower

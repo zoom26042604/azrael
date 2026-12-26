@@ -1,7 +1,7 @@
 ---
 title: "Nordis Distribution"
 summary: "The full information system of a fictional company, built with virtual machines."
-role: "Third-year project, set for two. I did all of it: the network, the directory, the permissions, the Debian server and the scripts."
+role: "Third-year project. I did all of it: the network, the directory, the permissions, the Debian server and the scripts."
 ---
 
 ## The project
