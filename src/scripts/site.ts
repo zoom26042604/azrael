@@ -28,13 +28,38 @@ function followFloors() {
 }
 
 let toastTimer = 0;
+let opener: HTMLElement | undefined;
+function hush(toast: HTMLElement) {
+  clearTimeout(toastTimer);
+  if (toast.contains(document.activeElement)) opener?.focus({ preventScroll: true });
+  toast.classList.remove("up");
+}
+function linger(toast: HTMLElement) {
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => hush(toast), 8000);
+}
+function closeWords() {
+  const toast = document.querySelector<HTMLElement>("[data-toast]");
+  if (!toast) return;
+  toast.querySelector("button")!.addEventListener("click", () => hush(toast));
+  addEventListener("keydown", ({ key }) => {
+    if (key === "Escape" && toast.classList.contains("up")) hush(toast);
+  });
+  for (const type of ["pointerenter", "focusin"])
+    toast.addEventListener(type, () => clearTimeout(toastTimer));
+  for (const type of ["pointerleave", "focusout"])
+    toast.addEventListener(type, () => {
+      if (toast.classList.contains("up")) linger(toast);
+    });
+}
 function announce(toast: HTMLElement, text: string, more: string) {
   const count = document.createElement("span");
   count.textContent = more;
-  toast.replaceChildren(text, ...(more ? [count] : []));
+  if (document.activeElement instanceof HTMLElement && !toast.contains(document.activeElement))
+    opener = document.activeElement;
+  toast.querySelector("p")!.replaceChildren(text, ...(more ? [count] : []));
   toast.classList.add("up");
-  clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("up"), 6000);
+  linger(toast);
 }
 
 function findWinks() {
@@ -135,6 +160,7 @@ openRooms();
 followFloors();
 postCard();
 findWinks();
+closeWords();
 watchPause();
 changeSeasons();
 letItFall();
