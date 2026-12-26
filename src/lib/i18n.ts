@@ -13,6 +13,7 @@ export const links = {
 export const routes = {
   home: { fr: "/", en: "/en/" },
   list: { fr: "/projets/", en: "/en/projects/" },
+  legal: { fr: "/mentions-legales/", en: "/en/legal/" },
 };
 
 export const projectPath = (lang: Lang, slug: string) => `${routes.list[lang]}${slug}/`;
@@ -50,6 +51,17 @@ const fr = {
   bedrockShort: "Socle",
   contactFloor: "Contact",
   listLink: "Tous les projets en liste",
+  projectsFloor: "Projets",
+  galleryTitle: "Mes projets",
+  galleryIntro: "L’infrastructure d’abord. Changez le thème ou l’année pour voir le reste.",
+  filters: "Filtrer les projets",
+  theme: "Thème",
+  year: "Année",
+  themes: { infra: "Infrastructure", dev: "Développement", games: "Jeux", tools: "Outils et données" },
+  allThemes: "Tous",
+  allYears: "Toutes",
+  found: { none: "Aucun projet", one: "1 projet", many: "{n} projets" },
+  reset: "Tout afficher",
   years: {
     "2026":
       "L’année la plus chargée : un stage, un hackathon, beaucoup d’équipe, et l’infrastructure qui prend le dessus.",
@@ -112,7 +124,15 @@ const fr = {
     },
   },
   meFloor: "Moi",
-  portrait: "Nathan, les bras croisés, devant un muret au soleil couchant",
+  factsTitle: "En bref",
+  facts: [
+    ["Stage", "Dès maintenant, trois mois minimum"],
+    ["Alternance", "Deux ans, à partir de septembre 2027"],
+    ["Rythme", "Deux semaines en entreprise, une à l’école"],
+    ["Diplôme préparé", "Administrateur systèmes, réseaux et bases de données (RNCP, niveau 6)"],
+    ["Où", "Toulouse et alentours, permis B"],
+    ["Langues", "Français, anglais B2"],
+  ],
   internship: (company: string) => `Stage chez ${company}`,
   tags: "Type de projet",
   context: { personal: "Personnel", school: "Étudiant", work: "Professionnel" },
@@ -188,12 +208,13 @@ const fr = {
   cardRefused: "Il manque quelque chose : vérifiez l’adresse mail et le message.",
   copy: "Copier l’adresse",
   copied: "Adresse copiée",
+  copyFailed: "Copie refusée par le navigateur",
   shelf: "Sur l’étagère",
   cvStage: "CV stage",
   cvAlternance: "CV alternance",
   goUp: "Remonter à la surface",
   catWords: "Azrael, c’était mon chat. Ce portfolio porte son nom.",
-  back: "Retour à la descente",
+  back: "Retour à l’accueil",
   myPart: "Ma part",
   when: "Quand",
   madeWith: "Technos utilisées",
@@ -207,6 +228,23 @@ const fr = {
   listIntro: "La même chose que la coupe, sans la descente. Du plus récent au plus ancien.",
   lostTitle: "Cette galerie est bouchée",
   lostText: "La page demandée n’existe pas, ou plus.",
+  legalTitle: "Mentions légales",
+  legalIntro: "Qui publie ce site, qui l’héberge, et ce que deviennent vos messages.",
+  legal: [
+    [
+      "Qui publie ce site",
+      "Ce site est personnel et non professionnel. Il est publié par Nathan Ferre, joignable à l’adresse contact@nathan-ferre.fr.",
+    ],
+    ["Qui l’héberge", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France."],
+    [
+      "La carte postale",
+      "Votre nom, votre adresse mail et votre message me sont envoyés par mail, seulement pour que je puisse vous répondre. Le site n’en garde pas de copie. Votre adresse IP reste quelques minutes en mémoire pour bloquer les envois en série. Pour lire, corriger ou faire supprimer ce que vous m’avez envoyé, écrivez-moi. Vous pouvez aussi vous adresser à la CNIL.",
+    ],
+    [
+      "Les cookies",
+      "Il n’y en a pas, et aucune mesure d’audience. La saison, la lumière et la pause que vous choisissez restent dans votre navigateur.",
+    ],
+  ],
 };
 
 type Widen<T> = T extends (...input: never[]) => unknown
@@ -239,6 +277,17 @@ const en: Dictionary = {
   bedrockShort: "Bedrock",
   contactFloor: "Contact",
   listLink: "All projects as a list",
+  projectsFloor: "Projects",
+  galleryTitle: "My projects",
+  galleryIntro: "Infrastructure first. Change the theme or the year to see the rest.",
+  filters: "Filter the projects",
+  theme: "Theme",
+  year: "Year",
+  themes: { infra: "Infrastructure", dev: "Development", games: "Games", tools: "Tools and data" },
+  allThemes: "All",
+  allYears: "All",
+  found: { none: "No project", one: "1 project", many: "{n} projects" },
+  reset: "Show everything",
   years: {
     "2026":
       "The busiest year: an internship, a hackathon, a lot of teamwork, and infrastructure taking over.",
@@ -301,7 +350,15 @@ const en: Dictionary = {
     },
   },
   meFloor: "Me",
-  portrait: "Nathan, arms crossed, in front of a low wall at sunset",
+  factsTitle: "In short",
+  facts: [
+    ["Internship", "From now, three months minimum"],
+    ["Apprenticeship", "Two years, from September 2027"],
+    ["Rhythm", "Two weeks at work, one at school"],
+    ["Degree in progress", "Systems, networks and databases administrator (RNCP, level 6)"],
+    ["Where", "Toulouse and around, driving licence"],
+    ["Languages", "French, English B2"],
+  ],
   internship: (company: string) => `Internship at ${company}`,
   tags: "Kind of project",
   context: { personal: "Personal", school: "Student", work: "Professional" },
@@ -377,12 +434,13 @@ const en: Dictionary = {
   cardRefused: "Something is missing: check the email address and the message.",
   copy: "Copy the address",
   copied: "Address copied",
+  copyFailed: "The browser refused to copy",
   shelf: "On the shelf",
   cvStage: "Internship CV, in French",
   cvAlternance: "Apprenticeship CV, in French",
   goUp: "Back to the surface",
   catWords: "Azrael was my cat. This portfolio carries his name.",
-  back: "Back to the shaft",
+  back: "Back to the home page",
   myPart: "My part",
   when: "When",
   madeWith: "Technologies used",
@@ -396,6 +454,23 @@ const en: Dictionary = {
   listIntro: "The same as the shaft, without the ride. From newest to oldest.",
   lostTitle: "This tunnel is blocked",
   lostText: "The page you asked for does not exist, or no longer does.",
+  legalTitle: "Legal notice",
+  legalIntro: "Who publishes this site, who hosts it, and what happens to your messages.",
+  legal: [
+    [
+      "Who publishes this site",
+      "This is a personal, non-professional site. It is published by Nathan Ferre, who can be reached at contact@nathan-ferre.fr.",
+    ],
+    ["Who hosts it", "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France."],
+    [
+      "The postcard",
+      "Your name, email address and message are sent to me by email, only so that I can reply. The site keeps no copy. Your IP address stays in memory for a few minutes to block repeated sending. To read, correct or delete what you sent me, write to me. You can also contact the CNIL, the French data protection authority.",
+    ],
+    [
+      "Cookies",
+      "There are none, and no audience tracking. The season, light and pause you choose stay in your browser.",
+    ],
+  ],
 };
 
 export const dictionary: Record<Lang, Dictionary> = { fr: fr as Dictionary, en };
